@@ -8,11 +8,13 @@ import { nguoiThanApi } from '../apis/nguoiThan.api';
 
 export default function Page() {
   const [nguoiThans, setNguoiThans] = useState<responseNguoiThan[]>([]);
-  const fetchData = (page =1,size= 10) => {
-   nguoiThanApi.getAll(size,page)
+  const [total, setTotal] = useState(0)
+  const fetchData = (page =1,size= 5) => {
+   nguoiThanApi.search(size,page)
    .then((res)=>{
     if(res.success){
       setNguoiThans(res.data)
+       setTotal(res.total)
     }
    })
   }
@@ -23,7 +25,7 @@ export default function Page() {
   return (
     <>
       <title>{`Users - ${CONFIG.appName}`}</title>
-      <NguoiThanView data={nguoiThans} reload={fetchData}/>
+      <NguoiThanView data={nguoiThans} reload={fetchData} total={total}/>
     </>
   );
 

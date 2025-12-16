@@ -35,17 +35,18 @@ export const init = {
   dia_chi_thuong_chu: '',
   email: '',
   ghi_chu: '',
-  ma_cu_dan: []
+  ma_cu_dan: [] as maCuDan[]
 };
 
 const create = {
   ho_va_ten: '',
-  moi_quan_he: 'con' as 'con' | 'chau' | 'vo_chong' | 'anh_chi_em' | 'khac',
+  moi_quan_he: 'Con' as 'Con' | 'Cháu' | 'Vợ chồng' | 'Anh chị em' | 'Khác',
   so_dien_thoai: '',
   cccd: '',
-  dia_chi_thuong_chu: '',
+  dia_chi_thuong_tru: '',
   email: '',
   ghi_chu: '',
+  ma_cu_dan:''
 };
 
 const update = {};

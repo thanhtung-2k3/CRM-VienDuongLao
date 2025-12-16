@@ -14,8 +14,9 @@ import {
   Typography,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { createCuDan, cuDanModel } from '../../../models/cudan.model';
 import { createNguoiThan, moiQuanHe, nguoiThanModel } from '../../../models/nguoithan.model';
+import { nguoiThanApi } from '../../../apis/nguoiThan.api';
+import { toastMessage } from '../../../components/customs/toast/toast';
 
 type Prop = {
   open: boolean;
@@ -24,7 +25,7 @@ type Prop = {
 };
 
 export default function CreateForm({ open, handleClose ,reload }: Prop) {
-  const [formData_cuDan, setFormData_cuDan] = useState<createCuDan>(cuDanModel.create);
+  // const [formData_cuDan, setFormData_cuDan] = useState<createCuDan>(cuDanModel.create);
   const [formData_nguoiThan, setFormData_nguoiThan] = useState<createNguoiThan>(
     nguoiThanModel.create
   );
@@ -38,11 +39,20 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
   };
 
   const clearData = () =>{
-    setFormData_nguoiThan(nguoiThanModel.init)
+    setFormData_nguoiThan(nguoiThanModel.create)
   }
 
   const handleCreate = ()=>{
-
+    nguoiThanApi.create({data:formData_nguoiThan})
+    .then((res)=>{
+      if(res.success){
+        toastMessage({type: "success", message: res.message})
+        handleClose()
+        reload()
+      }else{
+        toastMessage({type: "error", message: res.message})
+      }
+    })
   }
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
@@ -51,7 +61,7 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
       </DialogTitle>
 
       <DialogContent dividers>
-        <Box component="form"  onSubmit={() => {}} noValidate>
+        <Box >
           <Grid container spacing={2} sx={{ mt: 1 }}>
             <Grid size={6}>
               <TextField
@@ -126,7 +136,8 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
                   defaultValue={formData_nguoiThan.moi_quan_he}
                   label="Mối quan hệ"
                   onChange={(e) =>
-                    setFormData_nguoiThan({ ...formData_nguoiThan, moi_quan_he: e.target.value })
+                    // setFormData_nguoiThan({ ...formData_nguoiThan, moi_quan_he: e.target.value })
+                    console.log(e.target.value)
                   }
                 >
                   {moiQuanHe.map((item, i) => (
@@ -142,8 +153,8 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
               <TextField
                 required
                 label=" Đia Chỉ"
-                name="dia_chi_thuong_chu"
-                value={formData_nguoiThan.dia_chi_thuong_chu}
+                name="dia_chi_thuong_tru"
+                value={formData_nguoiThan.dia_chi_thuong_tru}
                 onChange={handleChange_NguoiThan}
                 fullWidth
                 variant="outlined"
@@ -180,7 +191,7 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
           Hủy
         </Button>
 
-            <Button onClick={() => handleCreate()} variant="contained" color="primary">
+            <Button onClick={handleCreate} type="submit" variant="contained" color="primary">
               Tạo
             </Button>
       </DialogActions>

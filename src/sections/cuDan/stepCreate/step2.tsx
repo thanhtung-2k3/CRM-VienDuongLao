@@ -105,7 +105,7 @@ export default function Step2({
           required
           label=" Đia Chỉ"
           name="dia_chi_thuong_chu"
-          value={formData_nguoiThan.dia_chi_thuong_chu}
+          value={formData_nguoiThan.dia_chi_thuong_tru}
           onChange={handleChange_NguoiThan}
           fullWidth
           variant="outlined"

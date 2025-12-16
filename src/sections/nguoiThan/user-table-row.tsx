@@ -1,7 +1,6 @@
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
-import Avatar from '@mui/material/Avatar';
 import Popover from '@mui/material/Popover';
 import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
@@ -12,12 +11,10 @@ import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 
 import { Label } from '../../components/label';
 import { Iconify } from '../../components/iconify';
-// import type { user_Type } from '../../models/user.model';
-import UpdateUserForm from './update-user-form';
 import DeleteConfirmationDialog from '../../components/customs/form/deleteForm';
-// import { userApi } from '../../apis/user.api';
 import { toastMessage } from '../../components/customs/toast/toast';
 import type { responseNguoiThan } from '../../models/nguoithan.model';
+import { nguoiThanApi } from '../../apis/nguoiThan.api';
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +33,7 @@ type NguoiThanTableRowProps = {
   selected: boolean;
   onSelectRow: () => void;
   reload?: () => void;
-  editForm: (open: boolean, item: any) => void;
+  editForm: (open: boolean, item: responseNguoiThan) => void;
 };
 
 export function NguoiThanTableRow({
@@ -59,19 +56,22 @@ export function NguoiThanTableRow({
 
   const handleRemove = () => {
     setLoading(true);
-    // userApi.delete(row.id).then((res) => {
-    //   if (res.status === 200) {
-    //     toastMessage({ type: 'success', message: res.message });
-    //     reload()
-    //   } else {
-    //     toastMessage({ type: 'error', message: res.message });
-    //   }
-    // }).finally(() => {
-    //   setLoading(false);
-    // });
+    nguoiThanApi
+      .delete({ id: row.id })
+      .then((res) => {
+        if (res.success) {
+          toastMessage({ type: 'success', message: res.message });
+          reload();
+        } else {
+          toastMessage({ type: 'error', message: res.message });
+        }
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
-  const handlePhone = String(row.so_dien_thoai).split("-")
+  const handlePhone = String(row.so_dien_thoai).split('-');
 
   return (
     <>
@@ -88,20 +88,20 @@ export function NguoiThanTableRow({
               alignItems: 'center',
             }}
           >
-            {/* <Avatar alt={row.name} src={row.avatarUrl} /> */}
             {row.ho_va_ten}
           </Box>
         </TableCell>
 
-        <TableCell>{row.cccd || "Chưa có"}</TableCell>
+        <TableCell>{row.cccd || 'Chưa có'}</TableCell>
 
         <TableCell>{row.moi_quan_he}</TableCell>
 
-        <TableCell>
-         {row.email || "Chưa có "}
-        </TableCell>
+        <TableCell>{row.email || 'Chưa có '}</TableCell>
 
-        <TableCell>{handlePhone[0]}  {handlePhone.length - 1 != 0 ?<Label>{`+${handlePhone.length-1}`}</Label>:""} </TableCell>
+        <TableCell>
+          {handlePhone[0]}{' '}
+          {handlePhone.length - 1 != 0 ? <Label>{`+${handlePhone.length - 1}`}</Label> : ''}{' '}
+        </TableCell>
 
         <TableCell align="right">
           <IconButton onClick={handleOpenPopover}>
@@ -140,7 +140,7 @@ export function NguoiThanTableRow({
             }}
           >
             <Iconify icon="solar:pen-bold" />
-            Edit
+            Chi tiết
           </MenuItem>
 
           <MenuItem
@@ -150,7 +150,7 @@ export function NguoiThanTableRow({
             sx={{ color: 'error.main' }}
           >
             <Iconify icon="solar:trash-bin-trash-bold" />
-            Delete
+            Xóa
           </MenuItem>
         </MenuList>
         <DeleteConfirmationDialog

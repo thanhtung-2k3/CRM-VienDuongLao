@@ -1,6 +1,4 @@
-
-
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -8,9 +6,8 @@ import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
 
+import { DashboardContent } from '../../../layouts/dashboard';
 
-import { DashboardContent } from '../../../layouts/dashboard'; 
- 
 import { Scrollbar } from '../../../components/scrollbar';
 
 import { TableNoData } from '../table-no-data';
@@ -18,19 +15,34 @@ import { UserTableHead } from '../user-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
 import { UserTableToolbar } from '../user-table-toolbar';
 import { emptyRows, applyFilter, getComparator } from '../utils';
-import UpdateUserForm from '../update-user-form';
 import CreateForm from '../stepCreate/createForm';
 import { NguoiThanTableRow } from '../user-table-row';
-import type { responseNguoiThan } from '../../../models/nguoithan.model';
+import { nguoiThanModel, type responseNguoiThan } from '../../../models/nguoithan.model';
+import DetailFormNguoiThan from '../../../components/customs/form/detailFormNguoiThan';
+import { useDebounce } from 'minimal-shared/hooks';
+import { nguoiThanApi } from '../../../apis/nguoiThan.api';
 
-
-export function NguoiThanView({data, reload}:{ data : responseNguoiThan[], reload: () => void }) {
+export function NguoiThanView({
+  data,
+  reload,
+  total,
+}: {
+  data: responseNguoiThan[];
+  reload: () => void;
+  total: number;
+}) {
   const [openCreate, setOpenCreate] = useState(false);
   const table = useTable();
   const [filterName, setFilterName] = useState('');
-  const [openEdit, setOpenEdit] = useState({open:false, item: {}, loading: false})
-
-  
+  const [totalNguoiThan, setTotalNguoiThan] = useState(total);
+  const [newData, setNewData] = useState<responseNguoiThan[]>([]);
+  const [openEdit, setOpenEdit] = useState({
+    open: false,
+    item: nguoiThanModel.init,
+    loading: false,
+  });
+  const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 5 });
+  const searchDebounce = useDebounce(searchValue.search, 500);
 
   const dataFiltered: responseNguoiThan[] = applyFilter({
     inputData: data,
@@ -38,19 +50,53 @@ export function NguoiThanView({data, reload}:{ data : responseNguoiThan[], reloa
     filterName,
   });
 
-    const handleOpenEdit = (open:boolean, item: any) =>{
-      setOpenEdit({...openEdit,open,item})
-    }
+  const handleOpenEdit = (open: boolean, item: responseNguoiThan) => {
+    setOpenEdit({ ...openEdit, open, item });
+  };
 
-  const notFound = !dataFiltered.length && !!filterName;
-  
+  const notFound = !newData.length;
+
+  useEffect(() => {
+    if (searchValue.search != '') {
+      nguoiThanApi
+        .search(searchValue.size, searchValue.page + 1, searchValue.search)
+        .then((res) => {
+          if (res.success) {
+            setNewData(res.data);
+            setTotalNguoiThan(res.total);
+            setSearchValue({ ...searchValue, page: 0 });
+          } else {
+            setNewData([]);
+          }
+        });
+    } else {
+      setNewData(data);
+      setSearchValue({ search: '', page: 1, size: 5 });
+      setTotalNguoiThan(total);
+    }
+  }, [searchDebounce]);
+
+  useEffect(() => {
+    nguoiThanApi.search(searchValue.size, searchValue.page + 1, searchValue.search).then((res) => {
+      if (res.success) {
+        setNewData(res.data);
+        setTotalNguoiThan(res.total);
+      } else {
+        setNewData([]);
+      }
+    });
+  }, [searchValue.page]);
 
   return (
     <DashboardContent>
-        <CreateForm open={openCreate} handleClose={()=>setOpenCreate(false)} reload={reload} />
+      <CreateForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload} />
       <Card>
         <UserTableToolbar
-        setOpenCreate={()=>{setOpenCreate(true)}}
+          searchValue={searchValue.search}
+          setOpenCreate={() => {
+            setOpenCreate(true);
+          }}
+          handleSearch={(value: string) => setSearchValue({ ...searchValue, search: value })}
           numSelected={table.selected.length}
           filterName={filterName}
           onFilterName={(event: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,7 +114,7 @@ export function NguoiThanView({data, reload}:{ data : responseNguoiThan[], reloa
                 rowCount={data.length}
                 numSelected={table.selected.length}
                 onSort={table.onSort}
-                onSelectAllRows={(checked) =>{
+                onSelectAllRows={(checked) => {
                   // table.onSelectAllRows(
                   //   checked,
                   //   data.map((user) => user.id)
@@ -84,7 +130,7 @@ export function NguoiThanView({data, reload}:{ data : responseNguoiThan[], reloa
                 ]}
               />
               <TableBody>
-                {data
+                {newData
                   .slice(
                     table.page * table.rowsPerPage,
                     table.page * table.rowsPerPage + table.rowsPerPage
@@ -112,15 +158,27 @@ export function NguoiThanView({data, reload}:{ data : responseNguoiThan[], reloa
 
         <TablePagination
           component="div"
-          page={table.page}
-          count={data.length}
-          rowsPerPage={table.rowsPerPage}
-          onPageChange={table.onChangePage}
-          rowsPerPageOptions={[5, 10, 25]}
-          onRowsPerPageChange={table.onChangeRowsPerPage}
+          page={searchValue.page}
+          count={totalNguoiThan}
+          rowsPerPage={5}
+          onPageChange={(event: unknown, newPage: number) =>
+            setSearchValue({ ...searchValue, page: newPage })
+          }
+          // rowsPerPageOptions={[5, 10, 25]}
+          onRowsPerPageChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+            setSearchValue({ ...searchValue, page: parseInt(event.target.value, 10) });
+            // onResetPage();
+          }}
         />
       </Card>
-      <UpdateUserForm item={openEdit.item} loading={openEdit.loading} open={openEdit.open} editForm={handleOpenEdit}/>  
+      <DetailFormNguoiThan
+        item={openEdit.item}
+        loading={openEdit.loading}
+        open={openEdit.open}
+        openForm={(open: boolean, item: responseNguoiThan) =>
+          setOpenEdit({ ...openEdit, open, item })
+        }
+      />
     </DashboardContent>
   );
 }

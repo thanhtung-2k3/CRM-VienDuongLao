@@ -14,10 +14,19 @@ type UserTableToolbarProps = {
   numSelected: number;
   filterName: string;
   onFilterName: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  setOpenCreate: ()=>void
+  setOpenCreate: () => void;
+  handleSearch: (value: string) => void;
+  searchValue: string;
 };
 
-export function UserTableToolbar({ numSelected, filterName, onFilterName, setOpenCreate }: UserTableToolbarProps) {
+export function UserTableToolbar({
+  numSelected,
+  filterName,
+  onFilterName,
+  setOpenCreate,
+  handleSearch,
+  searchValue,
+}: UserTableToolbarProps) {
   return (
     <Toolbar
       sx={{
@@ -38,10 +47,10 @@ export function UserTableToolbar({ numSelected, filterName, onFilterName, setOpe
           </Typography>
         ) : (
           <OutlinedInput
-            style={{height:"40px"}}
+            style={{ height: '40px' }}
             fullWidth
-            value={filterName}
-            onChange={onFilterName}
+            value={searchValue}
+            onChange={(e) => handleSearch(e.target.value)}
             placeholder="Tìm kiếm..."
             startAdornment={
               <InputAdornment position="start">

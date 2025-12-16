@@ -10,7 +10,7 @@ import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 
-import { Label } from '../../components/label';
+import { Label, LabelColor } from '../../components/label';
 import { Iconify } from '../../components/iconify';
 // import type { user_Type } from '../../models/user.model';
 import UpdateUserForm from './update-user-form';
@@ -20,6 +20,7 @@ import { toastMessage } from '../../components/customs/toast/toast';
 import type { responseCuDan } from '../../models/cudan.model';
 import DetailFormCuDan from '../../components/customs/form/detailFormCuDan';
 import { cuDanApi } from '../../apis/cuDan.api';
+import { tinhTrangO_Color } from '../../configs/color';
 
 // ----------------------------------------------------------------------
 
@@ -52,16 +53,19 @@ export function UserTableRow({
 
   const handleRemove = () => {
     setLoading(true);
-    cuDanApi.delete(row.id).then((res) => {
-      if (res.success) {
-        toastMessage({ type: 'success', message: res.message });
-        reload()
-      } else {
-        toastMessage({ type: 'error', message: res.message });
-      }
-    }).finally(() => {
-      setLoading(false);
-    });
+    cuDanApi
+      .delete(row.id)
+      .then((res) => {
+        if (res.success) {
+          toastMessage({ type: 'success', message: res.message });
+          reload();
+        } else {
+          toastMessage({ type: 'error', message: res.message });
+        }
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
@@ -99,7 +103,9 @@ export function UserTableRow({
           <Label>{row.tuoi}</Label>
         </TableCell>
         <TableCell>
-          <Label color={row.tinh_trang_o ? 'success' : 'error'}>{row.tinh_trang_o}</Label>
+          <Label color={(tinhTrangO_Color[row.tinh_trang_o] as LabelColor) || "default"}>
+            {row.tinh_trang_o}
+          </Label>
         </TableCell>
         <TableCell align="right">
           <IconButton onClick={handleOpenPopover}>

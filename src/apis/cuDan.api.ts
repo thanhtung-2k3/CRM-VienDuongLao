@@ -9,8 +9,8 @@ export const cuDanApi = {
     });
     return result;
   },
-  getId: async ({ id }: { id: string }) => {
-    const result = await http.request<responseCuDan[]>({
+  getId: async ({ id }: { id: string | number }) => {
+    const result = await http.request<responseCuDan>({
       url: `/api/residents/${id}`,
       method: 'GET',
     });

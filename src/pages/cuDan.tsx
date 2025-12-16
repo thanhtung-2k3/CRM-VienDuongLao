@@ -8,10 +8,12 @@ import { cuDanApi } from '../apis/cuDan.api';
 
 export default function Page() {
   const [cuDans, setCuDans] = useState<responseCuDan[]>([]);
+  const [total, setTotal] = useState(0)
   const fetchData = () => {
     cuDanApi.search().then((res) => {
       if (res.success) {
         setCuDans(res.data);
+        setTotal(res.total)
       }
     });
   };
@@ -22,7 +24,7 @@ export default function Page() {
   return (
     <>
       <title>{`Cư dân - ${CONFIG.appName}`}</title>
-      <CuDanView data={cuDans} reload={fetchData} />
+      <CuDanView data={cuDans} reload={fetchData} total={total}/>
     </>
   );
 }

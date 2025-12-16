@@ -1,20 +1,12 @@
-
-
 import { useState, useCallback, useEffect } from 'react';
 
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
-import Button from '@mui/material/Button';
 import TableBody from '@mui/material/TableBody';
-import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
 
-
-import { DashboardContent } from '../../../layouts/dashboard'; 
- 
-import { Iconify } from '../../../components/iconify';
+import { DashboardContent } from '../../../layouts/dashboard';
 import { Scrollbar } from '../../../components/scrollbar';
 
 import { TableNoData } from '../table-no-data';
@@ -29,31 +21,52 @@ import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 import { useDebounce } from 'minimal-shared/hooks';
 import { cuDanApi } from '../../../apis/cuDan.api';
 
-
-export function CuDanView({data, reload}:{ data : responseCuDan[], reload: () => void }) {
+export function CuDanView({
+  data,
+  reload,
+  total,
+}: {
+  data: responseCuDan[];
+  reload: () => void;
+  total: number;
+}) {
   const [openCreate, setOpenCreate] = useState(false);
-  const [newData, setNewData] = useState<responseCuDan[]>([])
+  const [newData, setNewData] = useState<responseCuDan[]>([]);
   const table = useTable();
   const [filterName, setFilterName] = useState('');
-  const [openEdit, setOpenEdit] = useState({open:false, item: cuDanModel.init, loading: false})
+  const [openEdit, setOpenEdit] = useState({ open: false, item: cuDanModel.init, loading: false });
+  const [totalCuDan, setTotalCuDan] = useState(total);
+  const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 5 });
+  const searchDebounce = useDebounce(searchValue.search, 500);
 
-    const [searchValue, setSearchValue] = useState({search: '', page: 1, size: 10})
-  const searchDebounce = useDebounce(searchValue.search, 500)
-
-  useEffect(()=>{
-    if(searchValue.search != ''){
-        cuDanApi.search(searchValue.size, searchValue.page, searchValue.search)
-        .then((res)=>{
-          if(res.success){
-            setNewData(res.data)
-          }else{
-            setNewData([])
-          }
-        })
-    }else{
-      setNewData(data)
+  useEffect(() => {
+    if (searchValue.search != '') {
+      cuDanApi.search(searchValue.size, searchValue.page + 1, searchValue.search).then((res) => {
+        if (res.success) {
+          setNewData(res.data);
+          setTotalCuDan(res.total);
+          setSearchValue({...searchValue, page: 0})
+        } else {
+          setNewData([]);
+        }
+      });
+    } else {
+      setNewData(data);
+      setSearchValue({ search: '', page: 1, size: 5 });
+      setTotalCuDan(total);
     }
-  },[searchDebounce])
+  }, [searchDebounce]);
+
+  useEffect(() => {
+      cuDanApi.search(searchValue.size, searchValue.page + 1, searchValue.search).then((res) => {
+        if (res.success) {
+          setNewData(res.data);
+          setTotalCuDan(res.total);
+        } else {
+          setNewData([]);
+        }
+      });
+  }, [searchValue.page]);
 
   const dataFiltered: responseCuDan[] = applyFilter({
     inputData: data,
@@ -61,27 +74,25 @@ export function CuDanView({data, reload}:{ data : responseCuDan[], reload: () =>
     filterName,
   });
 
-    const handleOpenEdit = (open:boolean, item: any) =>{
-      setOpenEdit({...openEdit,open,item})
-    }
+  const handleOpenEdit = (open: boolean, item: any) => {
+    setOpenEdit({ ...openEdit, open, item });
+  };
 
-  const notFound = !dataFiltered.length && !!filterName;
-  
-  useEffect(()=>{
-    setNewData(data)
-  },[data])
+  const notFound = !newData.length;
 
-  
+  useEffect(() => {
+    setNewData(data);
+  }, [data]);
 
   return (
     <DashboardContent>
-        <CreateUserForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload}/>
+      <CreateUserForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload} />
       <Card>
         <UserTableToolbar
           numSelected={table.selected.length}
-          OpenForm={()=>setOpenCreate(true)}
+          OpenForm={() => setOpenCreate(true)}
           searchValue={searchValue.search}
-          handleSearch={(value:string)=>setSearchValue({...searchValue, search : value})}
+          handleSearch={(value: string) => setSearchValue({ ...searchValue, search: value })}
           filterName={filterName}
           onFilterName={(event: React.ChangeEvent<HTMLInputElement>) => {
             setFilterName(event.target.value);
@@ -98,11 +109,11 @@ export function CuDanView({data, reload}:{ data : responseCuDan[], reload: () =>
                 rowCount={data.length}
                 numSelected={table.selected.length}
                 onSort={table.onSort}
-                onSelectAllRows={(checked) =>{
+                onSelectAllRows={(checked) => {
                   table.onSelectAllRows(
                     checked,
                     data.map((user) => user.ma_cu_dan.toString())
-                  )
+                  );
                 }}
                 headLabel={[
                   { id: '' },
@@ -120,7 +131,7 @@ export function CuDanView({data, reload}:{ data : responseCuDan[], reload: () =>
                     table.page * table.rowsPerPage,
                     table.page * table.rowsPerPage + table.rowsPerPage
                   )
-                  .map((row,i) => (
+                  .map((row, i) => (
                     <UserTableRow
                       key={i}
                       row={row}
@@ -143,15 +154,25 @@ export function CuDanView({data, reload}:{ data : responseCuDan[], reload: () =>
 
         <TablePagination
           component="div"
-          page={table.page}
-          count={data.length}
-          rowsPerPage={table.rowsPerPage}
-          onPageChange={table.onChangePage}
-          rowsPerPageOptions={[5, 10, 25]}
-          onRowsPerPageChange={table.onChangeRowsPerPage}
+          page={searchValue.page}
+          count={totalCuDan}
+          rowsPerPage={5}
+          onPageChange={(event: unknown, newPage: number) =>
+            setSearchValue({ ...searchValue, page: newPage })
+          }
+          // rowsPerPageOptions={[5, 10, 25]}
+          onRowsPerPageChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+            setSearchValue({ ...searchValue, page: parseInt(event.target.value, 10) });
+            // onResetPage();
+          }}
         />
       </Card>
-      <UpdateUserForm item={openEdit.item} loading={openEdit.loading} open={openEdit.open} editForm={handleOpenEdit}/>  
+      <UpdateUserForm
+        item={openEdit.item}
+        loading={openEdit.loading}
+        open={openEdit.open}
+        editForm={handleOpenEdit}
+      />
     </DashboardContent>
   );
 }
