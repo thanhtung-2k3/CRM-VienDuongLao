@@ -1,0 +1,131 @@
+import type { responseBaoCao } from './baocao.model';
+
+const maNguoiThan = {
+  id: 0,
+  order: '',
+  value: '',
+};
+
+export const gioiTinh = [
+  {
+    id: 'Nam',
+    name: 'Nam',
+  },
+  {
+    id: 'Nữ',
+    name: 'Nữ',
+  },
+  {
+    id: 'Khác',
+    name: 'Khác',
+  },
+];
+
+export const tinhTranO = [
+  {
+    id: 'Đang ở',
+    name: 'Đang ở',
+  },
+  {
+    id: 'Đã xuất viện',
+    name: 'Đã xuất viện',
+  },
+  {
+    id: 'Không rõ',
+    name: 'Không rõ',
+  },
+  {
+    id: 'Đã rời khỏi',
+    name: 'Đã rời khỏi',
+  },
+];
+
+export type responseCuDan = {
+  id: string;
+  ma_cu_dan: string;
+  ho_va_ten: string;
+  ngay_sinh: Date;
+  anh_chan_dung: string;
+  gioi_tinh: 'nam' | 'nu' | 'khac';
+  cccd: string;
+  dia_chi: string;
+  tuoi: number;
+  ngay_bat_dau: Date;
+  tinh_trang_o: 'Đang ở' | 'Đã rời khỏi' | 'Đã xuất viện' | 'Không rõ';
+  tinh_trang_suc_khoe: string;
+  phi_dong: number;
+  thang_dong_phi: number[] | string[];
+  ma_nguoi_than: typeof maNguoiThan[] | [];
+  bao_cao_hinh_anh: responseBaoCao[] | [];
+};
+
+const init = {
+  id: '',
+  ma_cu_dan: '',
+  ho_va_ten: '',
+  ngay_sinh: new Date(),
+  anh_chan_dung: '',
+  gioi_tinh: 'khac' as 'nam' | 'nu' | 'khac',
+  cccd: '',
+  dia_chi: '',
+  tuoi: 0,
+  ngay_bat_dau: new Date(),
+  tinh_trang_o: 'Đang ở' as 'Đang ở' | 'Đã rời khỏi' | 'Đã xuất viện' | 'Không rõ',
+  tinh_trang_suc_khoe: '',
+  phi_dong: 0,
+  thang_dong_phi: [] as 0[] | string[],
+  ma_nguoi_than:  [],
+  bao_cao_hinh_anh: [] as responseBaoCao[] | [],
+};
+
+const create = {
+  ho_va_ten: '',
+  ngay_sinh: new Date() as Date,
+  anh_chan_dung: null as File | null ,
+  cccd: '',
+  gioi_tinh: 'nam' as 'nam' | 'nu' | 'khac',
+  tuoi: 0,
+  dia_chi: '',
+  ngay_bat_dau: new Date().toISOString().split('T')[0],
+  tinh_trang_suc_khoe: '',
+  phi_dong: 0,
+  thang_dong_phi: [] as 0[] | string[],
+  tinh_trang_o: 'Đang ở' as 'Đang ở' | 'Đã rời khỏi' | 'Đã xuất viện' | 'Không rõ',
+};
+
+const update = {
+  ho_va_ten: '',
+  ngay_sinh: new Date() as Date,
+  anh_chan_dung: null as File | null,
+  cccd: '',
+  gioi_tinh: 'nam' as 'nam' | 'nu' | 'khac',
+  tuoi: 0,
+  dia_chi: '',
+  ngay_bat_dau: new Date() as Date,
+  tinh_trang_suc_khoe: '',
+  phi_dong: 0,
+  thang_dong_phi: [] as 0[] | string[],
+  tinh_trang_o: 'Đang ở' as 'Đang ở' | 'Đã rời khỏi' | 'Đã xuất viện' | 'Không rõ',
+};
+
+export const cuDanModel = {
+  init,
+  create,
+  update,
+};
+
+export type createCuDan = typeof create;
+export type updateCuDan =  {
+  ho_va_ten?: string,
+  ngay_sinh?: Date,
+  anh_chan_dung?: File | null,
+  cccd?: string,
+  gioi_tinh?: 'nam' | 'nu' | 'khac',
+  tuoi?: number,
+  dia_chi?: string,
+  ngay_bat_dau?:  Date,
+  tinh_trang_suc_khoe?:string,
+  phi_dong?: number,
+  thang_dong_phi?: 0[] | string[],
+  tinh_trang_o?:  'Đang ở' | 'Đã rời khỏi' | 'Đã xuất viện' | 'Không rõ',
+};
