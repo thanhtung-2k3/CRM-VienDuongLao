@@ -6,15 +6,22 @@ export class HttpRespone<T> {
   success: boolean;
   message: string;
   error: string;
-total: number;
+  total: number;
 
-  constructor(data: T, statusCode: number, message: string, success: boolean, error: string , total:number) {
+  constructor(
+    data: T,
+    statusCode: number,
+    message: string,
+    success: boolean,
+    error: string,
+    total: number
+  ) {
     this.data = data;
     this.statusCode = statusCode;
     this.message = message;
     this.success = success;
     this.error = error;
-    this.total = total
+    this.total = total;
   }
 }
 
@@ -36,7 +43,7 @@ const getHeader = (type: 'file' | 'json' = 'json') => {
   }
   headers.append(
     'Authorization',
-    'Bearer caresoftLgEg0z2ljbx79Bx0reJW5p84uFmpvQmRxlhp3WqONHXAN3Oa2t1hEjYZ'
+    token.getTokens({bearer: true}).accessToken || "caresoftLgEg0z2ljbx79Bx0reJW5p84uFmpvQmRxlhp3WqONHXAN3Oa2t1hEjYZ"
   );
 
   return headers;

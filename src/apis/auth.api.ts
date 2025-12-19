@@ -1,12 +1,28 @@
-import { http } from "../configs/http";
-import type { responseAuth } from "../models/auth.model";
+import { http } from '../configs/http';
+import type {
+  createAccount,
+  loginAuth,
+  responseCreateAccount,
+  responseLogin,
+  responseOAuth,
+} from '../models/auth.model';
 
 export const authApi = {
-     auth: async () => {
-    const result = await http.request<responseAuth>({
-      url: "/auth/Oauth",
-      method: "GET",
-    });
-    return result;
-  },
-}
+  Oauth: async () =>
+    await http.request<responseOAuth>({
+      url: '/api/me',
+      method: 'GET',
+    }),
+  login: async (body: loginAuth) =>
+    await http.request<responseLogin>({
+      url: '/api/auth/login',
+      method: 'POST',
+      body,
+    }),
+  create: async (body: createAccount) =>
+    await http.request<responseCreateAccount>({
+      url: '/api/account',
+      method: 'POST',
+      body,
+    }),
+};

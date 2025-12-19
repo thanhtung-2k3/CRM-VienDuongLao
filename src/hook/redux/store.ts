@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
 import counterReducer from './reducers/couter'
+import OauthReducer from './reducers/auth'
 
 export const store = configureStore({
     reducer:{
-        counter : counterReducer   
+        counter : counterReducer,
+        Oauth : OauthReducer
     }
 })
 

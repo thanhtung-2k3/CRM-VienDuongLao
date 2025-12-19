@@ -20,6 +20,7 @@ import UpdateUserForm from '../update-user-form';
 import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 import { useDebounce } from 'minimal-shared/hooks';
 import { cuDanApi } from '../../../apis/cuDan.api';
+import { Pagination } from '@mui/material';
 
 export function CuDanView({
   data,
@@ -36,7 +37,7 @@ export function CuDanView({
   const [filterName, setFilterName] = useState('');
   const [openEdit, setOpenEdit] = useState({ open: false, item: cuDanModel.init, loading: false });
   const [totalCuDan, setTotalCuDan] = useState(total);
-  const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 5 });
+  const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 10 });
   const searchDebounce = useDebounce(searchValue.search, 500);
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export function CuDanView({
       });
     } else {
       setNewData(data);
-      setSearchValue({ search: '', page: 1, size: 5 });
+      setSearchValue({ search: '', page: 1, size: 10 });
       setTotalCuDan(total);
     }
   }, [searchDebounce]);
@@ -152,7 +153,7 @@ export function CuDanView({
           </TableContainer>
         </Scrollbar>
 
-        <TablePagination
+        {/* <TablePagination
           component="div"
           page={searchValue.page}
           count={totalCuDan}
@@ -165,7 +166,11 @@ export function CuDanView({
             setSearchValue({ ...searchValue, page: parseInt(event.target.value, 10) });
             // onResetPage();
           }}
-        />
+        /> */}
+
+       <Pagination count={Number((totalCuDan/10).toFixed(0))} page={searchValue.page} onChange={(event: React.ChangeEvent<unknown>, value: number) => {
+            setSearchValue({ ...searchValue, page: value });
+          }} />
       </Card>
       <UpdateUserForm
         item={openEdit.item}
@@ -182,7 +187,7 @@ export function CuDanView({
 export function useTable() {
   const [page, setPage] = useState(0);
   const [orderBy, setOrderBy] = useState('name');
-  const [rowsPerPage, setRowsPerPage] = useState(5);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
   const [selected, setSelected] = useState<string[]>([]);
   const [order, setOrder] = useState<'asc' | 'desc'>('asc');
 

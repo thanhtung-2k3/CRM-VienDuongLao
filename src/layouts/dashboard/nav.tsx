@@ -9,8 +9,7 @@ import { useTheme } from '@mui/material/styles';
 import ListItemButton from '@mui/material/ListItemButton';
 import Drawer, { drawerClasses } from '@mui/material/Drawer';
 
-import { usePathname } from '../../routes/hooks';
-import { RouterLink } from '../../routes/components';
+import { usePathname, useRouter } from '../../routes/hooks';
 
 import { Logo } from '../../components/logo';
 import { Scrollbar } from '../../components/scrollbar';
@@ -20,6 +19,8 @@ import { WorkspacesPopover } from '../components/workspaces-popover';
 
 import type { NavItem } from '../nav-config-dashboard';
 import type { WorkspacesPopoverProps } from '../components/workspaces-popover';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../hook/redux/store';
 
 // ----------------------------------------------------------------------
 
@@ -109,15 +110,22 @@ export function NavMobile({
 
 export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
   const pathname = usePathname();
-
+  const router = useRouter();
+  const stateLogin = useSelector((state: RootState) => state.Oauth);
+  const deny = ['/sign-in', 'sign-in'];
+  const checkPermission = (path: string) => {
+    if (!deny.includes(path)) {
+      if (stateLogin.user.role == 'Admin') {
+        return `/admin${path}`;
+      }
+    }
+    return path;
+  };
   return (
     <>
       <Logo />
-
       {slots?.topArea}
-
       <WorkspacesPopover data={workspaces} sx={{ my: 2 }} />
-
       <Scrollbar fillContent>
         <Box
           component="nav"
@@ -139,14 +147,13 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
             }}
           >
             {data.map((item) => {
-              const isActived = item.path === pathname;
+              const isActived = checkPermission(item.path) === pathname;
 
               return (
                 <ListItem disableGutters disablePadding key={item.title}>
                   <ListItemButton
                     disableGutters
-                    component={RouterLink}
-                    href={item.path}
+                    onClick={() => router.replace(item.path)}
                     sx={[
                       (theme) => ({
                         pl: 2,

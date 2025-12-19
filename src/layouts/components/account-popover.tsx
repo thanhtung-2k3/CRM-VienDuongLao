@@ -13,9 +13,8 @@ import IconButton from '@mui/material/IconButton';
 import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 import { useRouter, usePathname } from '../../routes/hooks';
 import { _myAccount } from '../../_mock';
-// import {removeTokens} from '../../configs/http/token'
-
-// ----------------------------------------------------------------------
+import { useDispatch } from 'react-redux';
+import { logout } from '../../hook/redux/reducers/auth';
 
 export type AccountPopoverProps = IconButtonProps & {
   data?: {
@@ -28,7 +27,7 @@ export type AccountPopoverProps = IconButtonProps & {
 
 export function AccountPopover({ data = [], sx, ...other }: AccountPopoverProps) {
   const router = useRouter();
-
+  const dispatch = useDispatch();
   const pathname = usePathname();
 
   const [openPopover, setOpenPopover] = useState<HTMLButtonElement | null>(null);
@@ -50,9 +49,9 @@ export function AccountPopover({ data = [], sx, ...other }: AccountPopoverProps)
   );
 
   const handleLogout = useCallback(() => {
-    // removeTokens()
+    dispatch(logout())
     router.push('/sign-in');
-  }, [router]);
+  }, []);
 
   return (
     <>

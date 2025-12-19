@@ -112,7 +112,7 @@ export default function Step1({
             variant="outlined"
             size="small"
             type="date"
-            defaultValue={new Date().toISOString().split('T')[0]}
+            // defaultValue={new Date().toISOString().split('T')[0]}
             sx={{ mb: 2 }}
             disabled={isProcessingId}
           />

@@ -1,44 +1,58 @@
-import { useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { useRouter } from '../../routes/hooks';
-
+import { useDispatch, useSelector } from 'react-redux';
 import { Iconify } from '../../components/iconify';
-// import { authApi } from '../../apis/auth';
-// import userModel from '../../models/user.model';
 import { toastMessage } from '../../components/customs/toast/toast';
-
-// ----------------------------------------------------------------------
+import { authApi } from '../../apis/auth.api';
+import { authModel } from '../../models/auth.model';
+import type { loginAuth } from '../../models/auth.model';
+import { auth } from '../../hook/redux/reducers/auth';
+import { useRouter } from '../../routes/hooks';
+import type { RootState } from '../../hook/redux/store';
 
 export function SignInView() {
   const router = useRouter();
+  const stateLogin = useSelector((state: RootState) => state.Oauth);
+  const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
-  // const [formData, setFormData] = useState(userModel.signIn);
+  const [formData, setFormData] = useState<loginAuth>(authModel.login);
 
   const handleSignIn = () => {
-    // authApi.signIn(formData)
-    //   .then((res) => {
-    //     if (res.status === 200) {
-    //         localStorage.setItem('accessToken', res.data.accessToken);
-    //         localStorage.setItem('refreshToken', res.data.refreshToken);
-    //         toastMessage({ type: 'success', message: 'Sign in successful' });
-    //         router.push('/');
-    //       }else{
-    //         toastMessage({ type: 'error', message: 'Sign in failed' });
-    //       }
-    //   })
-    //   .catch((error) => {
-    //     console.error(error);
-    //   });
-  }
+    authApi
+      .login(formData)
+      .then((res) => {
+        if (res.success) {
+          localStorage.setItem('accessToken', res.data.token);
+          authApi.Oauth().then((response) => {
+            if (response.success) {
+              dispatch(auth({ user: response.data, token: res.data.token }));
+              toastMessage({ type: 'success', message: response.message });
+            } else {
+              toastMessage({ type: 'error', message: response.message });
+            }
+          });
+        } else {
+          toastMessage({ type: 'error', message: res.message });
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  };
+
+  useEffect(() => {
+    if (stateLogin.user && stateLogin.token != "") {
+      router.replace('/');
+    }
+  }, [stateLogin]);
 
   const renderForm = (
     <Box
@@ -50,12 +64,11 @@ export function SignInView() {
     >
       <TextField
         fullWidth
-        name="email"
-        label="Email address"
-        defaultValue="example@gmail.com"
-        type='email'
-        // value={formData.email}
-        // onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+        name="username"
+        label="Tên người dùng"
+        defaultValue=""
+        value={formData.username}
+        onChange={(e) => setFormData({ ...formData, username: e.target.value })}
         sx={{ mb: 3 }}
         slotProps={{
           inputLabel: { shrink: true },
@@ -72,8 +85,8 @@ export function SignInView() {
         label="Password"
         defaultValue="demo1234"
         type={showPassword ? 'text' : 'password'}
-        // value={formData.password}
-        // onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+        value={formData.password}
+        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
         slotProps={{
           inputLabel: { shrink: true },
           input: {
@@ -113,7 +126,7 @@ export function SignInView() {
           mb: 5,
         }}
       >
-        <Typography variant="h5">Sign in</Typography>
+        <Typography variant="h5">Đăng nhập</Typography>
         <Typography
           variant="body2"
           sx={{
@@ -127,31 +140,6 @@ export function SignInView() {
         </Typography>
       </Box>
       {renderForm}
-      {/* <Divider sx={{ my: 3, '&::before, &::after': { borderTopStyle: 'dashed' } }}>
-        <Typography
-          variant="overline"
-          sx={{ color: 'text.secondary', fontWeight: 'fontWeightMedium' }}
-        >
-          OR
-        </Typography>
-      </Divider> */}
-      {/* <Box
-        sx={{
-          gap: 1,
-          display: 'flex',
-          justifyContent: 'center',
-        }}
-      >
-        <IconButton color="inherit">
-          <Iconify width={22} icon="socials:google" />
-        </IconButton>
-        <IconButton color="inherit">
-          <Iconify width={22} icon="socials:github" />
-        </IconButton>
-        <IconButton color="inherit">
-          <Iconify width={22} icon="socials:twitter" />
-        </IconButton>
-      </Box> */}
     </>
   );
 }

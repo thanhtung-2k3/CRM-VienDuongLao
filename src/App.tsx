@@ -2,10 +2,15 @@ import './global.css';
 
 import { useEffect } from 'react';
 
-import { usePathname } from './routes/hooks';
+import { usePathname, useRouter } from './routes/hooks';
 
 import { ThemeProvider } from './theme/theme-provider';
-
+import { Provider, useDispatch, useSelector } from 'react-redux';
+import type { RootState } from './hook/redux/store';
+import { store } from './hook/redux/store';
+import { auth } from './hook/redux/reducers/auth';
+import { authApi } from './apis/auth.api';
+import { token } from './configs/http';
 
 // ----------------------------------------------------------------------
 
@@ -14,11 +19,30 @@ type AppProps = {
 };
 
 export default function App({ children }: AppProps) {
+  const router = useRouter();
+  const dispatch = useDispatch();
+  const stateLogin = useSelector((state: RootState) => state.Oauth);
   useScrollToTop();
+  useEffect(() => {
+    authApi.Oauth().then((res) => {
+      if (res.success) {
+        dispatch(auth({ user: res.data, token: localStorage.getItem('accessToken') || '' }));
+      } else {
+        router.replace('sign-in');
+      }
+    });
+  }, []);
 
+  useEffect(() => {
+    if (stateLogin.user.user_id == 0 || stateLogin.token == '') {
+      router.replace('sign-in');
+    } else {
+      router.replace('/');
+    }
+  }, [stateLogin.user]);
   return (
     <ThemeProvider>
-      {children}
+      <Provider store={store}>{children}</Provider>
     </ThemeProvider>
   );
 }

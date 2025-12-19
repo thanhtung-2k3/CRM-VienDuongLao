@@ -54,9 +54,9 @@ export const routesSection: RouteObject[] = [
       </DashboardLayout>
     ),
     children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'cuDan', element: <CuDanPage /> },
-      { path: 'nguoiThan', element: <NguoiThanPage /> },
+      { index: true,path: 'admin', element: <DashboardPage /> },
+      { path: 'admin/cuDan', element: <CuDanPage /> },
+      { path: 'admin/nguoiThan', element: <NguoiThanPage /> },
     ],
   },
   {
