@@ -21,10 +21,10 @@ import { toastMessage } from '../../../components/customs/toast/toast';
 type Prop = {
   open: boolean;
   handleClose: () => void;
-  reload : ()=>void
+  reload: () => void;
 };
 
-export default function CreateForm({ open, handleClose ,reload }: Prop) {
+export default function CreateForm({ open, handleClose, reload }: Prop) {
   // const [formData_cuDan, setFormData_cuDan] = useState<createCuDan>(cuDanModel.create);
   const [formData_nguoiThan, setFormData_nguoiThan] = useState<createNguoiThan>(
     nguoiThanModel.create
@@ -38,22 +38,21 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
     }));
   };
 
-  const clearData = () =>{
-    setFormData_nguoiThan(nguoiThanModel.create)
-  }
+  const clearData = () => {
+    setFormData_nguoiThan(nguoiThanModel.create);
+  };
 
-  const handleCreate = ()=>{
-    nguoiThanApi.create({data:formData_nguoiThan})
-    .then((res)=>{
-      if(res.success){
-        toastMessage({type: "success", message: res.message})
-        handleClose()
-        reload()
-      }else{
-        toastMessage({type: "error", message: res.message})
+  const handleCreate = () => {
+    nguoiThanApi.create({ data: formData_nguoiThan }).then((res) => {
+      if (res.success) {
+        toastMessage({ type: 'success', message: res.message });
+        handleClose();
+        reload();
+      } else {
+        toastMessage({ type: 'error', message: res.message });
       }
-    })
-  }
+    });
+  };
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle>
@@ -61,7 +60,7 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
       </DialogTitle>
 
       <DialogContent dividers>
-        <Box >
+        <Box>
           <Grid container spacing={2} sx={{ mt: 1 }}>
             <Grid size={6}>
               <TextField
@@ -180,7 +179,7 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
           </Grid>
         </Box>
       </DialogContent>
-       <DialogActions>
+      <DialogActions>
         <Button
           onClick={() => {
             handleClose();
@@ -191,9 +190,9 @@ export default function CreateForm({ open, handleClose ,reload }: Prop) {
           Hủy
         </Button>
 
-            <Button onClick={handleCreate} type="submit" variant="contained" color="primary">
-              Tạo
-            </Button>
+        <Button onClick={handleCreate} type="submit" variant="contained" color="primary">
+          Tạo
+        </Button>
       </DialogActions>
     </Dialog>
   );

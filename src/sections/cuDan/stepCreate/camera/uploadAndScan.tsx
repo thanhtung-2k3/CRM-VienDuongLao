@@ -1,4 +1,4 @@
-import { Box, Button, Typography, Paper, CircularProgress } from '@mui/material';
+import { Box, Button, Typography, Paper, CircularProgress, Grid } from '@mui/material';
 import AutorenewIcon from '@mui/icons-material/Autorenew';
 import UploadIcon from '@mui/icons-material/Upload';
 import CameraAltIcon from '@mui/icons-material/CameraAlt';
@@ -11,7 +11,7 @@ const IDCardFormButtons = ({
   setFormData_cuDan,
   formData_cuDan,
   setIsProcessingId,
-  isProcessingId
+  isProcessingId,
 }: {
   setFormData_cuDan: React.Dispatch<React.SetStateAction<createCuDan>>;
   formData_cuDan: createCuDan;
@@ -75,65 +75,56 @@ const IDCardFormButtons = ({
   };
 
   return (
-    <Paper elevation={0} sx={{ borderRadius: 1 }}>
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          marginBottom: 2,
-        }}
-      >
-        <AutorenewIcon color="action" sx={{ marginRight: 1 }} />
-        <Typography variant="body1" color="text.primary">
-          Đọc thông tin từ CCCD/CMND
-        </Typography>
-      </Box>
+    <Grid container spacing={2} sx={{ mt: 1 }} bgcolor="#eff6ff" padding={2} borderRadius={2}>
+      <Grid size={12}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        >
+          <AutorenewIcon color="action" sx={{ marginRight: 1 }} />
+          <Typography variant="body1" color="text.primary">
+            Đọc thông tin từ CCCD/CMND
+          </Typography>
+        </Box>
+      </Grid>
 
-      <Box
-        sx={{
-          display: 'flex',
-          gap: 2,
-          width: '100%',
-        }}
-      >
+      <Grid size={6}>
         <Button
+          fullWidth
           variant="outlined"
           component="label"
           onClick={() => fileInputRef.current?.click()}
           startIcon={<UploadIcon />}
           sx={{
             flexGrow: 1,
-            padding: '12px 16px',
+            padding: '6px 8px',
+
             borderColor: 'divider',
             color: 'primary.main',
           }}
         >
           Tải lên ảnh
         </Button>
+      </Grid>
 
-        <input
-          type="file"
-          accept="image/*"
-          className="hidden"
-          style={{ display: 'none' }}
-          ref={fileInputRef}
-          onChange={handleFileUpload}
-        />
-
+      <Grid size={6}>
         <Button
+          fullWidth
           variant="contained"
           startIcon={<CameraAltIcon />}
           onClick={stream ? closeCamera : handleOpen}
           sx={{
             flexGrow: 1,
-            padding: '12px 16px',
+            padding: '6px 8px',
             backgroundColor: 'primary.main',
             color: 'white',
           }}
         >
-          Quét bằng camera
+          Mở camera
         </Button>
-      </Box>
+      </Grid>
 
       {isProcessingId && (
         <Box sx={{ display: 'flex' }}>
@@ -154,7 +145,7 @@ const IDCardFormButtons = ({
           handleClose={handleClose}
         />
       )}
-    </Paper>
+    </Grid>
   );
 };
 

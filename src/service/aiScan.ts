@@ -7,7 +7,7 @@ const ai = new GoogleGenAI({ apiKey:"AIzaSyBumcvnSsHYKLJJ5LNZrmqnsNbhrcFCkak" })
 export const analyzeResidentHealth = async (resident: responseCuDan): Promise<string> => {
   try {
     const logsText = resident.bao_cao_hinh_anh.map(log => 
-      `- Date: ${log.ngay_bao_cao}, Note: ${log.noi_dung}, BP: ${log.loai_bao_cao}, HR: ${log.ma_cu_dan}, Temp: ${log.tinh_trang_gui}`
+      `- Date: ${log.ngay_chup_bao_cao}, Note: ${log.noi_dung}, BP: ${log.loai_bao_cao}, HR: ${log.ma_cu_dan}, Temp: ${log.tinh_trang_gui}`
     ).join('\n');
 
     const prompt = `

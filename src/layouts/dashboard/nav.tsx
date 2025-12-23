@@ -148,7 +148,6 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
           >
             {data.map((item) => {
               const isActived = checkPermission(item.path) === pathname;
-
               return (
                 <ListItem disableGutters disablePadding key={item.title}>
                   <ListItemButton

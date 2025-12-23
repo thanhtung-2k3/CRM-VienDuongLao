@@ -4,7 +4,6 @@ import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
-import TablePagination from '@mui/material/TablePagination';
 
 import { DashboardContent } from '../../../layouts/dashboard';
 import { Scrollbar } from '../../../components/scrollbar';
@@ -16,11 +15,10 @@ import { TableEmptyRows } from '../table-empty-rows';
 import { UserTableToolbar } from '../user-table-toolbar';
 import { emptyRows, applyFilter, getComparator } from '../utils';
 import CreateUserForm from '../create-user-form';
-import UpdateUserForm from '../update-user-form';
 import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 import { useDebounce } from 'minimal-shared/hooks';
 import { cuDanApi } from '../../../apis/cuDan.api';
-import { Pagination } from '@mui/material';
+import { Box, Pagination } from '@mui/material';
 
 export function CuDanView({
   data,
@@ -42,11 +40,11 @@ export function CuDanView({
 
   useEffect(() => {
     if (searchValue.search != '') {
-      cuDanApi.search(searchValue.size, searchValue.page + 1, searchValue.search).then((res) => {
+      cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
         if (res.success) {
           setNewData(res.data);
           setTotalCuDan(res.total);
-          setSearchValue({...searchValue, page: 0})
+          setSearchValue({ ...searchValue, page: 0 });
         } else {
           setNewData([]);
         }
@@ -59,21 +57,16 @@ export function CuDanView({
   }, [searchDebounce]);
 
   useEffect(() => {
-      cuDanApi.search(searchValue.size, searchValue.page + 1, searchValue.search).then((res) => {
-        if (res.success) {
-          setNewData(res.data);
-          setTotalCuDan(res.total);
-        } else {
-          setNewData([]);
-        }
-      });
+    cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
+      if (res.success) {
+        setNewData(res.data);
+        setTotalCuDan(res.total);
+      } else {
+        setNewData([]);
+      }
+    });
   }, [searchValue.page]);
 
-  const dataFiltered: responseCuDan[] = applyFilter({
-    inputData: data,
-    comparator: getComparator(table.order, table.orderBy),
-    filterName,
-  });
 
   const handleOpenEdit = (open: boolean, item: any) => {
     setOpenEdit({ ...openEdit, open, item });
@@ -117,11 +110,8 @@ export function CuDanView({
                   );
                 }}
                 headLabel={[
-                  { id: '' },
-                  { id: 'ten', label: 'Họ và tên' },
+                  { id: 'ten', label: 'Cư dân' },
                   { id: 'cccd', label: 'CCCD/CMND' },
-                  { id: 'gioiTinh', label: 'Giới tính' },
-                  { id: 'tuoi', label: 'Tuổi' },
                   { id: 'tinhTrang', label: 'Tình trạng ở' },
                   { id: '' },
                 ]}
@@ -136,8 +126,8 @@ export function CuDanView({
                     <UserTableRow
                       key={i}
                       row={row}
-                      selected={table.selected.includes(row.ma_cu_dan.toString())}
-                      onSelectRow={() => table.onSelectRow(row.ma_cu_dan.toString())}
+                      selected={table.selected.includes(row.id.toString())}
+                      onSelectRow={() => table.onSelectRow(row.id.toString())}
                       editForm={handleOpenEdit}
                       reload={reload}
                     />
@@ -146,38 +136,31 @@ export function CuDanView({
                   height={68}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, data.length)}
                 />
-
                 {notFound && <TableNoData searchQuery={filterName} />}
               </TableBody>
             </Table>
           </TableContainer>
         </Scrollbar>
 
-        {/* <TablePagination
-          component="div"
-          page={searchValue.page}
-          count={totalCuDan}
-          rowsPerPage={5}
-          onPageChange={(event: unknown, newPage: number) =>
-            setSearchValue({ ...searchValue, page: newPage })
-          }
-          // rowsPerPageOptions={[5, 10, 25]}
-          onRowsPerPageChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-            setSearchValue({ ...searchValue, page: parseInt(event.target.value, 10) });
-            // onResetPage();
-          }}
-        /> */}
-
-       <Pagination count={Number((totalCuDan/10).toFixed(0))} page={searchValue.page} onChange={(event: React.ChangeEvent<unknown>, value: number) => {
-            setSearchValue({ ...searchValue, page: value });
-          }} />
+        <Box display="flex" justifyContent="right">
+          <Pagination
+            style={{padding: "5px"}}
+            count={Math.ceil(totalCuDan / 10)}
+            page={searchValue.page}
+            onChange={(event: React.ChangeEvent<unknown>, value: number) => {
+              console.log("new page : " ,value)
+              console.log("current page : ", searchValue.page)
+              setSearchValue({ ...searchValue, page: value  });
+            }}
+          />
+        </Box>
       </Card>
-      <UpdateUserForm
+      {/* <UpdateUserForm
         item={openEdit.item}
         loading={openEdit.loading}
         open={openEdit.open}
         editForm={handleOpenEdit}
-      />
+      /> */}
     </DashboardContent>
   );
 }

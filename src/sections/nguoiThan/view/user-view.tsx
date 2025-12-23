@@ -4,7 +4,6 @@ import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
-import TablePagination from '@mui/material/TablePagination';
 
 import { DashboardContent } from '../../../layouts/dashboard';
 
@@ -21,6 +20,7 @@ import { nguoiThanModel, type responseNguoiThan } from '../../../models/nguoitha
 import DetailFormNguoiThan from '../../../components/customs/form/detailFormNguoiThan';
 import { useDebounce } from 'minimal-shared/hooks';
 import { nguoiThanApi } from '../../../apis/nguoiThan.api';
+import { Box, Pagination } from '@mui/material';
 
 export function NguoiThanView({
   data,
@@ -41,7 +41,7 @@ export function NguoiThanView({
     item: nguoiThanModel.init,
     loading: false,
   });
-  const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 5 });
+  const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 10 });
   const searchDebounce = useDebounce(searchValue.search, 500);
 
   const dataFiltered: responseNguoiThan[] = applyFilter({
@@ -59,7 +59,7 @@ export function NguoiThanView({
   useEffect(() => {
     if (searchValue.search != '') {
       nguoiThanApi
-        .search(searchValue.size, searchValue.page + 1, searchValue.search)
+        .search(searchValue.size, searchValue.page, searchValue.search)
         .then((res) => {
           if (res.success) {
             setNewData(res.data);
@@ -71,13 +71,13 @@ export function NguoiThanView({
         });
     } else {
       setNewData(data);
-      setSearchValue({ search: '', page: 1, size: 5 });
+      setSearchValue({ search: '', page: 1, size: 10 });
       setTotalNguoiThan(total);
     }
   }, [searchDebounce]);
 
   useEffect(() => {
-    nguoiThanApi.search(searchValue.size, searchValue.page + 1, searchValue.search).then((res) => {
+    nguoiThanApi.search(searchValue.size, searchValue.page , searchValue.search).then((res) => {
       if (res.success) {
         setNewData(res.data);
         setTotalNguoiThan(res.total);
@@ -156,20 +156,18 @@ export function NguoiThanView({
           </TableContainer>
         </Scrollbar>
 
-        <TablePagination
-          component="div"
-          page={searchValue.page}
-          count={totalNguoiThan}
-          rowsPerPage={5}
-          onPageChange={(event: unknown, newPage: number) =>
-            setSearchValue({ ...searchValue, page: newPage })
-          }
-          // rowsPerPageOptions={[5, 10, 25]}
-          onRowsPerPageChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-            setSearchValue({ ...searchValue, page: parseInt(event.target.value, 10) });
-            // onResetPage();
-          }}
-        />
+       <Box display="flex" justifyContent="right">
+          <Pagination
+            style={{padding: "5px"}}
+            count={Math.ceil(totalNguoiThan / 10)}
+            page={searchValue.page}
+            onChange={(event: React.ChangeEvent<unknown>, value: number) => {
+              console.log("new page : " ,value)
+              console.log("current page : ", searchValue.page)
+              setSearchValue({ ...searchValue, page: value  });
+            }}
+          />
+        </Box>
       </Card>
       <DetailFormNguoiThan
         item={openEdit.item}
@@ -188,7 +186,7 @@ export function NguoiThanView({
 export function useTable() {
   const [page, setPage] = useState(0);
   const [orderBy, setOrderBy] = useState('name');
-  const [rowsPerPage, setRowsPerPage] = useState(5);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
   const [selected, setSelected] = useState<string[]>([]);
   const [order, setOrder] = useState<'asc' | 'desc'>('asc');
 

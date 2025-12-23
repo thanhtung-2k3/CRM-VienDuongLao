@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
@@ -17,6 +18,10 @@ import Step1 from './stepCreate/step1';
 import { cuDanApi } from '../../apis/cuDan.api';
 import { toastMessage } from '../../components/customs/toast/toast';
 import { convert_FormData, toTitleCase } from '../../utils/form_data';
+import { fGetAge } from '../../utils/format-time';
+import IDCardFormButtons from './stepCreate/camera/uploadAndScan';
+import DialogFindTableNguoiThan from '../../components/customs/form/dialogFindTableNguoiThan';
+import { type responseNguoiThan } from '../../models/nguoithan.model';
 
 type Props = {
   open: boolean;
@@ -27,9 +32,15 @@ type Props = {
 export default function CreateUserForm({ open, handleClose, reload = () => {} }: Props) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
+  const [nguoiThan, setNguoiThan] = useState<responseNguoiThan[]>([])
   const [formData_cuDan, setFormData_cuDan] = useState<createCuDan>(cuDanModel.create);
   const defaultImage = 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png';
-
+  const [isProcessingId, setIsProcessingId] = useState(false);
+  const [dialogFindNguoiThan, setDialogFindNguoiThan] = useState({
+    state: false,
+    itemName: '',
+    idItem: '',
+  });
   const clearData = () => {
     setFormData_cuDan(cuDanModel.create);
     // setFormData_nguoiThan(nguoiThanModel.create);
@@ -46,14 +57,20 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
   const handleCreate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    const danhSachNguoiThan = ()=>{
+      const list : string[] = []
+      nguoiThan.forEach((value)=> list.push(value.ma_nguoi_than))
+      return list
+    }
     let dataBody: FormData | { [key: string]: any };
 
     if (!formData_cuDan.anh_chan_dung) {
-      dataBody = formData_cuDan;
+      dataBody = { ...formData_cuDan, tuoi: fGetAge(formData_cuDan.ngay_sinh) || 0,ma_nguoi_than: danhSachNguoiThan()  };
     } else {
       dataBody = convert_FormData({
         ...formData_cuDan,
         ho_va_ten: toTitleCase(formData_cuDan.ho_va_ten),
+        tuoi: fGetAge(formData_cuDan.ngay_sinh) || 0,
       });
     }
 
@@ -75,19 +92,38 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <Box component="form" onSubmit={(e) => handleCreate(e)}>
         <DialogTitle>
-          <Typography variant="h5">Thêm cư dân</Typography>
+          <Typography variant="h5">Thêm thông tin cư dân</Typography>
         </DialogTitle>
 
         <DialogContent dividers>
           {loading && <Progress />}
           {!loading && (
             <Grid container spacing={2} sx={{ mt: 1 }}>
+              <Grid>
+                {!isProcessingId && (
+                  <IDCardFormButtons
+                    setFormData_cuDan={setFormData_cuDan}
+                    formData_cuDan={formData_cuDan}
+                    setIsProcessingId={setIsProcessingId}
+                    isProcessingId={isProcessingId}
+                  />
+                )}
+                {isProcessingId && (
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      justifyItems: 'center',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      height: '50px',
+                      width: '100%',
+                    }}
+                  >
+                    <CircularProgress />
+                  </Box>
+                )}
+              </Grid>
               <Grid size={4}>
-                <div className="content" style={{ marginTop: '20px', textAlign: 'center' }}>
-                  <Typography variant="h6" gutterBottom>
-                    Cư dân mới
-                  </Typography>
-                </div>
                 <div style={{ marginTop: '5%', textAlign: 'center' }}>
                   <img
                     src={
@@ -107,12 +143,12 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
                     onClick={() => fileInputRef.current?.click()}
                     sx={{
                       flexGrow: 1,
-                      padding: '12px 16px',
+                      padding: '6px 8px',
                       borderColor: 'divider',
                       color: 'primary.main',
                     }}
                   >
-                    Tải lên cư dân
+                    {formData_cuDan.anh_chan_dung == null ? 'Tải hình lên ' : 'Đổi hình'}
                   </Button>
                   <input
                     type="file"
@@ -136,6 +172,15 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
                     setFormData_cuDan={setFormData_cuDan}
                   />
                 </Box>
+                <Button
+                  onClick={() => {
+                    setDialogFindNguoiThan({state:true, itemName:'', idItem:""})
+                  }}
+                  color="primary"
+                  variant="outlined"
+                >
+                  Chọn người thân
+                </Button>
               </Grid>
             </Grid>
           )}
@@ -146,15 +191,23 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
               handleClose();
               clearData();
             }}
-            color="inherit"
+            color="error"
+            variant="outlined"
           >
             Hủy
           </Button>
-          <Button type="submit" color="inherit">
+          <Button type="submit" color="primary" variant="outlined">
             Tạo
           </Button>
         </DialogActions>
       </Box>
+      <DialogFindTableNguoiThan
+        open={dialogFindNguoiThan.state}
+        openForm={() => setDialogFindNguoiThan({ state: false, itemName: '', idItem: '' })}
+        setValue={(item:responseNguoiThan, type:"add" | "reduce") => type == "add" ? setNguoiThan([...nguoiThan, item]):  setNguoiThan(nguoiThan.filter(value => value.id != item.id))}
+
+        item={nguoiThan}
+      />
     </Dialog>
   );
 }

@@ -12,10 +12,7 @@ import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 
 import { Label, LabelColor } from '../../components/label';
 import { Iconify } from '../../components/iconify';
-// import type { user_Type } from '../../models/user.model';
-import UpdateUserForm from './update-user-form';
 import DeleteConfirmationDialog from '../../components/customs/form/deleteForm';
-// import { userApi } from '../../apis/user.api';
 import { toastMessage } from '../../components/customs/toast/toast';
 import type { responseCuDan } from '../../models/cudan.model';
 import DetailFormCuDan from '../../components/customs/form/detailFormCuDan';
@@ -75,35 +72,41 @@ export function UserTableRow({
           <Checkbox disableRipple checked={selected} onChange={onSelectRow} />
         </TableCell>
 
-        <TableCell component="th" scope="row">
+        <TableCell component="th" scope="row" sx={{display:"flex"}} >
           <Box
             sx={{
-              gap: 2,
+              gap: 1,
               display: 'flex',
               alignItems: 'center',
             }}
           >
             <Avatar alt={row.ho_va_ten} src={row.anh_chan_dung} />
           </Box>
-        </TableCell>
-        <TableCell component="th" scope="row">
-          <Box
-            sx={{
-              gap: 2,
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            {row.ho_va_ten}
+          <Box component="th" scope="row" sx={{ display: 'flex', flexDirection: 'column', marginLeft: "10px" }}>
+            <Box
+              sx={{
+                gap: 2,
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              {row.ho_va_ten}
+            </Box>
+            <Box
+              sx={{
+                // gap: 2,
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              <Label>{row.tuoi}</Label> &nbsp;- &nbsp;{row.gioi_tinh}
+            </Box>
           </Box>
         </TableCell>
+
         <TableCell>{row.cccd}</TableCell>
-        <TableCell>{row.gioi_tinh}</TableCell>
         <TableCell>
-          <Label>{row.tuoi}</Label>
-        </TableCell>
-        <TableCell>
-          <Label color={(tinhTrangO_Color[row.tinh_trang_o] as LabelColor) || "default"}>
+          <Label color={(tinhTrangO_Color[row.tinh_trang_o] as LabelColor) || 'default'}>
             {row.tinh_trang_o}
           </Label>
         </TableCell>

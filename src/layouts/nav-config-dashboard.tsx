@@ -27,6 +27,17 @@ export const navData = [
     path: '/nguoiThan',
     icon: icon('ic-user3'),
   },
+    {
+    title: 'Tài khoản',
+    path: '/taiKhoan',
+    icon: icon('ic-user3'),
+  },
+
+    {
+    title: 'Báo cáo',
+    path: '/baocao',
+    icon: icon('ic-user3'),
+  },
   
   // ,
   // {

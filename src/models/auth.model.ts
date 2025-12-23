@@ -19,6 +19,7 @@ export type responseCreateAccount = {
 const login = {
   username: '',
   password: '',
+  remember: false,
 };
 
 const create = {
@@ -44,7 +45,7 @@ const me = {
 export const authModel = {
   login,
   create,
-  me
+  me,
 };
 
 export type loginAuth = typeof login;

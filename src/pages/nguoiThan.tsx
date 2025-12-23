@@ -9,7 +9,7 @@ import { nguoiThanApi } from '../apis/nguoiThan.api';
 export default function Page() {
   const [nguoiThans, setNguoiThans] = useState<responseNguoiThan[]>([]);
   const [total, setTotal] = useState(0)
-  const fetchData = (page =1,size= 5) => {
+  const fetchData = (page =1,size= 10) => {
    nguoiThanApi.search(size,page)
    .then((res)=>{
     if(res.success){

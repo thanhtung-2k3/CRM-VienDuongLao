@@ -1,5 +1,4 @@
 export const roles = [
-    {id:"client", name :"Client"},
-    {id: "admin", name :"Admin"}
-    
+    {id:"User", name :"User"},
+    {id: "Admin", name :"Admin"}
 ]

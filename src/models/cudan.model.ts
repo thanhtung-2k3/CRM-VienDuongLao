@@ -47,7 +47,7 @@ export type responseCuDan = {
   ngay_sinh: Date;
   anh_chan_dung: string;
   gioi_tinh: 'nam' | 'nu' | 'khac';
-  cccd: string;
+  cccd: string; 
   dia_chi: string;
   tuoi: number;
   ngay_bat_dau: Date;
@@ -91,6 +91,7 @@ const create = {
   phi_dong: 0,
   thang_dong_phi: [] as 0[] | string[],
   tinh_trang_o: 'Đang ở' as 'Đang ở' | 'Đã rời khỏi' | 'Đã xuất viện' | 'Không rõ',
+  ma_nguoi_than: []
 };
 
 const update = {

@@ -42,7 +42,7 @@ export type DashboardLayoutProps = LayoutBaseProps & {
   };
 };
 
-export function DashboardLayout({
+export function DashboardLayout({ 
   sx,
   cssVars,
   children,

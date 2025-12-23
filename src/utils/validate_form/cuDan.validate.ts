@@ -1,5 +1,4 @@
 import type { createCuDan } from '../../models/cudan.model';
-import { FileValidation } from './file';
 import type { ValidationErrors } from './typeError';
 
 export const cuDanCreateValidate = (
@@ -13,11 +12,5 @@ export const cuDanCreateValidate = (
     errors.name = 'Cần ít nhất 3 ký tự';
     errors.state = true;
   }
-
-
-//   if(cuDan.anh_chan_dung!= null){
-//     if(FileValidation(cuDan.anh_chan_dung))
-//   }
-
   return errors;
 };

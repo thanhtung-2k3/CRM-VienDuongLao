@@ -90,3 +90,9 @@ export function fToNow(date: DatePickerFormat): string {
 
   return dayjs(date).toNow(true);
 }
+
+export const fGetAge = (birthDay : Date | string)=>{
+  const birthYear = new Date(birthDay).getFullYear()
+  const currentYear = new Date().getFullYear()
+  return currentYear - birthYear
+}

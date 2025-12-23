@@ -8,6 +8,7 @@ import {
   Grid,
   IconButton,
   Table,
+  TableBody,
   TableCell,
   TableRow,
   TextField,
@@ -26,7 +27,7 @@ import { nguoiThanApi } from '../../../apis/nguoiThan.api';
 import { cuDanApi } from '../../../apis/cuDan.api';
 import { toastMessage } from '../toast/toast';
 import { Iconify } from '../../iconify';
-import { Label, LabelColor } from '../../label';
+import { Label, type LabelColor } from '../../label';
 import { tinhTrangO_Color } from '../../../configs/color';
 
 const ItemCuDan = ({ id }: { id: string | number }) => {
@@ -248,9 +249,12 @@ export default function DetailFormNguoiThan({ item, loading, open, openForm }: P
       <DialogContent style={{ overflow: 'hidden', width: '100%' }}>
         <Table>
           <HeaderTable />
+          <TableBody>
           {data.ma_cu_dan.map((value, index) => (
             <ItemCuDan id={value.id} key={index} />
           ))}
+          </TableBody>
+
         </Table>
       </DialogContent>
 

@@ -1,48 +1,68 @@
+type maBaoCao = {
+  id: number;
+  value: string;
+};
 
-export type responseBaoCao= {
-   ma_bao_cao: string,
-   ngay_bao_cao: Date,
-   noi_dung: string,
-   ma_cu_dan: string
-   loai_bao_cao: 'hang_ngay' | 'hang_tuan' | 'hang_thang',
-   tinh_trang_suc_khoe: string,
-   anh_bao_cao: null | File[]
-   email_gui: string,
-   tinh_trang_gui: 'da_gui' | 'chua_gui'
-}
+export const statusBaoCao = [
+    'Hằng ngày',
+    'Hằng tuần',
+    'Hằng tháng',
+]
 
- const init= {
-   ma_bao_cao: '',
-   ngay_bao_cao: new Date,
-   noi_dung: '',
-   ma_cu_dan: '',
-   loai_bao_cao: 'hang_ngay' as 'hang_ngay' | 'hang_tuan' | 'hang_thang',
-   tinh_trang_suc_khoe: '',
-   anh_bao_cao: null as null | File[],
-   email_gui: '',
-   tinh_trang_gui:'chua_gui' as  'da_gui' | 'chua_gui'
-}
+export type responseBaoCao = {
+  id: number;
+  ten_cu_dan: string;
+  ma_bao_cao: maBaoCao[];
+  ngay_chup_bao_cao: string;
+  noi_dung: string;
+  ma_cu_dan: string;
+  loai_bao_cao:
+    'Hằng ngày'
+    | 'Hằng tuần'
+    | 'Hằng tháng'
+  tinh_trang_suc_khoe: string;
+  anh_bao_cao: null | string[];
+  email_gui: string;
+  tinh_trang_gui: 'da_gui' | 'chua_gui';
+};
+
+const init = {
+  id: 0,
+  ten_cu_dan: '',
+  ma_bao_cao: [{
+    id: 0,
+    value: '',
+  }],
+  ngay_chup_bao_cao: '',
+  noi_dung: '',
+  ma_cu_dan: '',
+  loai_bao_cao: 'Hằng ngày' as  'Hằng ngày'
+    | 'Hằng tuần'
+    | 'Hằng tháng',
+  tinh_trang_suc_khoe: '',
+  anh_bao_cao: null as null | string[],
+  email_gui: '',
+  tinh_trang_gui: 'chua_gui' as 'da_gui' | 'chua_gui',
+};
 
 const create = {
-    ngay_bao_cao: new Date as Date,
-    noi_dung: '',
-    ma_cu_dan: '',
-    loai_bao_cao: 'hang_ngay' as 'hang_ngay' | 'hang_tuan' | 'hang_thang',
-    tinh_trang_suc_khoe: '',
-    anh_bao_cao: null as File[] | null,
-    email_gui: '',
-    tinh_trang_gui: 'chua_gui' as 'da_gui' | 'chua_gui'
-}
+  ngay_chup_bao_cao: new Date() as Date,
+  noi_dung: '',
+  ma_cu_dan: '',
+  loai_bao_cao: 'hang_ngay' as 'hang_ngay' | 'hang_tuan' | 'hang_thang',
+  tinh_trang_suc_khoe: '',
+  anh_bao_cao: null as File[] | null,
+  email_gui: '',
+  tinh_trang_gui: 'chua_gui' as 'da_gui' | 'chua_gui',
+};
 
-const update = {
-
-}
+const update = {};
 
 export const baoCaonModel = {
-    init,
-    create,
-    update
-}
+  init,
+  create,
+  update,
+};
 
 export type createBaoCao = typeof create;
 export type updateBaoCao = typeof update;

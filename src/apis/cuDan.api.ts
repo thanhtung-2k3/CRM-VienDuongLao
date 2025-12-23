@@ -6,6 +6,7 @@ export const cuDanApi = {
     const result = await http.request<responseCuDan[]>({
       url: `/api/residents?size=${size}&page=${page}&search=${search}`,
       method: 'GET',
+      
     });
     return result;
   },

@@ -1,6 +1,7 @@
 import {
   Box,
   CircularProgress,
+  Divider,
   FormControl,
   Grid,
   InputLabel,
@@ -13,7 +14,7 @@ import type { createCuDan } from '../../../models/cudan.model';
 import { gioiTinh } from '../../../models/cudan.model';
 import IDCardFormButtons from './camera/uploadAndScan';
 import { toTitleCase } from '../../../utils/form_data';
-import { nguoiThanModel, responseNguoiThan } from '../../../models/nguoithan.model';
+import { type responseNguoiThan } from '../../../models/nguoithan.model';
 import { useDebounce } from 'minimal-shared/hooks';
 import { nguoiThanApi } from '../../../apis/nguoiThan.api';
 
@@ -44,31 +45,6 @@ export default function Step1({
   }, [debounceCCCD]);
 
   return (
-    <>
-      <Grid size={12} marginBottom={2}>
-        {!isProcessingId && (
-          <IDCardFormButtons
-            setFormData_cuDan={setFormData_cuDan}
-            formData_cuDan={formData_cuDan}
-            setIsProcessingId={setIsProcessingId}
-            isProcessingId={isProcessingId}
-          />
-        )}
-        {isProcessingId && (
-          <Box
-            sx={{
-              display: 'flex',
-              justifyItems: 'center',
-              justifyContent: 'center',
-              alignItems: 'center',
-              height: '50px',
-              width: '100%',
-            }}
-          >
-            <CircularProgress />
-          </Box>
-        )}
-      </Grid>
       <Grid container spacing={2} sx={{ mt: 1 }}>
         <Grid size={6}>
           <TextField
@@ -81,13 +57,13 @@ export default function Step1({
             variant="outlined"
             disabled={isProcessingId}
             size="small"
-            sx={{ mb: 2 }}
+            sx={{ mb: 1 }}
           />
         </Grid>
         <Grid size={6}>
           <TextField
             required
-            label="Cccd"
+            label="CMND/CCCD"
             name="cccd"
             value={formData_cuDan.cccd}
             onChange={handleChange_CuDan}
@@ -97,14 +73,13 @@ export default function Step1({
             type="number"
             disabled={isProcessingId}
             aria-required
-            sx={{ mb: 2 }}
+            sx={{ mb: 1 }}
           />
         </Grid>
 
         <Grid size={6}>
           <TextField
             required
-            // label="Ngày Sinh"
             name="ngay_sinh"
             value={formData_cuDan.ngay_sinh}
             onChange={handleChange_CuDan}
@@ -112,8 +87,8 @@ export default function Step1({
             variant="outlined"
             size="small"
             type="date"
-            // defaultValue={new Date().toISOString().split('T')[0]}
-            sx={{ mb: 2 }}
+
+            sx={{ mb: 1 }}
             disabled={isProcessingId}
           />
         </Grid>
@@ -133,7 +108,6 @@ export default function Step1({
               label="Giới Tính"
               onChange={(e) => setFormData_cuDan({ ...formData_cuDan, gioi_tinh: e.target.value })}
             >
-
               {gioiTinh.map((item, i) => (
                 <MenuItem key={i} value={item.id}>
                   {item.name}
@@ -146,7 +120,7 @@ export default function Step1({
         <Grid size={12}>
           <TextField
             required
-            label=" Đia Chỉ"
+            label=" Địa Chỉ"
             name="dia_chi"
             value={formData_cuDan.dia_chi}
             onChange={handleChange_CuDan}
@@ -154,25 +128,9 @@ export default function Step1({
             disabled={isProcessingId}
             variant="outlined"
             size="small"
-            sx={{ mb: 2 }}
-          />
-        </Grid>
-
-        <Grid size={12}>
-          <TextField
-            required
-            label="CCCD/CMND người thân"
-            name="dia_chi"
-            value={CccdnguoiThan}
-            onChange={(e)=>setCccdNguoiThan(e.target.value)}
-            fullWidth
-            disabled={isProcessingId}
-            variant="outlined"
-            size="small"
-            sx={{ mb: 2 }}
+            sx={{ mb: 1 }}
           />
         </Grid>
       </Grid>
-    </>
   );
 }
