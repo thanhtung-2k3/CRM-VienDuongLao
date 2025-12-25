@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { CONFIG } from '../config-global';
-import { CuDanView } from '../sections/cuDan/view';
-import type { responseCuDan } from '../models/cudan.model';
-import { cuDanApi } from '../apis/cuDan.api';
+import { CONFIG } from '../../config-global';
+import { CuDanView } from '../../sections/cuDan/view';
+import type { responseCuDan } from '../../models/cudan.model';
+import { cuDanApi } from '../../apis/cuDan.api';
 
 // ----------------------------------------------------------------------
 

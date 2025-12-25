@@ -17,7 +17,7 @@ import { toastMessage } from '../../components/customs/toast/toast';
 import type { responseCuDan } from '../../models/cudan.model';
 import DetailFormCuDan from '../../components/customs/form/detailFormCuDan';
 import { cuDanApi } from '../../apis/cuDan.api';
-import { tinhTrangO_Color } from '../../configs/color';
+import { colorGioiTinh, tinhTrangO_Color } from '../../configs/color';
 
 // ----------------------------------------------------------------------
 
@@ -99,7 +99,7 @@ export function UserTableRow({
                 alignItems: 'center',
               }}
             >
-              <Label>{row.tuoi}</Label> &nbsp;- &nbsp;{row.gioi_tinh}
+              <Label>{row.tuoi}</Label> &nbsp;- &nbsp; <Label  >{row.gioi_tinh}</Label>
             </Box>
           </Box>
         </TableCell>

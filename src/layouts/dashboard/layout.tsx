@@ -13,7 +13,7 @@ import { NavMobile, NavDesktop } from './nav';
 import { layoutClasses } from '../core/classes';
 import { _account } from '../nav-config-account';
 import { dashboardLayoutVars } from './css-vars';
-import { navData } from '../nav-config-dashboard';
+import { navData, navDataUser } from '../nav-config-dashboard';
 import { MainSection } from '../core/main-section';
 import { Searchbar } from '../components/searchbar';
 import { _workspaces } from '../nav-config-workspace';
@@ -27,8 +27,8 @@ import { NotificationsPopover } from '../components/notifications-popover';
 import type { MainSectionProps } from '../core/main-section';
 import type { HeaderSectionProps } from '../core/header-section';
 import type { LayoutSectionProps } from '../core/layout-section';
-import {  redirect, useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import type { RootState } from '../../hook/redux/store';
 
 // ----------------------------------------------------------------------
 
@@ -51,20 +51,8 @@ export function DashboardLayout({
 }: DashboardLayoutProps) {
   const theme = useTheme();
   const { value: open, onFalse: onClose, onTrue: onOpen } = useBoolean();
-  const navigate = useNavigate();
-
-  // const handleNavigate = () => {
-  //   const getAccessToken = localStorage.getItem('accessToken');
-  //   if (!getAccessToken) {
-  //     return navigate('/sign-in');
-  //   }
-  //   return null
-  // };
-    
-  //     useEffect(() => {
-  //       handleNavigate();
-  //     }, []);
-
+  const stateLogin = useSelector((state: RootState) => state.Oauth);
+ 
 
   const renderHeader = () => {
     const headerSlotProps: HeaderSectionProps['slotProps'] = {
@@ -88,7 +76,7 @@ export function DashboardLayout({
             onClick={onOpen}
             sx={{ mr: 1, ml: -1, [theme.breakpoints.up(layoutQuery)]: { display: 'none' } }}
           />
-          <NavMobile data={navData} open={open} onClose={onClose} workspaces={_workspaces} />
+          <NavMobile data={stateLogin.user.role == "Admin" ? navData : navDataUser} open={open} onClose={onClose} workspaces={_workspaces} />
         </>
       ),
       rightArea: (
@@ -122,7 +110,7 @@ export function DashboardLayout({
     <LayoutSection
       headerSection={renderHeader()}
       sidebarSection={
-        <NavDesktop data={navData} layoutQuery={layoutQuery} workspaces={_workspaces} />
+        <NavDesktop data={stateLogin.user.role == "Admin" ? navData : navDataUser} layoutQuery={layoutQuery} workspaces={_workspaces} />
       }
 
       footerSection={renderFooter()}

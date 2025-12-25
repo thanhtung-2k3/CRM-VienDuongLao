@@ -3,28 +3,24 @@ import {
   Dialog,
   DialogContent,
   DialogTitle,
-  IconButton,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
 } from '@mui/material';
-import React, { useEffect, useState } from 'react';
-import { Iconify } from '../../iconify';
-import { nguoiThanApi } from '../../../apis/nguoiThan.api';
-import { nguoiThanModel, type responseNguoiThan } from '../../../models/nguoithan.model';
+import {  type responseNguoiThan } from '../../../models/nguoithan.model';
 import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 
 type Props = {
-  item: responseCuDan;
+  item: responseNguoiThan[];
   loading?: boolean;
   open: boolean;
   openForm: (open: boolean, item: responseCuDan) => void;
 };
 
 export default function DialogTableNguoiThan({ item, loading, open, openForm }: Props) {
-
+  
   return (
     <Dialog
       maxWidth="md"
@@ -41,12 +37,12 @@ export default function DialogTableNguoiThan({ item, loading, open, openForm }: 
       >
         Thông tin người thân
       </DialogTitle>
-       <DialogContent>
+      <DialogContent>
         <Table>
           <HeaderTable />
           <TableBody>
-            {item.ma_nguoi_than.map((value, index) => (
-              <ItemNguoiThan id={value.id} key={index} />
+            {item.map((value, index) => (
+              <ItemNguoiThan nguoiThan={value} key={index} />
             ))}
           </TableBody>
         </Table>
@@ -55,59 +51,43 @@ export default function DialogTableNguoiThan({ item, loading, open, openForm }: 
   );
 }
 
-const ItemNguoiThan = ({ id }: { id: string | number }) => {
-  const [nguoiThan, setNguoiThan] = useState<responseNguoiThan>(nguoiThanModel.init);
-  useEffect(() => {
-    nguoiThanApi.getId(id).then((res) => {
-      if (res.success) {
-        setNguoiThan(res.data);
-      }
-    });
-  }, [id]);
-
-  return (
-    <TableRow hover tabIndex={0} style={{ cursor: 'pointer' }}>
-      <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          {nguoiThan.ho_va_ten}
-        </Box>
-      </TableCell>
-      <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          {nguoiThan.moi_quan_he}
-        </Box>
-      </TableCell>
-      <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          {nguoiThan.so_dien_thoai}
-        </Box>
-      </TableCell>
-      <TableCell align="right">
-        <IconButton onClick={() => {}}>
-          <Iconify icon="eva:more-vertical-fill" />
-        </IconButton>
-      </TableCell>
-    </TableRow>
-  );
-};
+const ItemNguoiThan = ({ nguoiThan }: { nguoiThan: responseNguoiThan }) => (
+  <TableRow hover tabIndex={0} style={{ cursor: 'pointer' }}>
+    <TableCell component="th" scope="row">
+      <Box
+        sx={{
+          gap: 2,
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
+        {nguoiThan.ho_va_ten}
+      </Box>
+    </TableCell>
+    <TableCell component="th" scope="row">
+      <Box
+        sx={{
+          gap: 2,
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
+        {nguoiThan.moi_quan_he}
+      </Box>
+    </TableCell>
+    <TableCell component="th" scope="row">
+      <Box
+        sx={{
+          gap: 2,
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
+        {nguoiThan.so_dien_thoai}
+      </Box>
+    </TableCell>
+  </TableRow>
+);
 const HeaderTable = () => (
   <TableHead>
     <TableRow
@@ -148,17 +128,6 @@ const HeaderTable = () => (
           }}
         >
           Số điện thoại
-        </Box>
-      </TableCell>
-      <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          <></>
         </Box>
       </TableCell>
     </TableRow>

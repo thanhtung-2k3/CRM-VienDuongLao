@@ -14,12 +14,13 @@ import React, { useState } from 'react';
 import {
   type responseTaiKhoan,
   taiKhoanModel,
-  updatePassword,
-  type updateTaiKhoan,
+  type updatePassword,
 } from '../../../models/taiKhoan.model';
 import { Iconify } from '../../iconify';
 import { taiKhoanApi } from '../../../apis/taiKhoan.api';
 import { toastMessage } from '../toast/toast';
+import { type RootState } from '../../../hook/redux/store';
+import { useSelector } from 'react-redux';
 
 type Props = {
   item: responseTaiKhoan;
@@ -32,21 +33,23 @@ export default function UpdatePassword({ item, loading, open, openForm }: Props)
   const [data, setData] = useState<responseTaiKhoan>(item);
   const [showNewPassword, setNewShowPassword] = useState(false);
   const [showCofnigPassword, setshowCofnigPassword] = useState(false);
-
   const [formdata, setFormdata] = useState<updatePassword>(taiKhoanModel.updatePassword);
+  const stateLogin = useSelector((state: RootState) => state.Oauth);
+
   const Submit = () => {
-    taiKhoanApi
-      .updatePassword(formdata, item.id)
-      .then((res) => {
-        if (res.message) {
-          toastMessage({ type: 'success', message: res.message });
-        } else {
-          toastMessage({ type: 'error', message: res.message });
-        }
-      })
-      .finally(() => {
-        openForm(false, taiKhoanModel.init);
-      });
+      taiKhoanApi
+        .updatePassword(formdata,stateLogin.user.role == "Admin" ? item.id : stateLogin.user.id)
+        .then((res) => {
+          if (res.message) {
+            toastMessage({ type: 'success', message: res.message });
+          } else {
+            toastMessage({ type: 'error', message: res.message });
+          }
+        })
+        .finally(() => {
+          openForm(false, taiKhoanModel.init);
+        });
+   
   };
   return (
     <Dialog

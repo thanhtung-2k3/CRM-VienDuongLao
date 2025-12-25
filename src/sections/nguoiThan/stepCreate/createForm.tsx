@@ -14,7 +14,7 @@ import {
   Typography,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { createNguoiThan, moiQuanHe, nguoiThanModel } from '../../../models/nguoithan.model';
+import { type createNguoiThan, moiQuanHe, nguoiThanModel } from '../../../models/nguoithan.model';
 import { nguoiThanApi } from '../../../apis/nguoiThan.api';
 import { toastMessage } from '../../../components/customs/toast/toast';
 
@@ -132,15 +132,22 @@ export default function CreateForm({ open, handleClose, reload }: Prop) {
                   id="gioi_tinh-select"
                   name="moi_quan_he"
                   value={formData_nguoiThan.moi_quan_he}
-                  defaultValue={formData_nguoiThan.moi_quan_he}
+                  defaultValue="con"
                   label="Mối quan hệ"
-                  onChange={(e) =>
-                    // setFormData_nguoiThan({ ...formData_nguoiThan, moi_quan_he: e.target.value })
-                    console.log(e.target.value)
-                  }
+                  onChange={(e) => {
+                    setFormData_nguoiThan({
+                      ...formData_nguoiThan,
+                      moi_quan_he: e.target.value as
+                        | 'Con'
+                        | 'Cháu'
+                        | 'Vợ chồng'
+                        | 'Anh chị em'
+                        | 'Khác',
+                    });
+                  }}
                 >
                   {moiQuanHe.map((item, i) => (
-                    <MenuItem key={i} value={item.value}>
+                    <MenuItem key={item.value + i} value={item.value}>
                       {item.label}
                     </MenuItem>
                   ))}

@@ -13,7 +13,13 @@ export const ColorFiled = {
 };
 
 export const colorBaoCao = {
-  ["Hangngay"]: "",
-  ["Hangtuan"]:"",
-  ["Hangthang"]:"",
+  ['Hangngay']: '',
+  ['Hangtuan']: '',
+  ['Hangthang']: '',
+};
+
+export const colorGioiTinh = {
+  ['Nam']: '#2196F3',
+  ['Nữ']: '#E91E63',
+  ['Khác']: '#9E9E9E',
 };

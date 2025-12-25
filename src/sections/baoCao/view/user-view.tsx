@@ -19,6 +19,7 @@ import { useDebounce } from 'minimal-shared/hooks';
 import { Box, Pagination } from '@mui/material';
 import { taiKhoanModel, type responseTaiKhoan } from '../../../models/taiKhoan.model';
 import { responseBaoCao } from '../../../models/baocao.model';
+import CreateBaoCaoForm from '../create-user-form';
 
 export function BaoCaoView({
   data,
@@ -83,7 +84,7 @@ export function BaoCaoView({
 
   return (
     <DashboardContent>
-      {/* <CreateTaiKhoanForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload} /> */}
+      <CreateBaoCaoForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload}/>
       <Card>
         <UserTableToolbar
           numSelected={table.selected.length}
@@ -113,7 +114,7 @@ export function BaoCaoView({
                   // );
                 }}
                 headLabel={[
-                  { id: 'hoVaTen', label: 'Họ và tên' },
+                  { id: 'hoVaTen', label: 'Tên cư dân' },
                   { id: 'ngayBaoCao', label: 'Ngày báo cáo' },
                   { id: 'loaiBaoCao', label: 'Loại báo cáo' },
                   { id: 'anh', label: 'Ảnh' },

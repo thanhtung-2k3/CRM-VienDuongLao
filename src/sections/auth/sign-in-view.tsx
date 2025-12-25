@@ -64,12 +64,13 @@ export function SignInView() {
     >
       <TextField
         fullWidth
-        name="username"
+        name="email"
         label="Tên người dùng"
         defaultValue=""
-        value={formData.username}
-        onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+        value={formData.email}
+        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         sx={{ mb: 3 }}
+        type='email'
         slotProps={{
           inputLabel: { shrink: true },
         }}

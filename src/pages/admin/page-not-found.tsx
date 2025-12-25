@@ -1,6 +1,6 @@
-import { CONFIG } from '../config-global';
+import { CONFIG } from '../../config-global';
 
-import { NotFoundView } from '../sections/error';
+import { NotFoundView } from '../../sections/error';
 
 // ----------------------------------------------------------------------
 

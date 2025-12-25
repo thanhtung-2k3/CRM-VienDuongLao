@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { CONFIG } from '../config-global';
-import { CuDanView } from '../sections/cuDan/view';
-import { taiKhoanApi } from '../apis/taiKhoan.api';
-import type { responseTaiKhoan } from '../models/taiKhoan.model';
-import { TaiKhoanView } from '../sections/taiKhoan/view';
+import { CONFIG } from '../../config-global';
+import { CuDanView } from '../../sections/cuDan/view';
+import { taiKhoanApi } from '../../apis/taiKhoan.api';
+import type { responseTaiKhoan } from '../../models/taiKhoan.model';
+import { TaiKhoanView } from '../../sections/taiKhoan/view';
 
 // ----------------------------------------------------------------------
 

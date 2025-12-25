@@ -78,7 +78,7 @@ export function UserTableToolbar({ numSelected, filterName, onFilterName, OpenFo
         startIcon={<Iconify icon="mingcute:add-line" />}
         onClick={OpenForm}
       >
-        Thêm tài khoản
+        Thêm báo cáo
       </Button>
     </Toolbar>
   );

@@ -16,6 +16,8 @@ import { Avatar, AvatarGroup, Box } from '@mui/material';
 import { colorBaoCao } from '../../configs/color';
 import { removeTonesAndSpaces } from '../../utils/format-string';
 import DetailFormBaoCao from '../../components/customs/form/detailFormBaoCao';
+import { baoCaoApi } from '../../apis/baoCao.api';
+import { toastMessage } from '../../components/customs/toast/toast';
 
 // ----------------------------------------------------------------------
 
@@ -37,7 +39,6 @@ export function BaoCaoTableRow({
   const [openPopover, setOpenPopover] = useState<HTMLButtonElement | null>(null);
   const [loading, setLoading] = useState(false);
   const [openDetail, setOpenDetail] = useState({ state: false, itemName: '', idItem: '' });
- 
   const [openDelete, setOpenDelete] = useState({ state: false, itemName: '', idItem: '' });
   const handleOpenPopover = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     setOpenPopover(event.currentTarget);
@@ -48,27 +49,23 @@ export function BaoCaoTableRow({
   }, []);
 
   const handleRemove = () => {
-    // setLoading(true);
-    // taiKhoanApi
-    //   .delete(row.id)
-    //   .then((res) => {
-    //     if (res.success) {
-    //       toastMessage({ type: 'success', message: res.message });
-    //       reload();
-    //     } else {
-    //       toastMessage({ type: 'error', message: res.message });
-    //     }
-    //   })
-    //   .finally(() => {
-    //     setLoading(false);
-    //   });
+    setLoading(true);
+   baoCaoApi
+      .delete({id:row.id})
+      .then((res) => {
+        if (res.success) {
+          toastMessage({ type: 'success', message: res.message });
+          reload();
+        } else {
+          toastMessage({ type: 'error', message: res.message });
+        }
+      })
+      .finally(() => {
+        setLoading(false);
+      });
 
-  
   };
 
-    useEffect(()=>{
-      console.log(removeTonesAndSpaces(row.loai_bao_cao))
-    },[])
 
   return (
     <>
@@ -81,7 +78,7 @@ export function BaoCaoTableRow({
           component="th"
           scope="row"
           sx={{
-            maxWidth: 120, // Bạn có thể chỉnh con số này tùy theo cột
+            maxWidth: 120,
             whiteSpace: 'discard',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -99,15 +96,16 @@ export function BaoCaoTableRow({
         </TableCell>
         <TableCell>{row.ngay_chup_bao_cao}</TableCell>
         <TableCell>
-          <Label color={(colorBaoCao[removeTonesAndSpaces(row.loai_bao_cao) as "Hangngay" | "Hangthang" | "Hangtuan"] as LabelColor) || 'default'}>{row.loai_bao_cao}</Label>
-        </TableCell>
+          {/* <Label color={(colorBaoCao[removeTonesAndSpaces(row.loai_bao_cao) as "Hangngay" | "Hangthang" | "Hangtuan"] as LabelColor) || 'default'}>{row.loai_bao_cao}</Label> */}
+          <Label >{row.loai_bao_cao}</Label>
 
+        </TableCell>
         <TableCell sx={{
           display: "flex",
           alignItems:"center",
           justifyContent :"Left"
         }}>
-          <AvatarGroup max={2}>
+          <AvatarGroup max={3}>
             {row.anh_bao_cao?.map((url, index) => (
               <Avatar alt={row.ma_bao_cao[0].value + index} src={url} />
             ))}
@@ -155,7 +153,7 @@ export function BaoCaoTableRow({
 
           <MenuItem
             onClick={() => {
-              // setOpenDelete({ state: true, itemName: row.username, idItem: row.id.toString() });
+              setOpenDelete({ state: true, itemName: row.ma_cu_dan, idItem: row.id.toString() });
             }}
             sx={{ color: 'error.main' }}
           >

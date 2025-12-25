@@ -1,4 +1,5 @@
 export type responseOAuth = {
+  id:number
   user_id: number;
   username: string;
   email: string;
@@ -17,7 +18,7 @@ export type responseCreateAccount = {
 };
 
 const login = {
-  username: '',
+  email: '',
   password: '',
   remember: false,
 };
@@ -40,6 +41,7 @@ const me = {
   is_staff: false,
   is_active: false,
   role: 'User' as 'User' | 'Admin',
+  id:0
 };
 
 export const authModel = {

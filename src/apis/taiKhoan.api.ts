@@ -9,10 +9,25 @@ export const taiKhoanApi = {
     });
     return result;
   },
+   getId: async (id:string | number) => {
+    const result = await http.request<responseTaiKhoan>({
+      url: `/api/accounts/${id}`,
+      method: 'GET',
+    });
+    return result;
+  },
   create: async (body: createTaiKhoan) => {
     const result = await http.request<responseTaiKhoan>({
       url: `/api/accounts`,
       method: 'POST',
+      body
+    }); 
+    return result;
+  },
+   updatePasswordUser: async (body: updatePassword) => {
+    const result = await http.request<responseTaiKhoan>({
+      url: `/api/mail/confirm-reset`,
+      method: 'PATCH',
       body
     });
     return result;
@@ -37,6 +52,14 @@ export const taiKhoanApi = {
     const result = await http.request<responseTaiKhoan>({
       url: `/api/accounts/${id}`,
       method: 'DELETE',
+    });
+    return result;
+  },
+  send : async (id: string | number) => {
+    const result = await http.request<responseTaiKhoan>({
+      url: `/api/mail/send-account`,
+      method: 'POST',
+      body:{user_id: id}
     });
     return result;
   }

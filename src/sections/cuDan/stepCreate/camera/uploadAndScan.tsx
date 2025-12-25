@@ -75,7 +75,7 @@ const IDCardFormButtons = ({
   };
 
   return (
-    <Grid container spacing={2} sx={{ mt: 1 }} bgcolor="#eff6ff" padding={2} borderRadius={2}>
+    <Grid container spacing={2}  bgcolor="#eff6ff" padding={2} borderRadius={2}>
       <Grid size={12}>
         <Box
           sx={{

@@ -13,13 +13,17 @@ import {
   Select,
   TextField,
 } from '@mui/material';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { responseCuDan, updateCuDan } from '../../../models/cudan.model';
 import { cuDanModel, gioiTinh, tinhTranO } from '../../../models/cudan.model';
-import { toTitleCase } from '../../../utils/form_data';
+import { convert_FormData, toTitleCase } from '../../../utils/form_data';
 import { cuDanApi } from '../../../apis/cuDan.api';
 import { toastMessage } from '../toast/toast';
 import DialogTableNguoiThan from './dialogTableNguoiThan';
+import DialogFindTableNguoiThan from './dialogFindTableNguoiThan';
+import type { responseNguoiThan } from '../../../models/nguoithan.model';
+import { nguoiThanApi } from '../../../apis/nguoiThan.api';
+import { fGetAge } from '../../../utils/format-time';
 
 type Props = {
   item: responseCuDan;
@@ -29,11 +33,19 @@ type Props = {
 };
 
 export default function DetailFormCuDan({ item, loading, open, openForm }: Props) {
+  const defaultImage = 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png';
+
   const [formData_cuDan, setFormData_cuDan] = useState<updateCuDan>({});
+  const [nguoiThan, setNguoiThan] = useState<responseNguoiThan[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [data, setData] = useState<responseCuDan>(item);
   const [editState, setEditState] = useState(false);
   const [openDetailDialogNguoiThan, setOpenDetailDialogNguoiThan] = useState({
+    state: false,
+    itemName: '',
+    idItem: '',
+  });
+  const [openDialogFindNguoiThan, setOpenopenDialogFindNguoiThan] = useState({
     state: false,
     itemName: '',
     idItem: '',
@@ -53,8 +65,45 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
 
   const submitUpdate = () => {
     if (editState && Object.keys(formData_cuDan).length != 0) {
+      const danhSachNguoiThan = () => {
+        let list = '';
+        nguoiThan.forEach((value) => {
+          list += `${value.ma_nguoi_than},`;
+        });
+        const index = list.lastIndexOf(',');
+        return list.substring(0, index);
+      };
+      let dataBody: FormData | { [key: string]: any };
+      if (!formData_cuDan.anh_chan_dung) {
+        dataBody = { ...formData_cuDan };
+
+        if (formData_cuDan.ngay_sinh) {
+          dataBody = { ...dataBody, tuoi: fGetAge(formData_cuDan.ngay_sinh) };
+        }
+
+        if (nguoiThan.length >= 0) {
+          dataBody = { ...dataBody, ma_nguoi_than: danhSachNguoiThan() };
+        }
+      } else {
+        dataBody = convert_FormData({
+          ...formData_cuDan,
+        });
+
+        if (formData_cuDan.ngay_sinh) {
+          dataBody.append('tuoi', fGetAge(formData_cuDan.ngay_sinh));
+        }
+
+        if (nguoiThan.length >= 0) {
+          dataBody.append('ma_nguoi_than', danhSachNguoiThan());
+        }
+      }
+
       cuDanApi
-        .update({ id: item.id, body: formData_cuDan })
+        .update({
+          id: item.id,
+          body: dataBody,
+          type: formData_cuDan.anh_chan_dung != undefined ? 'file' : 'json',
+        })
         .then((res) => {
           if (res.success) {
             toastMessage({ message: res.message, type: 'success' });
@@ -66,6 +115,25 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
         .finally(() => {});
     }
   };
+
+  useEffect(() => {
+    if (open) {
+      for (let index = 0; index < item.ma_nguoi_than.length; index++) {
+        nguoiThanApi.getId(item.ma_nguoi_than[index].id).then((res) => {
+          if (res.success) {
+            setNguoiThan(pre => [...pre, res.data]);
+          }
+        });
+      }
+    }
+  }, [open]);
+
+
+  const handleClose =()=>{
+    setNguoiThan([])
+    setFormData_cuDan({})
+  }
+ 
   return (
     <>
       <Dialog
@@ -73,6 +141,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
         open={open}
         onClose={() => {
           openForm(false, cuDanModel.init);
+          handleClose()
         }}
         aria-labelledby="delete-dialog-title"
         aria-describedby="delete-dialog-description"
@@ -82,16 +151,37 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
           sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
         >
           <h4>Thông tin {data.ho_va_ten}</h4>
-          <Box>
-            <Button
-              sx={{ marginRight: '5px' }}
-              onClick={() => setOpenDetailDialogNguoiThan ({ state: true, itemName: item.ho_va_ten, idItem: item.id })}
-              color="primary"
-              variant="outlined"
-              disabled={loading}
-            >
-              Xem người thân
-            </Button>
+          <Box display="flex">
+            {!editState && (
+              <Button
+                sx={{ marginRight: '5px' }}
+                onClick={() =>
+                  setOpenDetailDialogNguoiThan({
+                    state: true,
+                    itemName: item.ho_va_ten,
+                    idItem: item.id,
+                  })
+                }
+                color="primary"
+                variant="outlined"
+                disabled={loading}
+              >
+                Xem người thân
+              </Button>
+            )}
+            {editState && (
+              <Button
+                sx={{ marginRight: '5px' }}
+                onClick={() => {
+                  setOpenopenDialogFindNguoiThan({ state: true, itemName: '', idItem: '' });
+                }}
+                color="primary"
+                variant="outlined"
+              >
+                Người thân
+              </Button>
+            )}
+
             <Button
               onClick={() => {
                 setEditState((pre) => !pre);
@@ -113,7 +203,11 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
               <Grid size={4}>
                 <div style={{ marginTop: '5%', textAlign: 'center' }}>
                   <img
-                    src={String(data.anh_chan_dung)}
+                    src={
+                      formData_cuDan.anh_chan_dung && formData_cuDan.anh_chan_dung instanceof File
+                        ? URL.createObjectURL(formData_cuDan.anh_chan_dung)
+                        : String(data.anh_chan_dung) || defaultImage
+                    }
                     alt="create user"
                     style={{
                       width: '100%',
@@ -145,7 +239,15 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
                       className="hidden"
                       style={{ display: 'none' }}
                       ref={fileInputRef}
-                      // onChange={handleFileUpload}
+                      onChange={(e) => {
+                        if (e.target.files) {
+                          setFormData_cuDan({
+                            ...formData_cuDan,
+                            anh_chan_dung: e.target.files[0],
+                          });
+                          // setData({ ...formData_cuDan, anh_chan_dung: e.target.files[0] });
+                        }
+                      }}
                     />
                   </Grid>
                 )}
@@ -170,7 +272,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
                     <Grid size={6}>
                       <TextField
                         required
-                        label="Cccd"
+                        label="CMND/CCCD"
                         name="cccd"
                         value={data.cccd}
                         onChange={handleChange_CuDan}
@@ -313,7 +415,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
           <Button
             onClick={() => {
               openForm(false, cuDanModel.init);
-              setFormData_cuDan({});
+              handleClose()
             }}
             color="primary"
             variant="outlined"
@@ -338,8 +440,18 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
       </Dialog>
       <DialogTableNguoiThan
         open={openDetailDialogNguoiThan.state}
-        item={item}
+        item={nguoiThan}
         openForm={() => setOpenDetailDialogNguoiThan({ state: false, itemName: '', idItem: '' })}
+      />
+      <DialogFindTableNguoiThan
+        open={openDialogFindNguoiThan.state}
+        openForm={() => setOpenopenDialogFindNguoiThan({ state: false, itemName: '', idItem: '' })}
+        setValue={(value1: responseNguoiThan, type: 'add' | 'reduce') =>
+          type == 'add'
+            ? setNguoiThan([...nguoiThan, value1])
+            : setNguoiThan(nguoiThan.filter((value) => value.id != item.id))
+        }
+        item={nguoiThan}
       />
     </>
   );

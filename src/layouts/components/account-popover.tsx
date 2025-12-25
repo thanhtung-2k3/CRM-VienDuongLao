@@ -116,7 +116,7 @@ export function AccountPopover({ data = [], sx, ...other }: AccountPopoverProps)
               },
             },
           }}
-        >
+        > 
           {data.map((option) => (
             <MenuItem
               key={option.label}

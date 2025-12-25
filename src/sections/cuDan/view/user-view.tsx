@@ -39,7 +39,7 @@ export function CuDanView({
   const searchDebounce = useDebounce(searchValue.search, 500);
 
   useEffect(() => {
-    if (searchValue.search != '') {
+    if (searchValue.search.trim() != '') {
       cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
         if (res.success) {
           setNewData(res.data);
@@ -57,6 +57,7 @@ export function CuDanView({
   }, [searchDebounce]);
 
   useEffect(() => {
+
     cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
       if (res.success) {
         setNewData(res.data);
@@ -148,19 +149,11 @@ export function CuDanView({
             count={Math.ceil(totalCuDan / 10)}
             page={searchValue.page}
             onChange={(event: React.ChangeEvent<unknown>, value: number) => {
-              console.log("new page : " ,value)
-              console.log("current page : ", searchValue.page)
               setSearchValue({ ...searchValue, page: value  });
             }}
           />
         </Box>
       </Card>
-      {/* <UpdateUserForm
-        item={openEdit.item}
-        loading={openEdit.loading}
-        open={openEdit.open}
-        editForm={handleOpenEdit}
-      /> */}
     </DashboardContent>
   );
 }

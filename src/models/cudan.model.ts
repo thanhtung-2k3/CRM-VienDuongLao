@@ -97,7 +97,7 @@ const create = {
 const update = {
   ho_va_ten: '',
   ngay_sinh: new Date() as Date,
-  anh_chan_dung: null as File | null,
+  anh_chan_dung: null as File | null | string,
   cccd: '',
   gioi_tinh: 'nam' as 'nam' | 'nu' | 'khac',
   tuoi: 0,
@@ -107,6 +107,7 @@ const update = {
   phi_dong: 0,
   thang_dong_phi: [] as 0[] | string[],
   tinh_trang_o: 'Đang ở' as 'Đang ở' | 'Đã rời khỏi' | 'Đã xuất viện' | 'Không rõ',
+  ma_nguoi_than : []
 };
 
 export const cuDanModel = {
@@ -119,7 +120,7 @@ export type createCuDan = typeof create;
 export type updateCuDan =  {
   ho_va_ten?: string,
   ngay_sinh?: Date,
-  anh_chan_dung?: File | null,
+  anh_chan_dung?: File | null | string,
   cccd?: string,
   gioi_tinh?: 'nam' | 'nu' | 'khac',
   tuoi?: number,
@@ -129,4 +130,5 @@ export type updateCuDan =  {
   phi_dong?: number,
   thang_dong_phi?: 0[] | string[],
   tinh_trang_o?:  'Đang ở' | 'Đã rời khỏi' | 'Đã xuất viện' | 'Không rõ',
+  ma_nguoi_than?: string[] | []
 };

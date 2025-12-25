@@ -1,5 +1,5 @@
 import { http } from "../configs/http";
-import { type responseBaoCao } from "../models/baocao.model";
+import type { createBaoCao, responseBaoCao } from "../models/baocao.model";
 
 export const baoCaoApi = {
   getAll: async (size: number = 10, page: number = 1, search:string = '') => {
@@ -9,6 +9,31 @@ export const baoCaoApi = {
       
     });
     return result;
-  }
+  },
+  getId : async ({id}:{id:number| string})=>{
+    const result = await http.request<responseBaoCao[]>({
+      url: `/api/reports/${id}`,
+      method: 'GET',
+      
+    });
+    return result;
+  },
+  create :async ({body}: {body: FormData | createBaoCao})=>{
+    const result = await http.request<responseBaoCao[]>({
+      url: `/api/reports/`,
+      method: 'POST',
+      body
+      
+    });
+    return result;
+  },
+  delete : async ({id}:{id:number| string})=>{
+    const result = await http.request<responseBaoCao[]>({
+      url: `/api/reports/${id}`,
+      method: 'DELETE',
+      
+    });
+    return result;
+  },
 
 }

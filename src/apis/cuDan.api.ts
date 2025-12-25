@@ -27,11 +27,12 @@ export const cuDanApi = {
     });
     return result;
   },
-  update: async ({ id, body }: { id: string | number; body: updateCuDan }) => {
+  update: async ({ id, body , type = "json"}: { id: string | number; body: updateCuDan | FormData, type ?: "file" | "json" }) => {
     const result = await http.request<responseCuDan>({
       url: `/api/residents/${id}`,
-      method: 'PATCH',
+      method: 'POST',
       body,
+      type
     });
     return result;
   },

@@ -3,13 +3,18 @@ export const status = [
   { id: 'Disable', name: 'Disable' },
 ];
 
-export const  updatePassword = {
+export const updatePassword = {
   new_password: '',
-  confirm_new_password: ''
-}
+  confirm_new_password: '',
+};
 
+const maCuDan = [{
+  id: 0,
+  value: '',
+  order: '',
+}];
 
-export type updatePassword = typeof updatePassword
+export type updatePassword = typeof updatePassword;
 
 export type responseTaiKhoan = {
   id: number;
@@ -20,6 +25,7 @@ export type responseTaiKhoan = {
   status: 'Active' | 'Disable';
   lastLogin: string;
   username: string;
+  ma_cu_dan: typeof maCuDan
 };
 
 export type updateTaiKhoan = {
@@ -28,7 +34,7 @@ export type updateTaiKhoan = {
   email?: string;
   first_name?: string;
   last_name?: string;
-  role?: 'User' | 'Admin' ;
+  role?: 'User' | 'Admin';
   status?: 'Active' | 'Disable';
 };
 
@@ -43,6 +49,7 @@ const init = {
   status: 'Active' as 'Active' | 'Disable',
   lastLogin: '',
   username: '',
+  ma_cu_dan : maCuDan
 };
 
 const create = {
@@ -54,10 +61,8 @@ const create = {
   role: 'User' as 'User' | 'Admin',
 };
 
-
-
 export const taiKhoanModel = {
   create,
   init,
-  updatePassword
+  updatePassword,
 };

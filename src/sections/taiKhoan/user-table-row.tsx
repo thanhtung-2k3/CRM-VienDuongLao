@@ -1,7 +1,6 @@
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
-import Avatar from '@mui/material/Avatar';
 import Popover from '@mui/material/Popover';
 import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
@@ -19,6 +18,7 @@ import type { responseTaiKhoan } from '../../models/taiKhoan.model';
 import { taiKhoanApi } from '../../apis/taiKhoan.api';
 import DetailFormTaiKhoan from '../../components/customs/form/detailFormTaiKoan';
 import UpdatePassword from '../../components/customs/form/updatePassword';
+import SendMailConfirmDialog from '../../components/customs/form/confirmSendEmail';
 
 // ----------------------------------------------------------------------
 
@@ -46,6 +46,8 @@ export function TaiKhoanTableRow({
     idItem: '',
   });
   const [openDelete, setOpenDelete] = useState({ state: false, itemName: '', idItem: '' });
+  const [openSend, setOpenSend] = useState({ state: false, itemName: '', idItem: '' });
+
   const handleOpenPopover = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     setOpenPopover(event.currentTarget);
   }, []);
@@ -70,6 +72,18 @@ export function TaiKhoanTableRow({
         setLoading(false);
       });
   };
+
+  const handleSend = ()=>{
+    taiKhoanApi.send(row.id)
+    .then((res)=>{
+      if(res.success){
+        toastMessage({type:"success", message :res.message})
+      }else{
+        toastMessage({type:"error", message :res.message})
+
+      }
+    })
+  }
 
   return (
     <>
@@ -146,6 +160,14 @@ export function TaiKhoanTableRow({
             <Iconify icon="solar:pen-bold" />
             Đổi mật khẩu
           </MenuItem>
+           <MenuItem
+            onClick={() => {
+              setOpenSend({ state: true, itemName: row.username, idItem: row.id.toString() })
+            }}
+          >
+            <Iconify icon="solar:pen-bold" />
+            Gửi mail
+          </MenuItem>
           <MenuItem
             onClick={() => {
               setOpenDelete({ state: true, itemName: row.username, idItem: row.id.toString() });
@@ -171,6 +193,17 @@ export function TaiKhoanTableRow({
           open={openDetail.state}
           item={row}
           openForm={() => setOpenDetail({ state: false, itemName: '', idItem: '' })}
+        />
+        
+        <SendMailConfirmDialog 
+          onClose={() => setOpenSend({ state: false, itemName: '', idItem: '' })}
+          onConfirm={() => {
+            setOpenSend({ state: false, itemName: '', idItem: '' });
+            handleSend()
+          }}
+          open={openSend.state}
+          itemName={openSend.itemName}
+          loading={loading}
         />
         <UpdatePassword
           open={openUpdatePassword.state}

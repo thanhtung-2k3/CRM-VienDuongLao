@@ -3,11 +3,7 @@ type maBaoCao = {
   value: string;
 };
 
-export const statusBaoCao = [
-    'Hằng ngày',
-    'Hằng tuần',
-    'Hằng tháng',
-]
+export const statusBaoCao = ['Hằng ngày', 'Hằng tuần', 'Hằng tháng'];
 
 export type responseBaoCao = {
   id: number;
@@ -16,10 +12,7 @@ export type responseBaoCao = {
   ngay_chup_bao_cao: string;
   noi_dung: string;
   ma_cu_dan: string;
-  loai_bao_cao:
-    'Hằng ngày'
-    | 'Hằng tuần'
-    | 'Hằng tháng'
+  loai_bao_cao: 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng';
   tinh_trang_suc_khoe: string;
   anh_bao_cao: null | string[];
   email_gui: string;
@@ -29,16 +22,16 @@ export type responseBaoCao = {
 const init = {
   id: 0,
   ten_cu_dan: '',
-  ma_bao_cao: [{
-    id: 0,
-    value: '',
-  }],
+  ma_bao_cao: [
+    {
+      id: 0,
+      value: '',
+    },
+  ],
   ngay_chup_bao_cao: '',
   noi_dung: '',
   ma_cu_dan: '',
-  loai_bao_cao: 'Hằng ngày' as  'Hằng ngày'
-    | 'Hằng tuần'
-    | 'Hằng tháng',
+  loai_bao_cao: 'Hằng ngày' as 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng',
   tinh_trang_suc_khoe: '',
   anh_bao_cao: null as null | string[],
   email_gui: '',
@@ -46,10 +39,11 @@ const init = {
 };
 
 const create = {
+  ten_cu_dan: '',
   ngay_chup_bao_cao: new Date() as Date,
   noi_dung: '',
   ma_cu_dan: '',
-  loai_bao_cao: 'hang_ngay' as 'hang_ngay' | 'hang_tuan' | 'hang_thang',
+  loai_bao_cao: 'Hằng ngày' as 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng',
   tinh_trang_suc_khoe: '',
   anh_bao_cao: null as File[] | null,
   email_gui: '',

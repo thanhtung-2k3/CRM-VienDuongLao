@@ -61,7 +61,6 @@ export default function Step1({
           fullWidth
           variant="outlined"
           size="small"
-          type="number"
           disabled={loading}
           aria-required
           sx={{ mb: 2 }}
@@ -77,7 +76,6 @@ export default function Step1({
           fullWidth
           variant="outlined"
           size="small"
-          type="number"
           disabled={loading}
           aria-required
           sx={{ mb: 2 }}
@@ -101,7 +99,7 @@ export default function Step1({
             onChange={(e) => setFormData({ ...formData, role: e.target.value as 'User' | 'Admin' })}
           >
             {roles.map((item, i) => (
-              <MenuItem key={i} value={item.id}>
+              <MenuItem key={item.name + i } value={item.id}>
                 {item.name}
               </MenuItem>
             ))}

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { CONFIG } from '../config-global';
-import { NguoiThanView } from '../sections/nguoiThan/view';
-import type { responseNguoiThan } from '../models/nguoithan.model';
-import { nguoiThanApi } from '../apis/nguoiThan.api';
+import { CONFIG } from '../../config-global';
+import { NguoiThanView } from '../../sections/nguoiThan/view';
+import type { responseNguoiThan } from '../../models/nguoithan.model';
+import { nguoiThanApi } from '../../apis/nguoiThan.api';
 
 // ----------------------------------------------------------------------
 

@@ -1,4 +1,3 @@
-
 import type { RouteObject } from 'react-router';
 
 import { lazy, Suspense } from 'react';
@@ -11,18 +10,19 @@ import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgr
 import { AuthLayout } from '../layouts/auth/index';
 import { DashboardLayout } from '../layouts/dashboard';
 
-
 import { SnackbarProvider } from 'notistack';
 
 // ----------------------------------------------------------------------
 
 export const DashboardPage = lazy(() => import('../pages/dashboard'));
-export const CuDanPage = lazy(() => import('../pages/cuDan'));
-export const TaiKhoanPage = lazy(() => import('../pages/taiKhoan'));
-export const NguoiThanPage = lazy(() => import('../pages/nguoiThan'));
+export const CuDanPage = lazy(() => import('../pages/admin/cuDan'));
+export const TaiKhoanPage = lazy(() => import('../pages/admin/taiKhoan'));
+export const NguoiThanPage = lazy(() => import('../pages/admin/nguoiThan'));
 export const SignInPage = lazy(() => import('../pages/sign-in'));
-export const Page404 = lazy(() => import('../pages/page-not-found'));
-export const ThongTinPage = lazy(() => import('../pages/thongTin'))
+export const Page404 = lazy(() => import('../pages/admin/page-not-found'));
+export const BaoCaoPage = lazy(() => import('../pages/admin/baoCao'));
+export const CuDanInfo = lazy(() => import('../pages/client/cuDanInfo'));
+export const ChiPhi = lazy(() => import('../pages/client/chiPhi'));
 
 
 const renderFallback = () => (
@@ -57,13 +57,15 @@ export const routesSection: RouteObject[] = [
       </DashboardLayout>
     ),
     children: [
-      { index: true,path: 'admin', element: <DashboardPage /> },
+      { index: true, path: 'admin', element: <DashboardPage /> },
       { path: 'admin/cuDan', element: <CuDanPage /> },
       { path: 'admin/nguoiThan', element: <NguoiThanPage /> },
       { path: 'admin/taiKhoan', element: <TaiKhoanPage /> },
+      { path: 'admin/baocao', element: <BaoCaoPage /> }, 
       { path: 'nguoiThan', element: <NguoiThanPage /> },
-      { path: 'cuDan', element: <CuDanPage /> },
-      {path : 'admin/baocao', element : <ThongTinPage/>}
+      { path: 'cuDan', element: <CuDanInfo /> },
+      { path: 'chiPhi', element: <ChiPhi /> },
+      { path: '/', element: <DashboardPage /> },
     ],
   },
   {

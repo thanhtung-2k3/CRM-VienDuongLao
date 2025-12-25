@@ -1,9 +1,9 @@
 export const moiQuanHe = [
-  { value: 'con', label: 'Con' },
-  { value: 'chau', label: 'Cháu' },
-  { value: 'vo_chong', label: 'Vợ/Chồng' },
-  { value: 'anh_chi_em', label: 'Anh/Chị/Em' },
-  { value: 'khac', label: 'Khác' },
+  { value: 'Con', label: 'Con' },
+  { value: 'Cháu', label: 'Cháu' },
+  { value: 'Vợ/Chồng', label: 'Vợ/Chồng' },
+  { value: 'Anh/Chị/Em', label: 'Anh/Chị/Em' },
+  { value: 'Khác', label: 'Khác' },
 ];
 
 type maCuDan = {
@@ -17,25 +17,25 @@ export type responseNguoiThan = {
   ma_nguoi_than: string;
   ho_va_ten: string;
   so_dien_thoai: string;
-  moi_quan_he: 'con' | 'chau' | 'vo_chong' | 'anh_chi_em' | 'khac';
+  moi_quan_he: 'Con' | 'Cháu' | 'Vợ chồng' | 'Anh chị em' | 'Khác';
   cccd: string;
   dia_chi_thuong_chu: string;
   email: string;
   ghi_chu: string;
-  ma_cu_dan: maCuDan[]
+  ma_cu_dan: maCuDan[];
 };
 
 export const init = {
-  id:'',
+  id: '',
   ma_nguoi_than: '',
   ho_va_ten: '',
   so_dien_thoai: '',
-  moi_quan_he: 'khac' as 'con' | 'chau' | 'vo_chong' | 'anh_chi_em' | 'khac',
+  moi_quan_he:  'Con' as 'Con' | 'Cháu' | 'Vợ chồng' | 'Anh chị em' | 'Khác',
   cccd: '',
   dia_chi_thuong_chu: '',
   email: '',
   ghi_chu: '',
-  ma_cu_dan: [] as maCuDan[]
+  ma_cu_dan: [] as maCuDan[],
 };
 
 const create = {
@@ -46,7 +46,7 @@ const create = {
   dia_chi_thuong_tru: '',
   email: '',
   ghi_chu: '',
-  ma_cu_dan:''
+  ma_cu_dan: '',
 };
 
 const update = {};

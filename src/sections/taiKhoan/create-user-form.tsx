@@ -30,7 +30,7 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
     setFormData(taiKhoanModel.create);
   };
 
-  const handleChange_CuDan = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
       ...prevData,
@@ -64,16 +64,16 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
           <Typography variant="h5">Thêm cư dân</Typography>
         </DialogTitle>
 
-        <DialogContent dividers>
+        <DialogContent dividers> 
           {loading && <Progress />}
           {!loading && (
             <Grid container spacing={2} sx={{ mt: 1 }}>
               <Grid size={12}>
                 <Box sx={{ width: '100%' }}>
                   <Step1
-                    handleChange={handleChange_CuDan}
+                    handleChange={handleChange}
                     formData={formData}
-                    setFormData={()=>{}}
+                    setFormData={setFormData}
                   />
                 </Box>
               </Grid>
