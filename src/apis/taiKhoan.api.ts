@@ -24,11 +24,13 @@ export const taiKhoanApi = {
     }); 
     return result;
   },
-   updatePasswordUser: async (body: updatePassword) => {
+   updatePasswordUser: async (body: updatePassword, token: string) => {
     const result = await http.request<responseTaiKhoan>({
       url: `/api/mail/confirm-reset`,
-      method: 'PATCH',
-      body
+      method: 'POST',
+      body :{...body, token},
+      tokenCustom : token
+
     });
     return result;
   },
@@ -36,7 +38,7 @@ export const taiKhoanApi = {
     const result = await http.request<responseTaiKhoan>({
       url: `/api/accounts/${id}/change-password`,
       method: 'PATCH',
-      body
+      body,
     });
     return result;
   },

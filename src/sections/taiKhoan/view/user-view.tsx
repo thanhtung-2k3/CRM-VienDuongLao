@@ -111,7 +111,6 @@ export function TaiKhoanView({
                   );
                 }}
                 headLabel={[
-                  { id: 'username', label: 'Tên người dùng' },
                   { id: 'email', label: 'Email' },
                   { id: 'role', label: 'Vai trò' },
                   { id: 'status', label: 'Trạng thái' },

@@ -21,6 +21,8 @@ import { taiKhoanApi } from '../../../apis/taiKhoan.api';
 import { toastMessage } from '../toast/toast';
 import { type RootState } from '../../../hook/redux/store';
 import { useSelector } from 'react-redux';
+import { useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { useRouter } from '../../../routes/hooks';
 
 type Props = {
   item: responseTaiKhoan;
@@ -35,10 +37,14 @@ export default function UpdatePassword({ item, loading, open, openForm }: Props)
   const [showCofnigPassword, setshowCofnigPassword] = useState(false);
   const [formdata, setFormdata] = useState<updatePassword>(taiKhoanModel.updatePassword);
   const stateLogin = useSelector((state: RootState) => state.Oauth);
+  const [searchParams] = useSearchParams();
+    const router = useRouter();
+  
 
   const Submit = () => {
+    if (stateLogin.user.role == 'Admin') {
       taiKhoanApi
-        .updatePassword(formdata,stateLogin.user.role == "Admin" ? item.id : stateLogin.user.id)
+        .updatePassword(formdata, item.id)
         .then((res) => {
           if (res.message) {
             toastMessage({ type: 'success', message: res.message });
@@ -49,7 +55,22 @@ export default function UpdatePassword({ item, loading, open, openForm }: Props)
         .finally(() => {
           openForm(false, taiKhoanModel.init);
         });
-   
+    } else {
+      const token = searchParams.get('token');
+      if (token != null) {
+        taiKhoanApi.updatePasswordUser(formdata, token)
+        .then((res) => {
+          if (res.success) {
+            // toastMessage({ type: 'success', message: res.message });
+            router.replace('/sign-in')
+          } else {
+            toastMessage({ type: 'error', message: res.message });
+          }
+        });
+      } else {
+        toastMessage({ type: 'error', message: 'Không tìm thấy mã xác thực' });
+      }
+    }
   };
   return (
     <Dialog

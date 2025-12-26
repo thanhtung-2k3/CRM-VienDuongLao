@@ -1,0 +1,12 @@
+services:
+  vienduonglao-web:
+    build: .
+    container_name: vienduonglao_web
+    restart: always
+    networks:
+      - npm_network # Phải khớp với tên network của NPM bạn đã tìm thấy ở các bước trước
+
+networks:
+  npm_network:
+    external: true
+    name: nginx-proxy-manager_default # Thay tên chính xác của network NPM

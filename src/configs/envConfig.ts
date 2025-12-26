@@ -1,4 +1,4 @@
 export const envConfig={
-    BE_URL_LOCAL:"http://localhost:8000",
+    BE_URL_LOCAL: import.meta.env.VITE_BE_URL,
     BE_URL_DELOYMENT:""
 } 

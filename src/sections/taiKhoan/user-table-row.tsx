@@ -92,17 +92,6 @@ export function TaiKhoanTableRow({
           <Checkbox disableRipple checked={selected} onChange={onSelectRow} />
         </TableCell>
 
-        <TableCell component="th" scope="row">
-          <Box
-            sx={{
-              gap: 2,
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            {row.username}
-          </Box>
-        </TableCell>
         <TableCell>{row.email}</TableCell>
         <TableCell>
           <Label color={(ColorFiled[row.role] as LabelColor) || 'default'}>{row.role}</Label>

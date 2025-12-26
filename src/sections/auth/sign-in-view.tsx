@@ -30,6 +30,7 @@ export function SignInView() {
       .login(formData)
       .then((res) => {
         if (res.success) {
+          
           localStorage.setItem('accessToken', res.data.token);
           authApi.Oauth().then((response) => {
             if (response.success) {

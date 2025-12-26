@@ -11,6 +11,7 @@ import { AuthLayout } from '../layouts/auth/index';
 import { DashboardLayout } from '../layouts/dashboard';
 
 import { SnackbarProvider } from 'notistack';
+import UpdatePass from '../pages/client/updatePass';
 
 // ----------------------------------------------------------------------
 
@@ -73,6 +74,14 @@ export const routesSection: RouteObject[] = [
     element: (
       <AuthLayout>
         <SignInPage />
+      </AuthLayout>
+    ),
+  },
+  {
+     path: 'reset-password',
+    element: (
+      <AuthLayout>
+        <UpdatePass/>
       </AuthLayout>
     ),
   },

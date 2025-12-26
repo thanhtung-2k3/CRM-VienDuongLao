@@ -50,6 +50,13 @@ export function fCurrency(inputValue: InputNumberValue, options?: Options) {
   return fm;
 }
 
+export const formatNumber = (amount: number, locale: string = 'vi-VN'): string =>
+ new Intl.NumberFormat(locale, {
+    style: 'decimal',
+    minimumFractionDigits: 0, 
+    maximumFractionDigits: 2, 
+  }).format(amount);
+
 // ----------------------------------------------------------------------
 
 export function fPercent(inputValue: InputNumberValue, options?: Options) {

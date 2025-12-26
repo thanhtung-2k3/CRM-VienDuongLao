@@ -5,7 +5,7 @@ import type { RootState } from '../../hook/redux/store';
 
 // ----------------------------------------------------------------------
 
-const deny = ['/sign-in','sign-in'];
+const deny = ['/sign-in','sign-in','/reset-password','reset-password'];
 
 export function useRouter() {
   const navigate = useNavigate();

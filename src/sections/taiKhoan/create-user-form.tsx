@@ -61,7 +61,7 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <Box component="form" onSubmit={(e) => handleCreate(e)}>
         <DialogTitle>
-          <Typography variant="h5">Thêm cư dân</Typography>
+          <Typography variant="h5">Thêm tài khoản</Typography>
         </DialogTitle>
 
         <DialogContent dividers> 

@@ -140,6 +140,7 @@ const ResidentProfile = () => {
                 {listNguoiThan.map((value, i) => (
                   <Stack
                     direction="row"
+                    marginBottom={2}
                     spacing={2}
                     alignItems="center"
                     key={value.ma_nguoi_than + i}

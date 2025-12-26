@@ -36,15 +36,21 @@ export const token = {
   },
 };
 
-const getHeader = (type: 'file' | 'json' = 'json') => {
+const getHeader = (type: 'file' | 'json' = 'json', tokenCustom: string) => {
   const headers = new Headers();
   if (type == 'json') {
     headers.append('Content-Type', type == 'json' ? 'application/json' : 'multipart/form-data');
   }
-  headers.append(
-    'Authorization',
-    token.getTokens({bearer: true}).accessToken || "caresoftLgEg0z2ljbx79Bx0reJW5p84uFmpvQmRxlhp3WqONHXAN3Oa2t1hEjYZ"
-  );
+
+  if (!tokenCustom) {
+    headers.append(
+      'Authorization',
+      token.getTokens({ bearer: true }).accessToken ||
+        'caresoftLgEg0z2ljbx79Bx0reJW5p84uFmpvQmRxlhp3WqONHXAN3Oa2t1hEjYZ'
+    );
+  } else {
+    headers.append('Authorization', 'Bearer ' + tokenCustom);
+  }
 
   return headers;
 };
@@ -56,17 +62,19 @@ export const http = {
     method,
     body = undefined,
     log,
+    tokenCustom = '',
   }: {
     url: string;
     type?: 'file' | 'json';
     method: 'POST' | 'GET' | 'PUT' | 'DELETE' | 'PATCH';
     body?: FormData | { [key: string]: any } | undefined;
     log?: boolean;
+    tokenCustom?: string;
   }): Promise<HttpRespone<T>> => {
     const apiUrl = envConfig.BE_URL_LOCAL;
     return await fetch(`${apiUrl}${url}`, {
       method,
-      headers: getHeader(type),
+      headers: getHeader(type, tokenCustom),
       body:
         method == 'GET'
           ? undefined
