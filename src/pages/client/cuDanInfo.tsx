@@ -21,9 +21,8 @@ const ResidentProfile = () => {
   useEffect(() => {
     setListNguoiThan([]);
     if (stateLogin.user.id) {
-      taiKhoanApi.getId(stateLogin.user.id).then((res) => {
-        if (res.success) {
-          cuDanApi.getId({ id: res.data.ma_cu_dan[0].id }).then((response) => {
+      
+          cuDanApi.getId({ id: stateLogin.user.ma_cu_dan[0].id }).then((response) => {
             if (response.success) {
               setCuDan(response.data);
               const list = response.data.ma_nguoi_than;
@@ -39,8 +38,7 @@ const ResidentProfile = () => {
             }
           });
         }
-      });
-    }
+     
   }, []);
   return (
     <Box sx={{ bgcolor: '#f5f7f9', minHeight: '100vh', py: 4 }}>

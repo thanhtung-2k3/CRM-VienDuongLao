@@ -21,6 +21,8 @@ import type { NavItem } from '../nav-config-dashboard';
 import type { WorkspacesPopoverProps } from '../components/workspaces-popover';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../hook/redux/store';
+import { Avatar, ButtonBase, Grid } from '@mui/material';
+import { Iconify } from '../../components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -112,6 +114,7 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
   const pathname = usePathname();
   const router = useRouter();
   const stateLogin = useSelector((state: RootState) => state.Oauth);
+  console.log(stateLogin)
   const deny = ['/sign-in', 'sign-in'];
   const checkPermission = (path: string) => {
     if (!deny.includes(path)) {
@@ -125,7 +128,43 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
     <>
       <Logo />
       {slots?.topArea}
-      <WorkspacesPopover data={workspaces} sx={{ my: 2 }} />
+      
+      {stateLogin.user.role == 'Admin' ? 
+      <WorkspacesPopover data={workspaces} sx={{ my: 2 }} /> : 
+       <ButtonBase
+              disableRipple
+              sx={{
+                pl: 2,
+                py: 3,
+                gap: 1.5,
+                pr: 1.5,
+                width: 1,
+                borderRadius: 1.5,
+                textAlign: 'left',
+                marginBottom: 3,
+                justifyContent: 'flex-start',
+                bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
+                ...sx,
+              }}
+            >
+               <Box component="img" alt={stateLogin.user.last_name} src="https://i0.wp.com/sbcf.fr/wp-content/uploads/2018/03/sbcf-default-avatar.png?ssl=1" sx={{ width: 30, height: 30, borderRadius: '50%' }} />
+              <Box
+                sx={{
+                  gap: 1,
+                  flexGrow: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  typography: 'body2',
+                  fontWeight: 'fontWeightSemiBold',
+                }}
+              >
+                
+                {stateLogin.user.first_name + " "+  stateLogin.user.last_name}
+              </Box>
+      
+              <Iconify width={16} icon="carbon:chevron-sort" sx={{ color: 'text.disabled' }} />
+            </ButtonBase>
+    }
       <Scrollbar fillContent>
         <Box
           component="nav"

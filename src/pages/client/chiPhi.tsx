@@ -64,13 +64,9 @@ const InvoiceApp = () => {
 
   useEffect(() => {
     if (stateLogin.user.id) {
-      taiKhoanApi.getId(stateLogin.user.id).then((res) => {
-        if (res.success) {
-          cuDanApi.getId({ id: res.data.ma_cu_dan[0].id }).then((response) => {
-            if (response.success) {
-              setCuDan(response.data);
-            }
-          });
+      cuDanApi.getId({ id: stateLogin.user.ma_cu_dan[0].id }).then((response) => {
+        if (response.success) {
+          setCuDan(response.data);
         }
       });
     }
@@ -152,8 +148,8 @@ const InvoiceApp = () => {
                   fontWeight="bold"
                   sx={{ color: '#10b981' }}
                 >
-                   {formatNumber(cuDan.phi_dong * 12)}
-                <small style={{ fontSize: 12 }}>VND</small>
+                  {formatNumber(cuDan.phi_dong * 12)}
+                  <small style={{ fontSize: 12 }}>VND</small>
                 </Typography>
               </Box>
               <LinearProgress

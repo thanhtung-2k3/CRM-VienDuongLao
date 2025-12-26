@@ -49,7 +49,7 @@ export const navData = [
 
 export const navDataUser = [
   {
-    title: 'Dashboard',
+    title: 'Thống kê',
     path: '/',
     icon: icon('ic-analytics'),
   },
@@ -65,7 +65,7 @@ export const navDataUser = [
   },
   {
     title: 'Báo cáo',
-    path: '/baocao',
+    path: '/comingsoon',
     icon: icon('ic-user3'),
   },
 ];

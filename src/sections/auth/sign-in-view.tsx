@@ -17,6 +17,7 @@ import type { loginAuth } from '../../models/auth.model';
 import { auth } from '../../hook/redux/reducers/auth';
 import { useRouter } from '../../routes/hooks';
 import type { RootState } from '../../hook/redux/store';
+import { Checkbox, FormControl, FormControlLabel, FormGroup } from '@mui/material';
 
 export function SignInView() {
   const router = useRouter();
@@ -30,10 +31,10 @@ export function SignInView() {
       .login(formData)
       .then((res) => {
         if (res.success) {
-          
           localStorage.setItem('accessToken', res.data.token);
           authApi.Oauth().then((response) => {
             if (response.success) {
+              router.replace('/');
               dispatch(auth({ user: response.data, token: res.data.token }));
               toastMessage({ type: 'success', message: response.message });
             } else {
@@ -50,7 +51,7 @@ export function SignInView() {
   };
 
   useEffect(() => {
-    if (stateLogin.user && stateLogin.token != "") {
+    if (stateLogin.user && stateLogin.token != '') {
       router.replace('/');
     }
   }, [stateLogin]);
@@ -66,25 +67,21 @@ export function SignInView() {
       <TextField
         fullWidth
         name="email"
-        label="Tên người dùng"
+        label="Email"
         defaultValue=""
         value={formData.email}
         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         sx={{ mb: 3 }}
-        type='email'
+        type="email"
         slotProps={{
           inputLabel: { shrink: true },
         }}
       />
 
-      <Link variant="body2" color="inherit" sx={{ mb: 1.5 }}>
-        Forgot password?
-      </Link>
-
       <TextField
         fullWidth
         name="password"
-        label="Password"
+        label="Mật khẩu"
         defaultValue="demo1234"
         type={showPassword ? 'text' : 'password'}
         value={formData.password}
@@ -103,6 +100,18 @@ export function SignInView() {
         }}
         sx={{ mb: 3 }}
       />
+     <FormControl fullWidth sx={{mb: 1.5}}>
+          <FormGroup aria-label="position"  row>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  onChange={(e) => setFormData({ ...formData, remember: e.target.checked })}
+                />
+              }
+              label="Remember me"
+            />
+          </FormGroup>
+        </FormControl>
 
       <Button
         fullWidth

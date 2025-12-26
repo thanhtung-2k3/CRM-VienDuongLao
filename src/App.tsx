@@ -27,11 +27,11 @@ export default function App({ children }: AppProps) {
 
   useScrollToTop();
   useEffect(() => {
-    console.log(currentPathname);
     if (!currentPathname.includes('/reset-password')) {
       authApi.Oauth().then((res) => {
         if (res.success) {
           dispatch(auth({ user: res.data, token: localStorage.getItem('accessToken') || '' }));
+          router.replace(currentPathname);
         } else {
           router.replace('sign-in');
         }
@@ -44,9 +44,9 @@ export default function App({ children }: AppProps) {
   useEffect(() => {
     if (!currentPathname.includes('/reset-password')) {
       if (stateLogin.user.user_id == 0 || stateLogin.token == '') {
-        router.replace('sign-in');
+        // router.replace('sign-in');
       } else {
-        router.replace('/');
+        router.replace(currentPathname.includes("sign-in")?'/':currentPathname);
       }
     } else {
       router.replace(currentPathname);

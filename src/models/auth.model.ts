@@ -1,12 +1,20 @@
+import { cuDanModel } from './cudan.model';
+
+type maCuDan = {
+  id: number;
+  value: string;
+  order: string;
+};
+
 export type responseOAuth = {
-  id:number
+  id: number;
   user_id: number;
-  username: string;
   email: string;
   first_name: string;
   last_name: string;
   is_staff: boolean;
   is_active: boolean;
+  ma_cu_dan: maCuDan[] | [];
   role: 'User' | 'Admin';
 };
 export type responseLogin = {
@@ -24,7 +32,6 @@ const login = {
 };
 
 const create = {
-  username: '',
   password: '',
   email: '',
   firstName: '',
@@ -34,14 +41,20 @@ const create = {
 
 const me = {
   user_id: 0,
-  username: '',
   email: '',
   first_name: '',
   last_name: '',
   is_staff: false,
   is_active: false,
   role: 'User' as 'User' | 'Admin',
-  id:0
+  id: 0,
+  ma_cu_dan: [
+    {
+      id: 0,
+      value: '',
+      order: '',
+    },
+  ],
 };
 
 export const authModel = {

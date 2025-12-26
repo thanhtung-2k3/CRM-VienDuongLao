@@ -24,7 +24,7 @@ export const Page404 = lazy(() => import('../pages/admin/page-not-found'));
 export const BaoCaoPage = lazy(() => import('../pages/admin/baoCao'));
 export const CuDanInfo = lazy(() => import('../pages/client/cuDanInfo'));
 export const ChiPhi = lazy(() => import('../pages/client/chiPhi'));
-
+export const ComingSoon = lazy(() => import('../pages/comingsoon'));
 
 const renderFallback = () => (
   <Box
@@ -62,7 +62,7 @@ export const routesSection: RouteObject[] = [
       { path: 'admin/cuDan', element: <CuDanPage /> },
       { path: 'admin/nguoiThan', element: <NguoiThanPage /> },
       { path: 'admin/taiKhoan', element: <TaiKhoanPage /> },
-      { path: 'admin/baocao', element: <BaoCaoPage /> }, 
+      { path: 'admin/baocao', element: <BaoCaoPage /> },
       { path: 'nguoiThan', element: <NguoiThanPage /> },
       { path: 'cuDan', element: <CuDanInfo /> },
       { path: 'chiPhi', element: <ChiPhi /> },
@@ -78,16 +78,20 @@ export const routesSection: RouteObject[] = [
     ),
   },
   {
-     path: 'reset-password',
+    path: 'reset-password',
     element: (
       <AuthLayout>
-        <UpdatePass/>
+        <UpdatePass />
       </AuthLayout>
     ),
   },
   {
     path: '404',
     element: <Page404 />,
+  },
+  {
+    path: 'comingsoon',
+    element: <ComingSoon />,
   },
   { path: '*', element: <Page404 /> },
 ];

@@ -7,7 +7,7 @@ import { SignInView } from '../sections/auth';
 export default function Page() {
   return (
     <>
-      <title>{`Sign in - ${CONFIG.appName}`}</title>
+      <title>{`Đăng nhập - ${CONFIG.appName}`}</title>
       <SignInView />
     </>
   );
