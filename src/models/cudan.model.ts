@@ -57,6 +57,9 @@ export type responseCuDan = {
   thang_dong_phi: number[] | string[];
   ma_nguoi_than: typeof maNguoiThan[] | [];
   bao_cao_hinh_anh: responseBaoCao[] | [];
+  tong_so_thang: string
+  tong_so_tien_da_dong:number
+
 };
 
 const init = {
@@ -76,6 +79,8 @@ const init = {
   thang_dong_phi: [] as 0[] | string[],
   ma_nguoi_than:  [],
   bao_cao_hinh_anh: [] as responseBaoCao[] | [],
+  tong_so_thang:"",
+  tong_so_tien_da_dong:0
 };
 
 const create = {

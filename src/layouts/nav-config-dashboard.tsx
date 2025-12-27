@@ -2,7 +2,8 @@ import { SvgColor } from '../components/svg-color';
 
 // ----------------------------------------------------------------------
 
-const icon = (name: string) => <SvgColor src={`/assets/icons/navbar/${name}.svg`} />;
+export const icon = (name: string, size: number = 24) => <SvgColor sx={{width: size, height:size}} src={`/assets/icons/custom/${name}.svg`} />;
+
 
 export type NavItem = {
   title: string;
@@ -56,16 +57,16 @@ export const navDataUser = [
   {
     title: 'Cư Dân',
     path: '/cuDan',
-    icon: icon('ic-user3'),
+    icon: icon('ic-user'),
   },
   {
     title: 'Hóa đơn & Chi phí',
     path: '/chiPhi',
-    icon: icon('ic-user3'),
+    icon: icon('ic-thanhtoan'),
   },
   {
     title: 'Báo cáo',
     path: '/comingsoon',
-    icon: icon('ic-user3'),
+    icon: icon('ic-baocao'),
   },
 ];

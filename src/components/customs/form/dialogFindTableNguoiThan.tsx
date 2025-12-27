@@ -1,7 +1,9 @@
 import {
   Box,
+  Button,
   Checkbox,
   Dialog,
+  DialogActions,
   DialogContent,
   DialogTitle,
   IconButton,
@@ -64,7 +66,6 @@ export default function DialogFindTableNguoiThan({ open, openForm, setValue, ite
         Tìm thông tin người thân
         <Box>
           <TextField
-            required
             label="Mã người thân"
             name="ho_va_ten"
             value={searchValue}
@@ -91,6 +92,17 @@ export default function DialogFindTableNguoiThan({ open, openForm, setValue, ite
           </TableBody>
         </Table>
       </DialogContent>
+        <DialogActions>
+        <Button
+          onClick={() => {
+            openForm(false, cuDanModel.init);
+          }}
+          color="primary"
+          variant="outlined"
+        >
+          Chọn
+        </Button>
+      </DialogActions>
     </Dialog>
   );
 }
@@ -105,9 +117,6 @@ const ItemNguoiThan = ({
   setValue: (item: responseNguoiThan,  type:"add" | "reduce") => void;
 }) => {
   const handlePhone = String(nguoiThan.so_dien_thoai).split('-');
-  // const checkId = ()=>{
-  //   return item.map((value)=> value.id == nguoiThan.id )
-  // }
   return (
     <TableRow hover tabIndex={0} style={{ cursor: 'pointer' }}>
       <TableCell component="th" scope="row">

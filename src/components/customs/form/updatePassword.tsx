@@ -85,7 +85,7 @@ export default function UpdatePassword({ item, loading, open, openForm }: Props)
         id="delete-dialog-title"
         sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
       >
-        <h4>Thông tin mật khẩu của {data.username}</h4>
+        <h4>Thông tin mật khẩu của {data.first_name + " " + data.last_name}</h4>
       </DialogTitle>
       <DialogContent style={{ overflow: 'hidden' }}>
         <DialogContentText id="delete-dialog-description">

@@ -1,6 +1,8 @@
 import {
   Box,
+  Button,
   Dialog,
+  DialogActions,
   DialogContent,
   DialogTitle,
   Table,
@@ -9,7 +11,7 @@ import {
   TableHead,
   TableRow,
 } from '@mui/material';
-import {  type responseNguoiThan } from '../../../models/nguoithan.model';
+import { type responseNguoiThan } from '../../../models/nguoithan.model';
 import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 
 type Props = {
@@ -20,7 +22,6 @@ type Props = {
 };
 
 export default function DialogTableNguoiThan({ item, loading, open, openForm }: Props) {
-  
   return (
     <Dialog
       maxWidth="md"
@@ -47,6 +48,7 @@ export default function DialogTableNguoiThan({ item, loading, open, openForm }: 
           </TableBody>
         </Table>
       </DialogContent>
+    
     </Dialog>
   );
 }

@@ -23,20 +23,6 @@ export default function Step1({
   const [loading, setLoading] = useState(false);
   return (
     <Grid container spacing={2} sx={{ mt: 1 }}>
-      <Grid size={6}>
-        <TextField
-          required
-          label="Tên tài khoản"
-          name="username"
-          value={toTitleCase(formData.username)}
-          onChange={handleChange}
-          fullWidth
-          variant="outlined"
-          disabled={loading}
-          size="small"
-          sx={{ mb: 2 }}
-        />
-      </Grid>
 
       <Grid size={6}>
         <TextField
@@ -52,6 +38,32 @@ export default function Step1({
           sx={{ mb: 2 }}
         />
       </Grid>
+
+  <Grid size={6}>
+        <FormControl fullWidth sx={{}}>
+          <InputLabel id="role-select-label">Vai trò</InputLabel>
+          <Select
+            variant="outlined"
+            size="small"
+            required
+            labelId="role-select-label"
+            id="gioi_tinh-select"
+            name="gioi_tinh"
+            value={formData.role}
+            defaultValue="User"
+            disabled={loading}
+            label="Giới Tính"
+            onChange={(e) => setFormData({ ...formData, role: e.target.value as 'User' | 'Admin' })}
+          >
+            {roles.map((item, i) => (
+              <MenuItem key={item.name + i } value={item.id}>
+                {item.name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </Grid>
+
       <Grid size={6}>
         <TextField
           label="Họ"
@@ -82,30 +94,7 @@ export default function Step1({
         />
       </Grid>
 
-      <Grid size={6}>
-        <FormControl fullWidth sx={{}}>
-          <InputLabel id="role-select-label">Vai trò</InputLabel>
-          <Select
-            variant="outlined"
-            size="small"
-            required
-            labelId="role-select-label"
-            id="gioi_tinh-select"
-            name="gioi_tinh"
-            value={formData.role}
-            defaultValue="User"
-            disabled={loading}
-            label="Giới Tính"
-            onChange={(e) => setFormData({ ...formData, role: e.target.value as 'User' | 'Admin' })}
-          >
-            {roles.map((item, i) => (
-              <MenuItem key={item.name + i } value={item.id}>
-                {item.name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      </Grid>
+    
 
       <Grid size={6}>
         <TextField

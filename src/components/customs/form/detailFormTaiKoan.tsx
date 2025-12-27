@@ -70,7 +70,7 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
         id="delete-dialog-title"
         sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
       >
-        <h4>Thông tin tài khoản {data.username}</h4>
+        <h4>Thông tin tài khoản {data.first_name + " " + data.last_name}</h4>
         <Button
           onClick={() => {
             setEditState((pre) => !pre);
@@ -88,20 +88,6 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
         <DialogContentText id="delete-dialog-description">
           <Grid container spacing={2} sx={{ mt: 1 }}>
             <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid size={6}>
-                <TextField
-                  required
-                  label="Tên tài khoản"
-                  name="username"
-                  value={data.username}
-                  onChange={handleChange}
-                  fullWidth
-                  variant="outlined"
-                    disabled={!editState}
-                  size="small"
-                  sx={{ mb: 2 }}
-                />
-              </Grid>
 
               <Grid size={6}>
                 <TextField

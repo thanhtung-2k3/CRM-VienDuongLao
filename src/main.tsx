@@ -1,19 +1,20 @@
-
 import { createRoot } from 'react-dom/client';
-import { Outlet, RouterProvider, createBrowserRouter, useNavigate } from 'react-router';
-import {Provider} from 'react-redux'
+import { Outlet, RouterProvider, createBrowserRouter } from 'react-router';
+import { Provider } from 'react-redux';
 
 import App from './App';
+import { ToastContainer } from 'react-toastify';
+
 import { routesSection } from './routes/sections';
-import { ErrorBoundary } from './routes/components'; 
+import { ErrorBoundary } from './routes/components';
 import { store } from './hook/redux/store';
+import { SnackbarProvider } from 'notistack';
 
 // ----------------------------------------------------------------------
 
 const router = createBrowserRouter([
   {
     Component: () => (
-
       <App>
         <Outlet />
       </App>
@@ -25,10 +26,11 @@ const router = createBrowserRouter([
 
 const root = createRoot(document.getElementById('root')!);
 
-
 root.render(
-  <Provider store={store}>
-    <RouterProvider router={router} />
-  </Provider>
+  <SnackbarProvider>
+    <ToastContainer />
+    <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>
+  </SnackbarProvider>
 );
- 

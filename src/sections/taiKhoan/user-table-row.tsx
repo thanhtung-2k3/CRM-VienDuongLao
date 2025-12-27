@@ -101,7 +101,7 @@ export function TaiKhoanTableRow({
         </TableCell>
         {/*  */}
         <TableCell>
-          <Label>{row.lastLogin || 'Chưa có thông tin'}</Label>
+          <Label>{ row.last_login != null ? new Date(row.last_login).toLocaleString() : "Chưa có thông tin"}</Label>
         </TableCell>
         <TableCell align="right">
           <IconButton onClick={handleOpenPopover}>
@@ -135,7 +135,7 @@ export function TaiKhoanTableRow({
         >
           <MenuItem
             onClick={() => {
-              setOpenDetail({ state: true, itemName: row.username, idItem: row.id.toString() });
+              setOpenDetail({ state: true, itemName: row.last_name, idItem: row.id.toString() });
             }}
           >
             <Iconify icon="solar:pen-bold" />
@@ -143,7 +143,7 @@ export function TaiKhoanTableRow({
           </MenuItem>
           <MenuItem
             onClick={() => {
-              setOpenUpdatePassword({ state: true, itemName: row.username, idItem: row.id.toString() });
+              setOpenUpdatePassword({ state: true, itemName: row.last_name, idItem: row.id.toString() });
             }}
           >
             <Iconify icon="solar:pen-bold" />
@@ -151,7 +151,7 @@ export function TaiKhoanTableRow({
           </MenuItem>
            <MenuItem
             onClick={() => {
-              setOpenSend({ state: true, itemName: row.username, idItem: row.id.toString() })
+              setOpenSend({ state: true, itemName: row.last_name, idItem: row.id.toString() })
             }}
           >
             <Iconify icon="solar:pen-bold" />
@@ -159,7 +159,7 @@ export function TaiKhoanTableRow({
           </MenuItem>
           <MenuItem
             onClick={() => {
-              setOpenDelete({ state: true, itemName: row.username, idItem: row.id.toString() });
+              setOpenDelete({ state: true, itemName: row.last_name, idItem: row.id.toString() });
             }}
             sx={{ color: 'error.main' }}
           >

@@ -18,6 +18,7 @@ import { auth } from '../../hook/redux/reducers/auth';
 import { useRouter } from '../../routes/hooks';
 import type { RootState } from '../../hook/redux/store';
 import { Checkbox, FormControl, FormControlLabel, FormGroup } from '@mui/material';
+import { toast } from 'react-toastify';
 
 export function SignInView() {
   const router = useRouter();
@@ -26,7 +27,8 @@ export function SignInView() {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState<loginAuth>(authModel.login);
 
-  const handleSignIn = () => {
+  const handleSignIn = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     authApi
       .login(formData)
       .then((res) => {
@@ -34,11 +36,11 @@ export function SignInView() {
           localStorage.setItem('accessToken', res.data.token);
           authApi.Oauth().then((response) => {
             if (response.success) {
+              toast(res.message, { type: 'success', autoClose: 3000 });
               router.replace('/');
               dispatch(auth({ user: response.data, token: res.data.token }));
-              toastMessage({ type: 'success', message: response.message });
             } else {
-              toastMessage({ type: 'error', message: response.message });
+              toast(res.message, { type: 'error' });
             }
           });
         } else {
@@ -57,51 +59,52 @@ export function SignInView() {
   }, [stateLogin]);
 
   const renderForm = (
-    <Box
-      sx={{
-        display: 'flex',
-        alignItems: 'flex-end',
-        flexDirection: 'column',
-      }}
-    >
-      <TextField
-        fullWidth
-        name="email"
-        label="Email"
-        defaultValue=""
-        value={formData.email}
-        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-        sx={{ mb: 3 }}
-        type="email"
-        slotProps={{
-          inputLabel: { shrink: true },
+    <form onSubmit={handleSignIn}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'flex-end',
+          flexDirection: 'column',
         }}
-      />
+      >
+        <TextField
+          fullWidth
+          name="email"
+          label="Email"
+          defaultValue=""
+          value={formData.email}
+          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+          sx={{ mb: 3 }}
+          type="email"
+          slotProps={{
+            inputLabel: { shrink: true },
+          }}
+        />
 
-      <TextField
-        fullWidth
-        name="password"
-        label="Mật khẩu"
-        defaultValue="demo1234"
-        type={showPassword ? 'text' : 'password'}
-        value={formData.password}
-        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-        slotProps={{
-          inputLabel: { shrink: true },
-          input: {
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
-                  <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
-                </IconButton>
-              </InputAdornment>
-            ),
-          },
-        }}
-        sx={{ mb: 3 }}
-      />
-     <FormControl fullWidth sx={{mb: 1.5}}>
-          <FormGroup aria-label="position"  row>
+        <TextField
+          fullWidth
+          name="password"
+          label="Mật khẩu"
+          defaultValue="demo1234"
+          type={showPassword ? 'text' : 'password'}
+          value={formData.password}
+          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+          slotProps={{
+            inputLabel: { shrink: true },
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                    <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            },
+          }}
+          sx={{ mb: 3 }}
+        />
+        <FormControl fullWidth sx={{ mb: 1.5 }}>
+          <FormGroup aria-label="position" row>
             <FormControlLabel
               control={
                 <Checkbox
@@ -113,17 +116,11 @@ export function SignInView() {
           </FormGroup>
         </FormControl>
 
-      <Button
-        fullWidth
-        size="large"
-        type="submit"
-        color="inherit"
-        variant="contained"
-        onClick={handleSignIn}
-      >
-        Sign in
-      </Button>
-    </Box>
+        <Button fullWidth size="large" type="submit" color="inherit" variant="contained">
+          Sign in
+        </Button>
+      </Box>
+    </form>
   );
 
   return (

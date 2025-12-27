@@ -10,7 +10,7 @@ import type { RootState } from './hook/redux/store';
 import { store } from './hook/redux/store';
 import { auth } from './hook/redux/reducers/auth';
 import { authApi } from './apis/auth.api';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 // ----------------------------------------------------------------------
 

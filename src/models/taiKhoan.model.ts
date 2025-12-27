@@ -23,13 +23,11 @@ export type responseTaiKhoan = {
   last_name: string;
   role: 'User' | 'Admin';
   status: 'Active' | 'Disable';
-  lastLogin: string;
-  username: string;
+  last_login: string;
   ma_cu_dan: typeof maCuDan
 };
 
 export type updateTaiKhoan = {
-  username?: string;
   password?: string;
   email?: string;
   first_name?: string;
@@ -47,13 +45,11 @@ const init = {
   last_name: '',
   role: 'User' as 'User' | 'Admin',
   status: 'Active' as 'Active' | 'Disable',
-  lastLogin: '',
-  username: '',
+  last_login: '',
   ma_cu_dan : maCuDan
 };
 
 const create = {
-  username: '',
   password: '',
   email: '',
   first_name: '',
