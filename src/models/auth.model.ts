@@ -16,6 +16,7 @@ export type responseOAuth = {
   is_active: boolean;
   ma_cu_dan: maCuDan[] | [];
   role: 'User' | 'Admin';
+  status: 'Active' | 'Disabled';
 };
 export type responseLogin = {
   token: string;
@@ -48,6 +49,7 @@ const me = {
   is_active: false,
   role: 'User' as 'User' | 'Admin',
   id: 0,
+  status: "Active" as "Active" | "Disabled",
   ma_cu_dan: [
     {
       id: 0,

@@ -18,7 +18,6 @@ export const cuDanApi = {
     return result;
   },
   create: async ({ data , type = 'json'}: { data: FormData | {[key:string]: any}, type?: 'json' | 'file' }) => {
-    console.log(data)
     const result = await http.request<responseCuDan>({
       url: '/api/residents',
       method: 'POST',

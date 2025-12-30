@@ -14,6 +14,7 @@ import Step1 from './stepCreate/step1';
 import { toastMessage } from '../../components/customs/toast/toast';
 import { type createTaiKhoan, taiKhoanModel } from '../../models/taiKhoan.model';
 import { taiKhoanApi } from '../../apis/taiKhoan.api';
+import DialogTableCuDan from '../../components/customs/form/dialogTableCudan';
 
 type Props = {
   open: boolean;
@@ -22,9 +23,13 @@ type Props = {
 };
 
 export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {} }: Props) {
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [formData, setFormData] = useState<createTaiKhoan>(taiKhoanModel.create);
+    const [dialogFindNguoiThan, setDialogFindNguoiThan] = useState({
+    state: false,
+    itemName: '',
+    idItem: '',
+  });
 
   const clearData = () => {
     setFormData(taiKhoanModel.create);
@@ -41,8 +46,7 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
   const handleCreate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-
-
+    
     taiKhoanApi
       .create(formData)
       .then((res) => {
@@ -58,6 +62,7 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
   };
 
   return (
+    <>
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <Box component="form" onSubmit={(e) => handleCreate(e)}>
         <DialogTitle>
@@ -96,5 +101,16 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
         </DialogActions>
       </Box>
     </Dialog>
+    {/* <DialogTableCuDan
+      item={formData.cuDan || []}
+      open={formData.openDialogCuDan || false}
+      openForm={(open, item) => {
+        setFormData({
+          ...formData,
+          openDialogCuDan: open,
+        });
+      }}
+    /> */}
+    </>
   );
 }

@@ -25,6 +25,7 @@ export const BaoCaoPage = lazy(() => import('../pages/admin/baoCao'));
 export const CuDanInfo = lazy(() => import('../pages/client/cuDanInfo'));
 export const ChiPhi = lazy(() => import('../pages/client/chiPhi'));
 export const ComingSoon = lazy(() => import('../pages/comingsoon'));
+export const BlockedPage = lazy(() => import('../pages/block-account'));
 
 const renderFallback = () => (
   <Box
@@ -83,6 +84,13 @@ export const routesSection: RouteObject[] = [
       <AuthLayout>
         <UpdatePass />
       </AuthLayout>
+    ),
+  }
+  ,
+  {
+    path: 'blocked',
+    element: (
+        <BlockedPage />
     ),
   },
   {

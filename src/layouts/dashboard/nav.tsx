@@ -114,7 +114,6 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
   const pathname = usePathname();
   const router = useRouter();
   const stateLogin = useSelector((state: RootState) => state.Oauth);
-  console.log(stateLogin)
   const deny = ['/sign-in', 'sign-in'];
   const checkPermission = (path: string) => {
     if (!deny.includes(path)) {

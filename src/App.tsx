@@ -11,6 +11,7 @@ import { store } from './hook/redux/store';
 import { auth } from './hook/redux/reducers/auth';
 import { authApi } from './apis/auth.api';
 import { useLocation } from 'react-router-dom';
+import { authModel } from './models/auth.model';
 
 // ----------------------------------------------------------------------
 
@@ -24,12 +25,17 @@ export default function App({ children }: AppProps) {
   const stateLogin = useSelector((state: RootState) => state.Oauth);
   const location = useLocation();
   const currentPathname = location.pathname + location.search;
-
   useScrollToTop();
   useEffect(() => {
     if (!currentPathname.includes('/reset-password')) {
       authApi.Oauth().then((res) => {
         if (res.success) {
+          if (res.data.status === 'Disabled') {
+            dispatch(auth({ user: authModel.me, token: '' }));
+            localStorage.removeItem('accessToken');
+            router.replace('/blocked');
+            return;
+          }
           dispatch(auth({ user: res.data, token: localStorage.getItem('accessToken') || '' }));
           router.replace(currentPathname);
         } else {
@@ -46,7 +52,7 @@ export default function App({ children }: AppProps) {
       if (stateLogin.user.user_id == 0 || stateLogin.token == '') {
         // router.replace('sign-in');
       } else {
-        router.replace(currentPathname.includes("sign-in")?'/':currentPathname);
+        router.replace(currentPathname.includes('sign-in') ? '/' : currentPathname);
       }
     } else {
       router.replace(currentPathname);

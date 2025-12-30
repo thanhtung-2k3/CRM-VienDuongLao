@@ -24,6 +24,10 @@ import DialogFindTableNguoiThan from './dialogFindTableNguoiThan';
 import type { responseNguoiThan } from '../../../models/nguoithan.model';
 import { nguoiThanApi } from '../../../apis/nguoiThan.api';
 import { fGetAge } from '../../../utils/format-time';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import dayjs from 'dayjs';
 
 type Props = {
   item: responseCuDan;
@@ -51,6 +55,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
     idItem: '',
   });
 
+
   const handleChange_CuDan = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData_cuDan((prevData) => ({
@@ -64,7 +69,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
   };
 
   const submitUpdate = () => {
-    if (editState && Object.keys(formData_cuDan).length != 0) {
+    if ((editState && Object.keys(formData_cuDan).length != 0) || nguoiThan.length != 0) {
       const danhSachNguoiThan = () => {
         let list = '';
         nguoiThan.forEach((value) => {
@@ -81,7 +86,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
           dataBody = { ...dataBody, tuoi: fGetAge(formData_cuDan.ngay_sinh) };
         }
 
-        if (nguoiThan.length >= 0) {
+        if (nguoiThan.length > 0) {
           dataBody = { ...dataBody, ma_nguoi_than: danhSachNguoiThan() };
         }
       } else {
@@ -121,19 +126,18 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
       for (let index = 0; index < item.ma_nguoi_than.length; index++) {
         nguoiThanApi.getId(item.ma_nguoi_than[index].id).then((res) => {
           if (res.success) {
-            setNguoiThan(pre => [...pre, res.data]);
+            setNguoiThan((pre) => [...pre, res.data]);
           }
         });
       }
     }
   }, [open]);
 
+  const handleClose = () => {
+    setNguoiThan([]);
+    setFormData_cuDan({});
+  };
 
-  const handleClose =()=>{
-    setNguoiThan([])
-    setFormData_cuDan({})
-  }
- 
   return (
     <>
       <Dialog
@@ -141,7 +145,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
         open={open}
         onClose={() => {
           openForm(false, cuDanModel.init);
-          handleClose()
+          handleClose();
         }}
         aria-labelledby="delete-dialog-title"
         aria-describedby="delete-dialog-description"
@@ -287,20 +291,37 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
                     </Grid>
 
                     <Grid size={6}>
-                      <TextField
-                        required
-                        label="Ngày Sinh"
-                        name="ngay_sinh"
-                        value={data.ngay_sinh}
-                        onChange={handleChange_CuDan}
-                        fullWidth
-                        variant="outlined"
-                        size="small"
-                        type="date"
-                        defaultValue={new Date().toISOString().split('T')[0]}
-                        sx={{ mb: 2 }}
-                        disabled={!editState}
-                      />
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                          disabled={!editState}
+                          slotProps={{
+                            textField: {
+                              size: 'small',
+                              sx: {
+                                '& .MuiInputBase-root': {
+                                  height: '40px',
+                                },
+                                '& .MuiInputLabel-root': {
+                                  lineHeight: '1.43em',
+                                },
+                              },
+                            },
+                          }}
+                          label="Ngày sinh"
+                          format="DD-MM-YYYY"
+                          value={data.ngay_sinh ? dayjs(data.ngay_sinh) : null}
+                          onChange={(newvalue) => {
+                            setFormData_cuDan({
+                              ...formData_cuDan,
+                              ngay_sinh: newvalue != null ? newvalue.format('YYYY-MM-DD') : null,
+                            });
+                            setData({
+                              ...data,
+                              ngay_sinh: newvalue != null ? newvalue.format('YYYY-MM-DD') : '',
+                            });
+                          }}
+                        />
+                      </LocalizationProvider>
                     </Grid>
 
                     <Grid size={6}>
@@ -331,19 +352,37 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
                     </Grid>
 
                     <Grid size={6}>
-                      <TextField
-                        required
-                        label="Ngày vào"
-                        name="ma_cu_dan"
-                        value={data.ngay_bat_dau}
-                        onChange={handleChange_CuDan}
-                        fullWidth
-                        variant="outlined"
-                        disabled={!editState}
-                        size="small"
-                        type="date"
-                        sx={{ mb: 2 }}
-                      />
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                          disabled={!editState}
+                          slotProps={{
+                            textField: {
+                              size: 'small',
+                              sx: {
+                                '& .MuiInputBase-root': {
+                                  height: '40px',
+                                },
+                                '& .MuiInputLabel-root': {
+                                  lineHeight: '1.43em',
+                                },
+                              },
+                            },
+                          }}
+                          label="Ngày bắt đầu"
+                          format="DD-MM-YYYY"
+                          value={data.ngay_bat_dau ? dayjs(data.ngay_bat_dau) : null}
+                          onChange={(newvalue) => {
+                            setFormData_cuDan({
+                              ...formData_cuDan,
+                              ngay_bat_dau: newvalue != null ? newvalue.format('YYYY-MM-DD') : null,
+                            });
+                            setData({
+                              ...data,
+                              ngay_bat_dau: newvalue != null ? newvalue.format('YYYY-MM-DD') : '',
+                            });
+                          }}
+                        />
+                      </LocalizationProvider>
                     </Grid>
 
                     <Grid size={6}>
@@ -415,7 +454,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
           <Button
             onClick={() => {
               openForm(false, cuDanModel.init);
-              handleClose()
+              handleClose();
             }}
             color="primary"
             variant="outlined"
@@ -449,7 +488,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
         setValue={(value1: responseNguoiThan, type: 'add' | 'reduce') =>
           type == 'add'
             ? setNguoiThan([...nguoiThan, value1])
-            : setNguoiThan(nguoiThan.filter((value) => value.id != item.id))
+            : setNguoiThan(nguoiThan.filter((value) => value.id != value1.id))
         }
         item={nguoiThan}
       />

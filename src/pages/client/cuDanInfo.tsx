@@ -9,6 +9,7 @@ import { cuDanApi } from '../../apis/cuDan.api';
 import { type responseNguoiThan } from '../../models/nguoithan.model';
 import { nguoiThanApi } from '../../apis/nguoiThan.api';
 import { icon } from '../../layouts/nav-config-dashboard';
+import dayjs from 'dayjs';
 
 const ResidentProfile = () => {
   const stateLogin = useSelector((state: RootState) => state.Oauth);
@@ -270,7 +271,7 @@ const InfoResident = ({ cuDan }: { cuDan: responseCuDan }) => (
             Ngày sinh
           </Typography>
           <Typography variant="body2" fontWeight="500">
-            {cuDan.ngay_sinh.toString()}
+            {dayjs(cuDan.ngay_sinh).format('DD/MM/YYYY')}
           </Typography>
         </Box>
       </Stack>
@@ -283,7 +284,7 @@ const InfoResident = ({ cuDan }: { cuDan: responseCuDan }) => (
             Ngày bắt đầu
           </Typography>
           <Typography variant="body2" fontWeight="500">
-            {cuDan.ngay_bat_dau.toString()}
+            {dayjs(cuDan.ngay_bat_dau).format('DD/MM/YYYY')}
           </Typography>
         </Box>
       </Stack>

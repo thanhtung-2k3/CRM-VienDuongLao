@@ -5,7 +5,7 @@ import type { RootState } from '../../hook/redux/store';
 
 // ----------------------------------------------------------------------
 
-const deny = ['/sign-in','sign-in','/reset-password','reset-password'];
+const deny = ['/sign-in','sign-in','/reset-password','reset-password', 'blocked','/blocked'];
 
 export function useRouter() {
   const navigate = useNavigate();
@@ -13,7 +13,10 @@ export function useRouter() {
   const checkPermission = (path: string) => { 
     if (!deny.includes(path)) {
       if (stateLogin.user.role == 'Admin') {
-        return `/admin${path}`;
+        if(!path.includes('admin')){
+          return `/admin${path}`;
+        }
+        return path;
       } 
     }
     return path;

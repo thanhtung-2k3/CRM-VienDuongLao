@@ -10,14 +10,14 @@ import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 
-import { Label, LabelColor } from '../../components/label';
+import { Label, type LabelColor } from '../../components/label';
 import { Iconify } from '../../components/iconify';
 import DeleteConfirmationDialog from '../../components/customs/form/deleteForm';
 import { toastMessage } from '../../components/customs/toast/toast';
 import type { responseCuDan } from '../../models/cudan.model';
 import DetailFormCuDan from '../../components/customs/form/detailFormCuDan';
 import { cuDanApi } from '../../apis/cuDan.api';
-import { colorGioiTinh, tinhTrangO_Color } from '../../configs/color';
+import {  tinhTrangO_Color } from '../../configs/color';
 
 // ----------------------------------------------------------------------
 

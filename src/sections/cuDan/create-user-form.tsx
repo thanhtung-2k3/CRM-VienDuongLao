@@ -24,6 +24,8 @@ import DialogFindTableNguoiThan from '../../components/customs/form/dialogFindTa
 import { type responseNguoiThan } from '../../models/nguoithan.model';
 import { Icon } from '@iconify/react/dist/iconify.js';
 import { SvgColor } from '../../components/svg-color';
+import { cuDanCreateValidate } from '../../utils/validate_form/cuDan.validate';
+import { toast } from 'react-toastify';
 
 type Props = {
   open: boolean;
@@ -43,12 +45,10 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
     itemName: '',
     idItem: '',
   });
+
   const clearData = () => {
     setFormData_cuDan(cuDanModel.create);
-    // setFormData_nguoiThan(nguoiThanModel.create);
   };
-
-
 
   const handleChange_CuDan = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -60,28 +60,35 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
 
   const handleCreate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
+
+    const errors = cuDanCreateValidate(formData_cuDan);
+    if (errors.state) {
+      const listKey = Object.keys(errors);
+      toast(errors[listKey[1]], { type: 'error' });
+      return;
+    }
+
     const danhSachNguoiThan = () => {
       const list: string[] = [];
       nguoiThan.forEach((value) => list.push(value.ma_nguoi_than));
       return list;
     };
-
     let dataBody: FormData | { [key: string]: any };
     if (!formData_cuDan.anh_chan_dung) {
       dataBody = {
         ...formData_cuDan,
-        tuoi: fGetAge(formData_cuDan.ngay_sinh) || 0,
+        tuoi: fGetAge(formData_cuDan.ngay_sinh != null ? formData_cuDan.ngay_sinh : '') || 0,
         ma_nguoi_than: danhSachNguoiThan(),
       };
     } else {
       dataBody = convert_FormData({
         ...formData_cuDan,
         ho_va_ten: toTitleCase(formData_cuDan.ho_va_ten),
-        tuoi: fGetAge(formData_cuDan.ngay_sinh) || 0,
+        tuoi: fGetAge(formData_cuDan.ngay_sinh != null ? formData_cuDan.ngay_sinh : '') || 0,
       });
     }
 
+    setLoading(true);
     cuDanApi
       .create({ data: dataBody, type: !formData_cuDan.anh_chan_dung ? 'json' : 'file' })
       .then((res) => {
@@ -180,16 +187,21 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
                     setFormData_cuDan={setFormData_cuDan}
                   />
                 </Box>
-                <Box display="flex" gap={1} flexWrap="wrap" alignItems="start" minHeight={70} bgcolor="#f9fafb">
+                <Box
+                  display="flex"
+                  gap={1}
+                  flexWrap="wrap"
+                  alignItems="start"
+                  minHeight={70}
+                  bgcolor="#f9fafb"
+                >
                   <Button
-                      sx={{
-                        alignItems: 'center',
-                        fontSize: '13px',
-                        padding: '2px 10px',
-                        borderRadius:50
-                      }}
-                      
-                      
+                    sx={{
+                      alignItems: 'center',
+                      fontSize: '13px',
+                      padding: '2px 10px',
+                      borderRadius: 50,
+                    }}
                     onClick={() => {
                       setDialogFindNguoiThan({ state: true, itemName: '', idItem: '' });
                     }}
@@ -213,7 +225,13 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
                       borderRadius={50}
                     >
                       {value.ho_va_ten}
-                      <SvgColor onClick={()=>setNguoiThan(nguoiThan.filter((value1) => value1.id != value.id))} sx={{height:"15px", width:"15px",cursor:"pointer"}} src='/assets/icons/navbar/ic-close.svg'/>
+                      <SvgColor
+                        onClick={() =>
+                          setNguoiThan(nguoiThan.filter((value1) => value1.id != value.id))
+                        }
+                        sx={{ height: '15px', width: '15px', cursor: 'pointer' }}
+                        src="/assets/icons/navbar/ic-close.svg"
+                      />
                     </Box>
                   ))}
                 </Box>

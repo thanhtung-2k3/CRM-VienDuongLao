@@ -36,6 +36,13 @@ export function SignInView() {
           localStorage.setItem('accessToken', res.data.token);
           authApi.Oauth().then((response) => {
             if (response.success) {
+              if(response.data.status === "Disabled"){
+                toastMessage({ type: 'error', message: 'Tài khoản của bạn đã bị vô hiệu hóa.' });
+                dispatch(auth({ user: authModel.me, token: '' }));
+                localStorage.removeItem("accessToken")
+                router.replace('/blocked');
+                return;
+              }
               toast(res.message, { type: 'success', autoClose: 3000 });
               router.replace('/');
               dispatch(auth({ user: response.data, token: res.data.token }));

@@ -49,7 +49,7 @@ const IDCardFormButtons = ({
           cccd: data.cccd || prev.cccd,
           ngay_sinh: data.ngay_sinh || prev.ngay_sinh,
           dia_chi: data.dia_chi || prev.dia_chi,
-          gioi_tinh: (data.gioi_tinh as 'nu' | 'nam') || prev.gioi_tinh,
+          gioi_tinh: (data.gioi_tinh as 'Nam' | 'Nữ' | 'Khác') || prev.gioi_tinh,
         }));
       } else {
         alert('Could not extract information. Please try again or enter manually.');
@@ -108,6 +108,8 @@ const IDCardFormButtons = ({
           Tải lên ảnh
         </Button>
       </Grid>
+
+      <input type="file" style={{display:"none"}} ref={fileInputRef} onChange={handleFileUpload} />
 
       <Grid size={6}>
         <Button

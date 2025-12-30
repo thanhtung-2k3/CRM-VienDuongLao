@@ -10,7 +10,6 @@ export default function ThongTin() {
   useEffect(() => {
     baoCaoApi.getAll().then((res) => {
       if (res.success) {
-        console.log(res.data)
         setBaoCao(res.data);
       }
     });

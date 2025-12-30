@@ -1,6 +1,5 @@
 export const convert_FormData = (object: { [key: string]: any }) => {
     const formDataObj = new FormData();
-    console.log(object)
     for (const key in object) {
         formDataObj.append(key, object[key]);
     }

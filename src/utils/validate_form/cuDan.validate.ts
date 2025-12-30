@@ -12,5 +12,12 @@ export const cuDanCreateValidate = (
     errors.name = 'Cần ít nhất 3 ký tự';
     errors.state = true;
   }
+
+  if(cuDan.cccd.length < 9 || cuDan.cccd.length >= 11 ){
+    errors.cccd = 'CMND/CCCD không đúng định dạng';
+    errors.state = true;
+  }
+
+  
   return errors;
 };

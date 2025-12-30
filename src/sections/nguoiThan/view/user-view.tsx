@@ -162,8 +162,6 @@ export function NguoiThanView({
             count={Math.ceil(totalNguoiThan / 10)}
             page={searchValue.page}
             onChange={(event: React.ChangeEvent<unknown>, value: number) => {
-              console.log("new page : " ,value)
-              console.log("current page : ", searchValue.page)
               setSearchValue({ ...searchValue, page: value  });
             }}
           />

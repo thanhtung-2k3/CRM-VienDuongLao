@@ -1,4 +1,5 @@
-import type { Dayjs } from 'dayjs';
+import { PickerValue } from '@mui/x-date-pickers/internals';
+import {type Dayjs } from 'dayjs';
 
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -91,8 +92,8 @@ export function fToNow(date: DatePickerFormat): string {
   return dayjs(date).toNow(true);
 }
 
-export const fGetAge = (birthDay : Date | string)=>{
-  const birthYear = new Date(birthDay).getFullYear()
-  const currentYear = new Date().getFullYear()
-  return currentYear - birthYear
-}
+export const fGetAge = (birthDay: Date | string | Dayjs) => 
+  dayjs().diff(dayjs(birthDay), 'year');
+
+export const fConventDate = (date: Date | string | Dayjs | PickerValue) =>
+  dayjs(date).format('YYYY-MM-DD');

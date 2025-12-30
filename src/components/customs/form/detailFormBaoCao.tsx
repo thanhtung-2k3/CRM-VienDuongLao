@@ -115,7 +115,6 @@ export default function DetailFormBaoCao({ item, loading, open, openForm }: Prop
                     disabled={!editState}
                     label="Loại báo cáo"
                     onChange={(e) => {
-                        console.log(e.target.value)
                       setFormData({
                         ...formData,
                         loai_bao_cao: e.target.value as 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng',
