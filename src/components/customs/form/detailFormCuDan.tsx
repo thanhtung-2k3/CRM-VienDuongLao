@@ -154,7 +154,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
           id="delete-dialog-title"
           sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
         >
-          <h4>Thông tin {data.ho_va_ten}</h4>
+         Thông tin {data.ho_va_ten}
           <Box display="flex">
             {!editState && (
               <Button

@@ -1,29 +1,23 @@
-import {
-  FormControl,
-  Grid,
-  InputLabel,
-  MenuItem,
-  Select,
-  TextField,
-} from '@mui/material';
+import { FormControl, Grid, InputLabel, MenuItem, Select, TextField } from '@mui/material';
 import React, { useState } from 'react';
-import { toTitleCase } from '../../../utils/form_data';
 import { type createTaiKhoan } from '../../../models/taiKhoan.model';
 import { roles } from '../../../models/role.model';
+import { type responseCuDan } from '../../../models/cudan.model';
 
 export default function Step1({
   formData,
   handleChange,
   setFormData,
+  cuDan,
 }: {
   formData: createTaiKhoan;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   setFormData: React.Dispatch<React.SetStateAction<createTaiKhoan>>;
+  cuDan: responseCuDan[];
 }) {
   const [loading, setLoading] = useState(false);
   return (
     <Grid container spacing={2} sx={{ mt: 1 }}>
-
       <Grid size={6}>
         <TextField
           label="Email"
@@ -39,7 +33,7 @@ export default function Step1({
         />
       </Grid>
 
-  <Grid size={6}>
+      <Grid size={6}>
         <FormControl fullWidth sx={{}}>
           <InputLabel id="role-select-label">Vai trò</InputLabel>
           <Select
@@ -56,7 +50,7 @@ export default function Step1({
             onChange={(e) => setFormData({ ...formData, role: e.target.value as 'User' | 'Admin' })}
           >
             {roles.map((item, i) => (
-              <MenuItem key={item.name + i } value={item.id}>
+              <MenuItem key={item.name + i} value={item.id}>
                 {item.name}
               </MenuItem>
             ))}
@@ -94,8 +88,6 @@ export default function Step1({
         />
       </Grid>
 
-    
-
       <Grid size={6}>
         <TextField
           required
@@ -110,6 +102,22 @@ export default function Step1({
           sx={{ mb: 2 }}
         />
       </Grid>
+
+      {formData.role === 'User' && (
+        <Grid size={6}>
+          <TextField
+            required
+            label="Cư dân"
+            name="cu_dan_id"
+            value={cuDan[0]?.ho_va_ten || ''}
+            fullWidth
+            disabled
+            variant="outlined"
+            size="small"
+            sx={{ mb: 2 }}
+          />
+        </Grid>
+      )}
     </Grid>
   );
 }

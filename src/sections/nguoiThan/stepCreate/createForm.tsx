@@ -56,7 +56,7 @@ export default function CreateForm({ open, handleClose, reload }: Prop) {
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle>
-        <Typography variant="h5">Thêm người thân</Typography>
+       Thêm người thân
       </DialogTitle>
 
       <DialogContent dividers>

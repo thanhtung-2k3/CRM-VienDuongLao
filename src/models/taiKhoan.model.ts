@@ -55,6 +55,7 @@ const create = {
   first_name: '',
   last_name: '',
   role: 'User' as 'User' | 'Admin',
+  ma_cu_dan: 0 as number | string,
 };
 
 export const taiKhoanModel = {

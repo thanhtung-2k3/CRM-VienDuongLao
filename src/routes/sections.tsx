@@ -26,6 +26,7 @@ export const CuDanInfo = lazy(() => import('../pages/client/cuDanInfo'));
 export const ChiPhi = lazy(() => import('../pages/client/chiPhi'));
 export const ComingSoon = lazy(() => import('../pages/comingsoon'));
 export const BlockedPage = lazy(() => import('../pages/block-account'));
+export const HoaDonPage = lazy(() => import('../pages/client/KyThanhToan&HoaDon'));
 
 const renderFallback = () => (
   <Box
@@ -64,10 +65,10 @@ export const routesSection: RouteObject[] = [
       { path: 'admin/nguoiThan', element: <NguoiThanPage /> },
       { path: 'admin/taiKhoan', element: <TaiKhoanPage /> },
       { path: 'admin/baocao', element: <BaoCaoPage /> },
+      { path: 'admin/hoaDon', element: <HoaDonPage /> },
       { path: 'nguoiThan', element: <NguoiThanPage /> },
-      { path: 'cuDan', element: <CuDanInfo /> },
+      { path: '/', element: <CuDanInfo /> },
       { path: 'chiPhi', element: <ChiPhi /> },
-      { path: '/', element: <DashboardPage /> },
     ],
   },
   {
@@ -85,13 +86,10 @@ export const routesSection: RouteObject[] = [
         <UpdatePass />
       </AuthLayout>
     ),
-  }
-  ,
+  },
   {
     path: 'blocked',
-    element: (
-        <BlockedPage />
-    ),
+    element: <BlockedPage />,
   },
   {
     path: '404',

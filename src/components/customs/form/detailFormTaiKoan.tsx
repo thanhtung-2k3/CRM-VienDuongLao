@@ -158,23 +158,24 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
                       </MenuItem>
                     ))}
                   </Select>
-                </FormControl>
+                </FormControl> 
               </Grid>
 
-              {/* <Grid size={6}>
+                    
+              <Grid size={12}>
                 <TextField
                   required
-                  label="Mật khẩu"
-                  name="password"
-                  value={formData.password}
+                  disabled
+                  label="Cư dân"
+                  name="ma_cu_dan"
+                  value={data.ma_cu_dan[0]?.value || ''}
                   onChange={handleChange}
                   fullWidth
-                  //   disabled={loading}
                   variant="outlined"
                   size="small"
                   sx={{ mb: 2 }}
                 />
-              </Grid> */}
+              </Grid>
             </Grid>
           </Grid>
         </DialogContentText>

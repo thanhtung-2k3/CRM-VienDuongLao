@@ -15,37 +15,38 @@ import {
   TextField,
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import { nguoiThanApi } from '../../../apis/nguoiThan.api';
-import { type responseNguoiThan } from '../../../models/nguoithan.model';
 import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 import { useDebounce } from 'minimal-shared/hooks';
+import { cuDanApi } from '../../../apis/cuDan.api';
 import { Label } from '../../label';
 
 type Props = {
-  item: responseNguoiThan[];
+  item: responseCuDan[];
   loading?: boolean;
   open: boolean;
   openForm: (open: boolean, item: responseCuDan) => void;
-  setValue: (item: responseNguoiThan,  type:"add" | "reduce") => void;
+  setValue: (item: responseCuDan, type: 'add' | 'reduce') => void;
 };
 
-export default function DialogFindTableNguoiThan({ open, openForm, setValue, item }: Props) {
+export default function DialogFindTableCuDan({ open, openForm, setValue, item }: Props) {
   const [searchValue, setSearchValue] = useState('');
   const searchDebounce = useDebounce(searchValue, 500);
-  const [nguoiThan, setNguoiThan] = useState<responseNguoiThan[]>([]);
+  const [cuDan, setCuDan] = useState<responseCuDan[]>([]);
 
   const handleClose = () => {
     setSearchValue('');
-    setNguoiThan([]);
+    setCuDan([]);
   };
 
   useEffect(() => {
-    nguoiThanApi.search(10, 1, searchValue).then((res) => {
-      if (res.success) {
-        setNguoiThan(res.data);
-      }
-    });
-  }, [searchDebounce]);
+    if (open) {
+      cuDanApi.search(10, 1, searchDebounce).then((res) => {
+        if (res.success) {
+          setCuDan(res.data);
+        }
+      });
+    }
+  }, [searchDebounce, open]);
 
   return (
     <Dialog
@@ -62,10 +63,10 @@ export default function DialogFindTableNguoiThan({ open, openForm, setValue, ite
         id="delete-dialog-title"
         sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
       >
-        Tìm thông tin người thân
+        Tìm thông tin cư dân
         <Box>
           <TextField
-            label="Mã người thân"
+            label="Mã cư dân"
             name="ho_va_ten"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
@@ -80,18 +81,13 @@ export default function DialogFindTableNguoiThan({ open, openForm, setValue, ite
         <Table>
           <HeaderTable />
           <TableBody>
-            {nguoiThan.map((value, index) => (
-              <ItemNguoiThan
-                nguoiThan={value}
-                item={item}
-                key={index}
-                setValue={setValue}
-              />
+            {cuDan.map((value, index) => (
+              <ItemCuDan cuDan={value} item={item} key={index} setValue={setValue} />
             ))}
           </TableBody>
         </Table>
       </DialogContent>
-        <DialogActions>
+      <DialogActions>
         <Button
           onClick={() => {
             openForm(false, cuDanModel.init);
@@ -106,26 +102,34 @@ export default function DialogFindTableNguoiThan({ open, openForm, setValue, ite
   );
 }
 
-const ItemNguoiThan = ({
-  nguoiThan,
+const ItemCuDan = ({
+  cuDan,
   setValue,
   item,
 }: {
-  nguoiThan: responseNguoiThan;
-  item: responseNguoiThan[];
-  setValue: (item: responseNguoiThan,  type:"add" | "reduce") => void;
+  cuDan: responseCuDan;
+  item: responseCuDan[];
+  setValue: (item: responseCuDan, type: 'add' | 'reduce') => void;
 }) => {
-  const handlePhone = String(nguoiThan.so_dien_thoai).split('-');
+  console.log('');
   return (
-    <TableRow hover tabIndex={0} style={{ cursor: 'pointer' }}>
+    <TableRow
+      hover
+      tabIndex={0}
+      style={{
+        cursor: 'pointer',
+        backgroundColor: item.some((value) => value.id != cuDan.id) || cuDan.tai_khoan.length > 0 ? '#e0e0e0' : 'white',
+      }}
+    >
       <TableCell component="th" scope="row">
         <Checkbox
-          checked={item.some((value) => value.id == nguoiThan.id)}
+          checked={item.some((value) => value.id == cuDan.id)}
+          disabled={item.some((value) => value.id != cuDan.id) || cuDan.tai_khoan.length > 0}
           onChange={(e) => {
             if (e.target.checked) {
-              setValue(nguoiThan,'add');
-            }else{
-              setValue(nguoiThan,'reduce');
+              setValue(cuDan, 'add');
+            } else {
+              setValue(cuDan, 'reduce');
             }
           }}
         />
@@ -138,7 +142,7 @@ const ItemNguoiThan = ({
             alignItems: 'center',
           }}
         >
-          {nguoiThan.ho_va_ten}
+          {cuDan.ho_va_ten}
         </Box>
       </TableCell>
       <TableCell component="th" scope="row">
@@ -149,7 +153,7 @@ const ItemNguoiThan = ({
             alignItems: 'center',
           }}
         >
-          {nguoiThan.moi_quan_he}
+          {cuDan.gioi_tinh}
         </Box>
       </TableCell>
       <TableCell component="th" scope="row">
@@ -160,8 +164,18 @@ const ItemNguoiThan = ({
             alignItems: 'center',
           }}
         >
-          {handlePhone[0]}{' '}
-          {handlePhone.length - 1 != 0 ? <Label>{`+${handlePhone.length - 1}`}</Label> : ''}{' '}
+          {cuDan.tinh_trang_o}
+        </Box>
+      </TableCell>
+      <TableCell component="th" scope="row">
+        <Box
+          sx={{
+            gap: 2,
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        >
+          <Label color={cuDan.tai_khoan.length > 0 ? 'success' : 'error'}>{cuDan.tai_khoan.length > 0 ? 'Đã có' : 'Chưa có'}</Label>
         </Box>
       </TableCell>
     </TableRow>
@@ -199,7 +213,7 @@ const HeaderTable = () => (
             alignItems: 'center',
           }}
         >
-          Quan hệ
+          Giới tính
         </Box>
       </TableCell>
       <TableCell component="th" scope="row">
@@ -210,10 +224,10 @@ const HeaderTable = () => (
             alignItems: 'center',
           }}
         >
-          Số điện thoại
+          Tình trạng ở
         </Box>
       </TableCell>
-      <TableCell component="th" scope="row">
+            <TableCell component="th" scope="row">
         <Box
           sx={{
             gap: 2,
@@ -221,7 +235,7 @@ const HeaderTable = () => (
             alignItems: 'center',
           }}
         >
-          <></>
+          Tài khoản
         </Box>
       </TableCell>
     </TableRow>

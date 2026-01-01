@@ -9,7 +9,7 @@ import {
   Grid,
   Typography,
 } from '@mui/material';
-import { useEffect, useRef, useState } from 'react';
+import {  useRef, useState } from 'react';
 import type { createCuDan } from '../../models/cudan.model';
 
 import Progress from '../../components/customs/progress/progress';
@@ -102,7 +102,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
       })
       .finally(() => setLoading(false));
   };
-
+ 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <Box component="form" onSubmit={(e) => handleCreate(e)}>

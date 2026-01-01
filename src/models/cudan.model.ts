@@ -1,4 +1,4 @@
-import dayjs, { type Dayjs } from 'dayjs';
+import { type Dayjs } from 'dayjs';
 import type { responseBaoCao } from './baocao.model';
 
 const maNguoiThan = {
@@ -7,7 +7,13 @@ const maNguoiThan = {
   value: '',
 };
 
-export const gioiTinh  = [
+const taiKhoan = {
+  id: 0,
+  order: '',
+  value: '',
+};
+
+export const gioiTinh = [
   {
     id: 'Nam',
     name: 'Nam',
@@ -58,6 +64,7 @@ export type responseCuDan = {
   thang_dong_phi: number[] | string[];
   ma_nguoi_than: (typeof maNguoiThan)[] | [];
   bao_cao_hinh_anh: responseBaoCao[] | [];
+  tai_khoan : (typeof taiKhoan)[] | [];
   tong_so_thang: string;
   tong_so_tien_da_dong: number;
 };
@@ -81,6 +88,7 @@ const init = {
   bao_cao_hinh_anh: [] as responseBaoCao[] | [],
   tong_so_thang: '',
   tong_so_tien_da_dong: 0,
+  tai_khoan : [] as (typeof taiKhoan)[] | [],
 };
 
 const create = {

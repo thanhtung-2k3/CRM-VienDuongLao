@@ -82,7 +82,7 @@ export function UserTableRow({
           >
             <Avatar alt={row.ho_va_ten} src={row.anh_chan_dung} />
           </Box>
-          <Box component="th" scope="row" sx={{ display: 'flex', flexDirection: 'column', marginLeft: "10px" }}>
+          <Box  sx={{ display: 'flex', flexDirection: 'column', marginLeft: "10px" }}>
             <Box
               sx={{
                 gap: 2,

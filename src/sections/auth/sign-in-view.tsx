@@ -78,7 +78,6 @@ export function SignInView() {
           fullWidth
           name="email"
           label="Email"
-          defaultValue=""
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           sx={{ mb: 3 }}

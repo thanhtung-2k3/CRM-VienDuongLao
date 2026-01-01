@@ -33,12 +33,17 @@ export const navData = [
     path: '/taiKhoan',
     icon: icon('ic-user3'),
   },
-
   {
     title: 'Báo cáo',
     path: '/baocao',
     icon: icon('ic-user3'),
   },
+  {
+    title: 'Hóa đơn & Chi phí',
+    path: '/hoaDon',
+    icon: icon('ic-user3'),
+  }
+
 
   // ,
   // {
@@ -49,14 +54,10 @@ export const navData = [
 ];
 
 export const navDataUser = [
-  {
-    title: 'Thống kê',
-    path: '/',
-    icon: icon('ic-analytics'),
-  },
+
   {
     title: 'Cư Dân',
-    path: '/cuDan',
+    path: '/',
     icon: icon('ic-user'),
   },
   {
