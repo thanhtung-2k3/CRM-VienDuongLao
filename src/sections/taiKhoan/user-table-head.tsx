@@ -4,6 +4,7 @@ import Checkbox from '@mui/material/Checkbox';
 import TableHead from '@mui/material/TableHead';
 import TableCell from '@mui/material/TableCell';
 import TableSortLabel from '@mui/material/TableSortLabel';
+import { useCallback, useMemo } from 'react';
 
 import { visuallyHidden } from './utils';
 
@@ -28,6 +29,18 @@ export function UserTableHead({
   numSelected,
   onSelectAllRows,
 }: UserTableHeadProps) {
+  const handleSelectAll = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    onSelectAllRows(event.target.checked);
+  }, [onSelectAllRows]);
+
+  const sortHandlers = useMemo(() => {
+    const map: Record<string, () => void> = {};
+    headLabel.forEach((h) => {
+      map[h.id] = () => onSort(h.id);
+    });
+    return map;
+  }, [headLabel, onSort]);
+
   return (
     <TableHead>
       <TableRow>
@@ -35,9 +48,7 @@ export function UserTableHead({
           <Checkbox
             indeterminate={numSelected > 0 && numSelected < rowCount}
             checked={rowCount > 0 && numSelected === rowCount}
-            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-              onSelectAllRows(event.target.checked)
-            }
+            onChange={handleSelectAll}
           />
         </TableCell>
 
@@ -52,7 +63,7 @@ export function UserTableHead({
               hideSortIcon
               active={orderBy === headCell.id}
               direction={orderBy === headCell.id ? order : 'asc'}
-              onClick={() => onSort(headCell.id)}
+              onClick={sortHandlers[headCell.id]}
             >
               {headCell.label}
               {orderBy === headCell.id ? (

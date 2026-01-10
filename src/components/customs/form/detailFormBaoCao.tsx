@@ -141,7 +141,7 @@ export default function DetailFormBaoCao({ item, loading, open, openForm }: Prop
                       <img
                         srcSet={`${value}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
                         src={`${value}?w=164&h=164&fit=crop&auto=format`}
-                        alt={item.ma_cu_dan + i}
+                        alt={item.ma_cu_dan[0].value + i}
                         loading="lazy"
                         style={{borderRadius: "5px"}}
                       />

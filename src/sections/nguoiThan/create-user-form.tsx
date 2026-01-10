@@ -12,7 +12,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 
 // import  cuDanModel  from '../../models/cuDan.model'
 // import type { roles_Type } from '../../models/role.model';
@@ -37,13 +37,17 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
     // setFormData(userModel.create);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const clearDataCb = useCallback(() => {
+    // setFormData(userModel.create);
+  }, []);
+
+  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     // setFormData((prevData) => ({
     //     ...prevData,
     //     [name]: value,
     // }));
-  };
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -141,15 +145,12 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
       </DialogContent>
       <DialogActions>
         <Button
-          onClick={() => {
-            handleClose();
-            clearData();
-          }}
+          onClick={useCallback(() => { handleClose(); clearDataCb(); }, [handleClose, clearDataCb])}
           color="inherit"
         >
           Cancel
         </Button>
-        <Button onClick={() => handleCreate()} variant="contained" color="primary">
+        <Button onClick={useCallback(() => handleCreate(), [])} variant="contained" color="primary">
           Create
         </Button>
       </DialogActions>

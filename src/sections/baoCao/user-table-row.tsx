@@ -66,6 +66,22 @@ export function BaoCaoTableRow({
 
   };
 
+  const handleOpenDetail = useCallback(() => {
+    setOpenDetail({ state: true, itemName: row.ma_cu_dan[0].value, idItem: row.id.toString() });
+  }, [row]);
+
+  const handleOpenDelete = useCallback(() => {
+    setOpenDelete({ state: true, itemName: row.ma_cu_dan[0].value, idItem: row.id.toString() });
+  }, [row]);
+
+  const handleCloseDelete = useCallback(() => {
+    setOpenDelete({ state: false, itemName: '', idItem: '' });
+  }, []);
+
+  const handleCloseDetail = useCallback(() => {
+    setOpenDetail({ state: false, itemName: '', idItem: '' });
+  }, []);
+
 
   return (
     <>
@@ -142,19 +158,13 @@ export function BaoCaoTableRow({
             },
           }}
         >
-          <MenuItem
-            onClick={() => {
-              setOpenDetail({ state: true, itemName: row.ma_cu_dan, idItem: row.id.toString() });
-            }}
-          >
+          <MenuItem onClick={handleOpenDetail}>
             <Iconify icon="solar:pen-bold" />
             Chi tiết
           </MenuItem>
 
           <MenuItem
-            onClick={() => {
-              setOpenDelete({ state: true, itemName: row.ma_cu_dan, idItem: row.id.toString() });
-            }}
+            onClick={handleOpenDelete}
             sx={{ color: 'error.main' }}
           >
             <Iconify icon="solar:trash-bin-trash-bold" />
@@ -163,9 +173,9 @@ export function BaoCaoTableRow({
         </MenuList>
 
         <DeleteConfirmationDialog
-          onClose={() => setOpenDelete({ state: false, itemName: '', idItem: '' })}
+          onClose={handleCloseDelete}
           onConfirm={() => {
-            setOpenDelete({ state: false, itemName: '', idItem: '' });
+            handleCloseDelete();
             handleRemove();
           }}
           open={openDelete.state}
@@ -175,7 +185,7 @@ export function BaoCaoTableRow({
         <DetailFormBaoCao
           open={openDetail.state}
           item={row}
-          openForm={() => setOpenDetail({ state: false, itemName: '', idItem: '' })}
+          openForm={handleCloseDetail}
         />
       </Popover>
     </>

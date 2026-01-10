@@ -3,6 +3,11 @@ type maBaoCao = {
   value: string;
 };
 
+type maCuDan = {
+  id: number;
+  value: string;
+};
+
 export const statusBaoCao = ['Hằng ngày', 'Hằng tuần', 'Hằng tháng'];
 
 export type responseBaoCao = {
@@ -11,7 +16,7 @@ export type responseBaoCao = {
   ma_bao_cao: maBaoCao[];
   ngay_chup_bao_cao: string;
   noi_dung: string;
-  ma_cu_dan: string;
+  ma_cu_dan: maCuDan[];
   loai_bao_cao: 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng';
   tinh_trang_suc_khoe: string;
   anh_bao_cao: null | string[];
@@ -30,7 +35,12 @@ const init = {
   ],
   ngay_chup_bao_cao: '',
   noi_dung: '',
-  ma_cu_dan: '',
+  ma_cu_dan: [
+    {
+      id: 0,
+      value: '',
+    },
+  ],
   loai_bao_cao: 'Hằng ngày' as 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng',
   tinh_trang_suc_khoe: '',
   anh_bao_cao: null as null | string[],
@@ -42,7 +52,7 @@ const create = {
   ten_cu_dan: '',
   ngay_chup_bao_cao: new Date() as Date,
   noi_dung: '',
-  ma_cu_dan: '',
+  ma_cu_dan: [],
   loai_bao_cao: 'Hằng ngày' as 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng',
   tinh_trang_suc_khoe: '',
   anh_bao_cao: null as File[] | null,

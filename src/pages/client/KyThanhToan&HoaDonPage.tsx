@@ -11,7 +11,6 @@ import {
   Avatar,
   Box,
   Button,
-  ClickAwayListener,
   Collapse,
   Grid,
   InputAdornment,
@@ -28,14 +27,12 @@ import {
   Typography,
 } from '@mui/material';
 import { type responseKyDongPhi } from '../../models/kyDongPhi.model';
-import { use, useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { KyDongPhiApi } from '../../apis/kyDongPhiApi.api';
 import dayjs from 'dayjs';
 import { fNumber } from '../../utils/format-number';
-import { thanhToanApi } from '../../apis/thanhToan.api';
-import { responseThanhToan, thanhToanModel } from '../../models/thanhToan.model';
 import { LichSuThanhToanApi } from '../../apis/lichSuThanhToan.api';
-import { lichSuTHnahToanModel, responseLichSuThanhToan } from '../../models/lichSuThanhToan.model';
+import { lichSuTHnahToanModel, type responseLichSuThanhToan } from '../../models/lichSuThanhToan.model';
 
 interface StatCardProps {
   icon: React.ElementType;
@@ -51,12 +48,12 @@ const StatCard = ({ icon: Icon, title, value, subTitle, color }: StatCardProps) 
     sx={{ p: 2, borderRadius: 3, border: '1px solid #f0f0f0', height: '100%', minHeight: 120 }}
   >
     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1, alignItems: 'center' }}>
-      <Avatar sx={{ bgcolor: `${color}15`, color: color }}>
+      <Avatar sx={{ bgcolor: `${color}15`, color }}>
         <Icon fontSize="small" />
       </Avatar>
       <Typography
         variant="caption"
-        sx={{ color: color, fontWeight: 'bold', bgcolor: `${color}10`, px: 1, borderRadius: 1 }}
+        sx={{ color, fontWeight: 'bold', bgcolor: `${color}10`, px: 1, borderRadius: 1 }}
       >
         {subTitle}
       </Typography>
@@ -247,6 +244,7 @@ export default function HoaDonPage() {
 
 const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
   const [showDetail, setShowDetail] = useState<boolean>(false);
+  const toggleShowDetail = useCallback(() => setShowDetail((pre) => !pre), [setShowDetail]);
 
   return (
     <>
@@ -285,7 +283,7 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
             variant="outlined"
             size="small"
             sx={{ minWidth: 0, p: 0.5, borderColor: '#eee' }}
-            onClick={() => setShowDetail((pre) => !pre)}
+            onClick={toggleShowDetail}
           >
             📄
           </Button>

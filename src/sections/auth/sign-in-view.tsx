@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -65,6 +65,22 @@ export function SignInView() {
     }
   }, [stateLogin]);
 
+  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  }, []);
+
+
+  const toggleShowPassword = useCallback(() => setShowPassword((s) => !s), []);
+
+  const endAdornment = useMemo(() => (
+    <InputAdornment position="end">
+      <IconButton onClick={toggleShowPassword} edge="end">
+        <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+      </IconButton>
+    </InputAdornment>
+  ), [showPassword, toggleShowPassword]);
+
   const renderForm = (
     <form onSubmit={handleSignIn}>
       <Box
@@ -74,12 +90,12 @@ export function SignInView() {
           flexDirection: 'column',
         }}
       >
-        <TextField
+          <TextField
           fullWidth
           name="email"
           label="Email"
           value={formData.email}
-          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+          onChange={handleChange}
           sx={{ mb: 3 }}
           type="email"
           slotProps={{
@@ -87,34 +103,26 @@ export function SignInView() {
           }}
         />
 
-        <TextField
+          <TextField
           fullWidth
           name="password"
           label="Mật khẩu"
           defaultValue="demo1234"
           type={showPassword ? 'text' : 'password'}
           value={formData.password}
-          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+          onChange={handleChange}
           slotProps={{
             inputLabel: { shrink: true },
-            input: {
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
-                    <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            },
+            input: { endAdornment },
           }}
           sx={{ mb: 3 }}
         />
         <FormControl fullWidth sx={{ mb: 1.5 }}>
           <FormGroup aria-label="position" row>
-            <FormControlLabel
+                <FormControlLabel
               control={
                 <Checkbox
-                  onChange={(e) => setFormData({ ...formData, remember: e.target.checked })}
+                  onChange={handleChange}
                 />
               }
               label="Remember me"

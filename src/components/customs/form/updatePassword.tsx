@@ -23,6 +23,7 @@ import { type RootState } from '../../../hook/redux/store';
 import { useSelector } from 'react-redux';
 import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useRouter } from '../../../routes/hooks';
+import { ValidationPassword } from '../../../utils/validate_form/password.validate';
 
 type Props = {
   item: responseTaiKhoan;
@@ -42,6 +43,16 @@ export default function UpdatePassword({ item, loading, open, openForm }: Props)
   
 
   const Submit = () => {
+
+
+    const error = ValidationPassword(formdata);
+    if (error.state) {
+      const keys = Object.keys(error);
+        toastMessage({ type: 'error', message: error[keys[1]].toString() });
+        return;
+      }
+      
+
     if (stateLogin.user.role == 'Admin') {
       taiKhoanApi
         .updatePassword(formdata, item.id)
@@ -61,7 +72,7 @@ export default function UpdatePassword({ item, loading, open, openForm }: Props)
         taiKhoanApi.updatePasswordUser(formdata, token)
         .then((res) => {
           if (res.success) {
-            // toastMessage({ type: 'success', message: res.message });
+            toastMessage({ type: 'success', message: res.message });
             router.replace('/sign-in')
           } else {
             toastMessage({ type: 'error', message: res.message });

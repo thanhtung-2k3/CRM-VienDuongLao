@@ -22,11 +22,12 @@ export const NguoiThanPage = lazy(() => import('../pages/admin/nguoiThan'));
 export const SignInPage = lazy(() => import('../pages/sign-in'));
 export const Page404 = lazy(() => import('../pages/admin/page-not-found'));
 export const BaoCaoPage = lazy(() => import('../pages/admin/baoCao'));
-export const CuDanInfo = lazy(() => import('../pages/client/cuDanInfo'));
-export const ChiPhi = lazy(() => import('../pages/client/chiPhi'));
+export const CuDanInfo = lazy(() => import('../pages/client/cuDanPage'));
+export const ChiPhi = lazy(() => import('../pages/client/chiPhiPage'));
+export const BaoCaoUserPage = lazy(() => import('../pages/client/baoCaoPage'));
 export const ComingSoon = lazy(() => import('../pages/comingsoon'));
 export const BlockedPage = lazy(() => import('../pages/block-account'));
-export const HoaDonPage = lazy(() => import('../pages/client/KyThanhToan&HoaDon'));
+export const HoaDonPage = lazy(() => import('../pages/client/KyThanhToan&HoaDonPage'));
 
 const renderFallback = () => (
   <Box
@@ -69,6 +70,7 @@ export const routesSection: RouteObject[] = [
       { path: 'nguoiThan', element: <NguoiThanPage /> },
       { path: '/', element: <CuDanInfo /> },
       { path: 'chiPhi', element: <ChiPhi /> },
+      { path: 'baoCao', element: <BaoCaoUserPage /> },
     ],
   },
   {

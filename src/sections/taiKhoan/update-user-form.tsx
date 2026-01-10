@@ -13,7 +13,8 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { useEffect, useState } from 'react';
+import type { SelectChangeEvent } from '@mui/material/Select';
+import { useEffect, useState, useCallback } from 'react';
 import type { createCuDan, responseCuDan, updateCuDan } from '../../models/cudan.model';
 // import userModel from '../../models/user.model';
 // import type { user_Create, user_Info, user_Type, user_Update } from '../../models/user.model';
@@ -46,7 +47,7 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
     setFormData_cuDan(cuDanModel.update);
   };
 
-  const handleChange_CuDan = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange_CuDan = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData_cuDan((prevData) => ({
       ...prevData,
@@ -56,7 +57,19 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
       ...prevData,
       [name]: value,
     }));
-  };
+  }, []);
+
+  const handleGioiTinhChange = useCallback((e: SelectChangeEvent) => {
+    const val = e.target.value as any;
+    setFormData_cuDan((prev) => ({ ...prev, gioi_tinh: val }));
+    setData((prev) => ({ ...prev, gioi_tinh: val }));
+  }, []);
+
+  const handleTinhTrangChange = useCallback((e: SelectChangeEvent) => {
+    const val = e.target.value as any;
+    setFormData_cuDan((prev) => ({ ...prev, tinh_trang_o: val }));
+    setData((prev) => ({ ...prev, tinh_trang_o: val }));
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -147,10 +160,7 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
                     defaultValue={data.gioi_tinh}
                     disabled={isProcessing}
                     label="Giới Tính"
-                    onChange={(e) => {
-                      setFormData_cuDan({ ...formData_cuDan, gioi_tinh: e.target.value });
-                      setData({ ...data, gioi_tinh: e.target.value });
-                    }}
+                    onChange={handleGioiTinhChange}
                   >
                     {gioiTinh.map((value, i) => (
                       <MenuItem key={i} value={value.id} selected={data.gioi_tinh == value.id}>
@@ -190,10 +200,7 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
                     defaultValue={data.tinh_trang_o}
                     disabled={isProcessing}
                     label="Giới Tính"
-                    onChange={(e) => {
-                      setFormData_cuDan({ ...formData_cuDan, tinh_trang_o: e.target.value });
-                      setData({ ...data, tinh_trang_o: e.target.value });
-                    }}
+                    onChange={handleTinhTrangChange}
                   >
                     {tinhTranO.map((value, i) => (
                       <MenuItem key={i} value={value.id} >

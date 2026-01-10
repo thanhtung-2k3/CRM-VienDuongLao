@@ -10,6 +10,12 @@ export const baoCaoApi = {
     });
     return result;
   },
+  getByResidentId : async ({residentId}:{residentId:number| string})=>{
+    const result = await http.request<responseBaoCao[]>({
+      url: `/api/residents/${residentId}/reports`,
+      method: 'GET'});
+    return result;
+  },
   getId : async ({id}:{id:number| string})=>{
     const result = await http.request<responseBaoCao[]>({
       url: `/api/reports/${id}`,

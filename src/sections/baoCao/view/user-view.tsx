@@ -131,8 +131,8 @@ export function BaoCaoView({
                     <BaoCaoTableRow
                       key={i}
                       row={row}
-                      selected={table.selected.includes(row.ma_cu_dan)}
-                      onSelectRow={() => table.onSelectRow(row.ma_cu_dan)}
+                      selected={table.selected.includes(row.ma_cu_dan[0].id.toString())}
+                      onSelectRow={() => table.onSelectRow(row.ma_cu_dan[0].id.toString())}
                       editForm={handleOpenEdit}
                       reload={reload}
                     />

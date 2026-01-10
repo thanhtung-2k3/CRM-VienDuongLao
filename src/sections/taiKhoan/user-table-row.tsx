@@ -85,6 +85,38 @@ export function TaiKhoanTableRow({
     })
   }
 
+  const handleOpenDetail = useCallback(() => {
+    setOpenDetail({ state: true, itemName: row.last_name, idItem: row.id.toString() });
+  }, [row]);
+
+  const handleOpenUpdatePassword = useCallback(() => {
+    setOpenUpdatePassword({ state: true, itemName: row.last_name, idItem: row.id.toString() });
+  }, [row]);
+
+  const handleOpenSend = useCallback(() => {
+    setOpenSend({ state: true, itemName: row.last_name, idItem: row.id.toString() });
+  }, [row]);
+
+  const handleOpenDelete = useCallback(() => {
+    setOpenDelete({ state: true, itemName: row.last_name, idItem: row.id.toString() });
+  }, [row]);
+
+  const handleCloseDelete = useCallback(() => {
+    setOpenDelete({ state: false, itemName: '', idItem: '' });
+  }, []);
+
+  const handleCloseDetail = useCallback(() => {
+    setOpenDetail({ state: false, itemName: '', idItem: '' });
+  }, []);
+
+  const handleCloseSend = useCallback(() => {
+    setOpenSend({ state: false, itemName: '', idItem: '' });
+  }, []);
+
+  const handleCloseUpdatePassword = useCallback(() => {
+    setOpenUpdatePassword({ state: false, itemName: '', idItem: '' });
+  }, []);
+
   return (
     <>
       <TableRow hover tabIndex={-1} role="checkbox" selected={selected}>
@@ -133,34 +165,24 @@ export function TaiKhoanTableRow({
             },
           }}
         >
-          <MenuItem
-            onClick={() => {
-              setOpenDetail({ state: true, itemName: row.last_name, idItem: row.id.toString() });
-            }}
-          >
+          <MenuItem onClick={handleOpenDetail}>
             <Iconify icon="solar:pen-bold" />
             Chi tiết
           </MenuItem>
           <MenuItem
-            onClick={() => {
-              setOpenUpdatePassword({ state: true, itemName: row.last_name, idItem: row.id.toString() });
-            }}
+            onClick={handleOpenUpdatePassword}
           >
             <Iconify icon="solar:pen-bold" />
             Đổi mật khẩu
           </MenuItem>
            <MenuItem
-            onClick={() => {
-              setOpenSend({ state: true, itemName: row.last_name, idItem: row.id.toString() })
-            }}
+            onClick={handleOpenSend}
           >
             <Iconify icon="solar:pen-bold" />
             Gửi mail
           </MenuItem>
           <MenuItem
-            onClick={() => {
-              setOpenDelete({ state: true, itemName: row.last_name, idItem: row.id.toString() });
-            }}
+            onClick={handleOpenDelete}
             sx={{ color: 'error.main' }}
           >
             <Iconify icon="solar:trash-bin-trash-bold" />
@@ -169,9 +191,9 @@ export function TaiKhoanTableRow({
         </MenuList>
 
         <DeleteConfirmationDialog
-          onClose={() => setOpenDelete({ state: false, itemName: '', idItem: '' })}
+          onClose={handleCloseDelete}
           onConfirm={() => {
-            setOpenDelete({ state: false, itemName: '', idItem: '' });
+            handleCloseDelete();
             handleRemove();
           }}
           open={openDelete.state}
@@ -181,14 +203,14 @@ export function TaiKhoanTableRow({
         <DetailFormTaiKhoan
           open={openDetail.state}
           item={row}
-          openForm={() => setOpenDetail({ state: false, itemName: '', idItem: '' })}
+          openForm={handleCloseDetail}
         />
         
         <SendMailConfirmDialog 
-          onClose={() => setOpenSend({ state: false, itemName: '', idItem: '' })}
+          onClose={handleCloseSend}
           onConfirm={() => {
-            setOpenSend({ state: false, itemName: '', idItem: '' });
-            handleSend()
+            handleCloseSend();
+            handleSend();
           }}
           open={openSend.state}
           itemName={openSend.itemName}
@@ -197,7 +219,7 @@ export function TaiKhoanTableRow({
         <UpdatePassword
           open={openUpdatePassword.state}
           item={row}
-          openForm={() => setOpenUpdatePassword({ state: false, itemName: '', idItem: '' })}
+          openForm={handleCloseUpdatePassword}
         />
       </Popover>
     </>

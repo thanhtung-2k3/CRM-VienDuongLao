@@ -1,5 +1,5 @@
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material';
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 // import userModel from '../../models/user.model';
 // import type { user_Create, user_Info, user_Type, user_Update } from '../../models/user.model';
 // import type { roles_Type } from '../../models/role.model';
@@ -34,7 +34,11 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
 
     }
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const clearDataCb = useCallback(() => {
+        // setFormData(userModel.create);
+    }, []);
+
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         // const { name, value } = e.target;
         // setFormData((prevData) => ({
         //     ...prevData,
@@ -44,7 +48,7 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
         //     ...prevData,
         //     [name]: value,
         // }));
-    };
+    }, []);
 
     useEffect(() => {
         if (open) {
@@ -133,14 +137,11 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
                     </Box>)}
             </DialogContent>
             <DialogActions>
-                <Button onClick={() => { 
-                    clearData(); 
-                    // editForm(false, userModel.init); 
-                    }} color="inherit">
+                <Button onClick={useCallback(() => { clearDataCb(); }, [clearDataCb])} color="inherit">
                     Cancel
                 </Button>
                 <Button
-                    onClick={() => handleCreate()}
+                    onClick={useCallback(() => handleCreate(), [])}
                     variant="contained"
                     color="primary"
                 >

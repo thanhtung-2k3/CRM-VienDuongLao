@@ -28,41 +28,10 @@ import { formatNumber } from '../../utils/format-number';
 import { type responseThanhToan, thanhToanModel } from '../../models/thanhToan.model';
 import { thanhToanApi } from '../../apis/thanhToan.api';
 
-const InvoiceApp = () => {
+const ChiPhiPage = () => {
   const stateLogin = useSelector((state: RootState) => state.Oauth);
   const [cuDan, setCuDan] = useState<responseCuDan>(cuDanModel.init);
   const [thanhToan, setThanhToan] = useState<responseThanhToan[]>([])
-
-  const invoices = [
-    {
-      id: 'INV-2024-04',
-      month: 'Tháng 04/2024',
-      amount: '12,500,000',
-      deadline: '2024-04-10',
-      status: 'pending',
-    },
-    {
-      id: 'INV-2024-03',
-      month: 'Tháng 03/2024',
-      amount: '12,500,000',
-      deadline: '2024-03-10',
-      status: 'paid',
-    },
-    {
-      id: 'INV-2024-02',
-      month: 'Tháng 02/2024',
-      amount: '12,500,000',
-      deadline: '2024-02-10',
-      status: 'paid',
-    },
-    {
-      id: 'INV-2024-01',
-      month: 'Tháng 01/2024',
-      amount: '12,500,000',
-      deadline: '2024-01-10',
-      status: 'paid',
-    },
-  ];
 
   useEffect(() => {
     if (stateLogin.user.id) {
@@ -325,4 +294,4 @@ const InvoiceApp = () => {
   );
 };
 
-export default InvoiceApp;
+export default ChiPhiPage;

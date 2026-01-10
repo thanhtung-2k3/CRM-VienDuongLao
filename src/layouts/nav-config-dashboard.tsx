@@ -67,7 +67,7 @@ export const navDataUser = [
   },
   {
     title: 'Báo cáo',
-    path: '/comingsoon',
+    path: '/baoCao',
     icon: icon('ic-baocao'),
   },
 ];
