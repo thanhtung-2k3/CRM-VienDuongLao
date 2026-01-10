@@ -13,7 +13,7 @@ import { UserTableRow } from '../user-table-row';
 import { UserTableHead } from '../user-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
 import { UserTableToolbar } from '../user-table-toolbar';
-import { emptyRows, applyFilter, getComparator } from '../utils';
+import { emptyRows} from '../utils';
 import CreateUserForm from '../create-user-form';
 import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 import { useDebounce } from 'minimal-shared/hooks';
@@ -40,7 +40,7 @@ export function CuDanView({
 
   useEffect(() => {
     if (searchValue.search.trim() != '') {
-      cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
+      cuDanApi.search(searchValue.size, searchValue.page, searchDebounce).then((res) => {
         if (res.success) {
           setNewData(res.data);
           setTotalCuDan(res.total);
@@ -51,22 +51,12 @@ export function CuDanView({
       });
     } else {
       setNewData(data);
+      if (searchValue.page != 1){
       setSearchValue({ search: '', page: 1, size: 10 });
+      }
       setTotalCuDan(total);
     }
-  }, [searchDebounce]);
-
-  useEffect(() => {
-
-    cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
-      if (res.success) {
-        setNewData(res.data);
-        setTotalCuDan(res.total);
-      } else {
-        setNewData([]);
-      }
-    });
-  }, [searchValue.page]);
+  }, [searchDebounce,searchValue.page]);
 
 
   const handleOpenEdit = (open: boolean, item: any) => {
