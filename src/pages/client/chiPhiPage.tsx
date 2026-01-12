@@ -81,13 +81,13 @@ const ChiPhiPage = () => {
                     }}
                   >
                     <Typography variant="h5" fontWeight="bold">
-                      {formatNumber(cuDan.phi_dong)}
+                      {formatNumber(cuDan.phi_dong )}
                       <small style={{ fontSize: 12 }}> VND</small>
                     </Typography>
                     <CalendarToday sx={{ color: '#ccc' }} />
                   </Box>
                   <Chip
-                    label="Cố định năm 2024"
+                    label="Cố định năm 2026"
                     size="small"
                     sx={{ mt: 1, bgcolor: '#ecfdf5', color: '#10b981', fontWeight: 'bold' }}
                   />
@@ -179,9 +179,9 @@ const ChiPhiPage = () => {
                       />
                     </Box>
                     <Box>
-                      <Typography fontWeight="bold">Viện dưỡng lão {item.ky_dong_phi}</Typography>
+                      <Typography fontWeight="bold">Viện dưỡng lão {item.ma_ky_dong_phi}</Typography>
                       <Typography variant="caption" color="text.secondary">
-                        Mã: {item.ma_lich_su_thanh_toan} • Hạn chót: {item.ky_dong_phi}
+                         Hạn chót: {new Date(item.tao_ngay).toLocaleDateString('vn')}
                       </Typography>
                     </Box>
                   </Box>
@@ -189,7 +189,7 @@ const ChiPhiPage = () => {
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
                     <Box sx={{ textAlign: 'right' }}>
                       <Typography fontWeight="bold">
-                        {formatNumber(item.so_tien)} <small>VND</small>
+                        {formatNumber(item.so_tien_can_dong)} <small>VND</small>
                       </Typography>
                       <Box
                         sx={{
