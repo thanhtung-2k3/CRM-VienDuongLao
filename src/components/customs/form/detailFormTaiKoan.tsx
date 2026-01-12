@@ -22,6 +22,8 @@ import {
 } from '../../../models/taiKhoan.model';
 import { taiKhoanApi } from '../../../apis/taiKhoan.api';
 import { toastMessage } from '../toast/toast';
+import DialogFindTableCuDan from './dialogFindTableCuDan';
+import { type responseCuDan } from '../../../models/cudan.model';
 
 type Props = {
   item: responseTaiKhoan;
@@ -30,10 +32,17 @@ type Props = {
   openForm: (open: boolean, item: responseTaiKhoan) => void;
   reload?: () => void;
 };
-export default function DetailFormTaiKhoan({ item, loading, open, openForm , reload = ()=>{}}: Props) {
+export default function DetailFormTaiKhoan({
+  item,
+  loading,
+  open,
+  openForm,
+  reload = () => {},
+}: Props) {
   const [formData, setFormData] = useState<updateTaiKhoan>({});
   const [data, setData] = useState<responseTaiKhoan>(item);
   const [editState, setEditState] = useState(false);
+  const [cuDan, setCuDan] = useState<responseCuDan[]>([]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -63,6 +72,21 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm , rel
       }
     });
   };
+
+  const openFindDialog = useCallback(
+    () => setDialogFindCuDan({ state: true, itemName: 'Cư dân', idItem: '' }),
+    []
+  );
+  const closeFindDialog = useCallback(
+    () => setDialogFindCuDan({ state: false, itemName: '', idItem: '' }),
+    []
+  );
+  const [dialogFindCuDan, setDialogFindCuDan] = useState({
+    state: false,
+    itemName: '',
+    idItem: '',
+  });
+
   return (
     <Dialog
       open={open}
@@ -74,7 +98,7 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm , rel
         id="delete-dialog-title"
         sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
       >
-        <h4>Thông tin tài khoản {data.first_name + ' ' + data.last_name}</h4>
+        <h4>Thông tin tài khoản</h4>
         <Button
           onClick={() => {
             setEditState((pre) => !pre);
@@ -87,6 +111,18 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm , rel
         >
           Chỉnh sửa
         </Button>
+
+        {data.role === 'User' && (
+          <Button
+            sx={{ marginRight: '5px' }}
+            onClick={openFindDialog}
+            color="primary"
+            variant="outlined"
+            disabled={loading}
+          >
+            Xem cư dân
+          </Button>
+        )}
       </DialogTitle>
       <DialogContent style={{ overflow: 'hidden' }}>
         <DialogContentText id="delete-dialog-description">
@@ -151,8 +187,8 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm , rel
                     disabled={!editState}
                     label="Trạng thái"
                     onChange={(e) => {
-                      setFormData({ ...formData, status: e.target.value as "Active" | "Disable" });
-                      setData({ ...data, status: e.target.value as "Active" | "Disable" });
+                      setFormData({ ...formData, status: e.target.value as 'Active' | 'Disable' });
+                      setData({ ...data, status: e.target.value as 'Active' | 'Disable' });
                     }}
                   >
                     {status.map((value, i) => (
@@ -213,11 +249,7 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm , rel
         </DialogContentText>
       </DialogContent>
       <DialogActions sx={{ padding: 2 }}>
-        <Button
-          onClick={handleClose}
-          color="primary"
-          variant="outlined"
-        >
+        <Button onClick={handleClose} color="primary" variant="outlined">
           {editState && Object.keys(formData).length != 0 ? 'Hủy' : 'Đóng'}
         </Button>
 
@@ -234,6 +266,18 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm , rel
           </Button>
         )}
       </DialogActions>
+      <DialogFindTableCuDan
+        open={dialogFindCuDan.state}
+        openForm={closeFindDialog}
+        setValue={useCallback(
+          (itemCuDan: responseCuDan, type: 'add' | 'reduce') =>
+            type == 'add'
+              ? setCuDan((prev) => [...prev, itemCuDan])
+              : setCuDan((prev) => prev.filter((value) => value.id != itemCuDan.id)),
+          []
+        )}
+        item={cuDan}
+      />
     </Dialog>
   );
 }

@@ -10,29 +10,39 @@ import {
   Grid,
   InputLabel,
   MenuItem,
+  Paper,
   Select,
   TextField,
   Typography,
 } from '@mui/material';
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { useDropzone } from 'react-dropzone';
 import Progress from '../../components/customs/progress/progress';
 import { baoCaonModel, type createBaoCao, statusBaoCao } from '../../models/baocao.model';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import dayjs from 'dayjs';
+import DialogFindTableCuDan from '../../components/customs/form/dialogFindTableCuDan';
+import { responseCuDan } from '../../models/cudan.model';
 
 type Props = {
   open: boolean;
   handleClose: () => void;
   reload?: () => void;
-  openForm ?: (open: boolean, data: createBaoCao) => void;
+  openForm?: (open: boolean, data: createBaoCao) => void;
 };
 
-export default function CreateBaoCaoForm({ open, handleClose, reload = () => {}  , openForm = ()=>{} }: Props) {
+export default function CreateBaoCaoForm({
+  open,
+  handleClose,
+  reload = () => {},
+  openForm = () => {},
+}: Props) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [formData, setFormData] = useState<createBaoCao>(baoCaonModel.create);
+  const [cuDan, setCuDan] = useState<responseCuDan[]>([]);
 
   const clearData = () => {
     setFormData(baoCaonModel.create);
@@ -52,14 +62,43 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
     setLoading(false);
   };
 
+  const onDrop = useCallback((acceptedFiles: File[]) => {
+    console.log(acceptedFiles);
+  }, []);
+
+  const openFindDialog = useCallback(
+    () => setDialogFindCuDan({ state: true, itemName: 'Cư dân', idItem: '' }),
+    []
+  );
+  const closeFindDialog = useCallback(
+    () => setDialogFindCuDan({ state: false, itemName: '', idItem: '' }),
+    []
+  );
+  const [dialogFindCuDan, setDialogFindCuDan] = useState({
+    state: false,
+    itemName: '',
+    idItem: '',
+  });
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
+    accept: {
+      'text/csv': ['.csv'],
+      'application/pdf': ['.pdf'],
+      'application/vnd.ms-excel': ['.xls', '.xlsx'],
+    },
+    maxSize: 5242880, // 5MB
+  });
+
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <Box component="form" onSubmit={(e) => handleCreate(e)}>
         <DialogTitle>
           <Typography variant="h5">Thêm báo cáo</Typography>
+          
         </DialogTitle>
 
-        <DialogContent dividers>
+        <DialogContent dividers sx={{ minHeight: 900, position: 'relative' }}>
           {loading && <Progress />}
           {!loading && (
             <Dialog
@@ -80,8 +119,18 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
                 }}
               >
                 <h4>Tạo báo cáo</h4>
+                <Button
+                  sx={{ marginRight: '5px' }}
+                  onClick={openFindDialog}
+                  color="primary"
+                  variant="outlined"
+                  disabled={loading}
+                >
+                  Cư dân
+                </Button>
               </DialogTitle>
-              <DialogContent style={{ overflow: 'hidden' }}>
+              
+              <DialogContent>
                 <DialogContentText id="delete-dialog-description">
                   <Grid container spacing={2} sx={{ mt: 1 }}>
                     <Grid container spacing={2} sx={{ mt: 1 }}>
@@ -178,7 +227,49 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
                           sx={{ mb: 2 }}
                         />
                       </Grid>
-                      <Grid size={12}>d</Grid>
+                      <Grid size={12}>
+                        <Paper
+                          variant="outlined"
+                          {...getRootProps()}
+                          sx={{
+                            width: '100%',
+                            height: 200,
+                            p: 5,
+                            borderStyle: 'dashed',
+                            borderWidth: 2,
+                            borderColor: isDragActive ? 'primary.main' : '#e0e0e0',
+                            borderRadius: 4,
+                            backgroundColor: isDragActive ? '#f0f7ff' : '#ffffff',
+                            textAlign: 'center',
+                            cursor: 'pointer',
+                            transition: 'all 0.2s ease-in-out',
+                            '&:hover': {
+                              borderColor: 'primary.main',
+                              backgroundColor: '#fafafa',
+                            },
+                          }}
+                        >
+                          <input {...getInputProps()} />
+                          <Box sx={{ mb: 2, display: 'flex', justifyContent: 'center' }}>
+                            <img
+                              src="https://cdn-icons-png.flaticon.com/512/337/337946.png"
+                              alt="csv"
+                              style={{ width: 40, height: 'auto' }}
+                            />
+                          </Box>
+
+                          <Typography
+                            variant="h6"
+                            sx={{ fontWeight: 600, mb: 1, color: '#2d3436' }}
+                          >
+                            Drag CSV here to import product information
+                          </Typography>
+
+                          <Typography variant="body2" color="textSecondary" sx={{ mb: 3 }}>
+                            or click to browse, up to (5 MB max)
+                          </Typography>
+                        </Paper>
+                      </Grid>
                     </Grid>
                   </Grid>
                 </DialogContentText>
@@ -213,6 +304,18 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
           </Button>
         </DialogActions>
       </Box>
+      <DialogFindTableCuDan
+        open={dialogFindCuDan.state}
+        openForm={closeFindDialog}
+        setValue={useCallback(
+          (item: responseCuDan, type: 'add' | 'reduce') =>
+            type == 'add'
+              ? setCuDan((prev) => [...prev, item])
+              : setCuDan((prev) => prev.filter((value) => value.id != item.id)),
+          []
+        )}
+        item={cuDan}
+      />
     </Dialog>
   );
 }
