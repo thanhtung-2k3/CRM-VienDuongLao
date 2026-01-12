@@ -28,6 +28,7 @@ import { type RootState } from '../../hook/redux/store';
 import { baoCaoApi } from '../../apis/baoCao.api';
 import { type responseBaoCao } from '../../models/baocao.model';
 import ImagePopup from '../../components/customs/imagePopup/imagePopup';
+import dayjs from 'dayjs';
 
 type ReportType = 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng';
 
@@ -125,7 +126,7 @@ const HealthReportTable = () => {
       <TableContainer
         component={Paper}
         elevation={0}
-        sx={{ border: '1px solid #eee', borderRadius: '12px' }}
+        sx={{ border: '1px solid #eee', borderRadius: '12px',  }}
       >
         <Table sx={{ minWidth: 800 }}>
           <TableHead sx={{ bgcolor: '#fcfcfc' }}>
@@ -145,6 +146,7 @@ const HealthReportTable = () => {
                 key={report.id}
                 hover
                 sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+
               >
                 <TableCell>
                   <Typography variant="body2" fontWeight={700} color="#1a3353">
@@ -158,7 +160,7 @@ const HealthReportTable = () => {
                   <Stack direction="row" alignItems="center" spacing={1}>
                     <CalendarMonthOutlined sx={{ fontSize: 16, color: '#bdbdbd' }} />
                     <Typography variant="body2" color="#555">
-                      {report.ngay_chup_bao_cao}
+                      {dayjs(report.ngay_chup_bao_cao).format('DD/MM/YYYY')}
                     </Typography>
                   </Stack>
                 </TableCell>
@@ -184,7 +186,7 @@ const HealthReportTable = () => {
                 </TableCell>
                 <TableCell>
                   <Typography variant="body2" color="#555">
-                    {report.ngay_chup_bao_cao}
+                    {dayjs(report.ngay_chup_bao_cao).format('DD/MM/YYYY')}
                   </Typography>
                 </TableCell>
                 <TableCell align="center">

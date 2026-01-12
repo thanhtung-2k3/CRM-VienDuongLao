@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import Typography from '@mui/material/Typography';
+import { memo } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -11,7 +12,7 @@ type TableNoDataProps = TableRowProps & {
   searchQuery: string;
 };
 
-export function TableNoData({ searchQuery, ...other }: TableNoDataProps) {
+export const TableNoData = memo(function TableNoData({ searchQuery, ...other }: TableNoDataProps) {
   return (
     <TableRow {...other}>
       <TableCell align="center" colSpan={7}>
@@ -29,4 +30,4 @@ export function TableNoData({ searchQuery, ...other }: TableNoDataProps) {
       </TableCell>
     </TableRow>
   );
-}
+});

@@ -1,3 +1,5 @@
+import { Dayjs } from "dayjs";
+
 type maBaoCao = {
   id: number;
   value: string;
@@ -14,7 +16,7 @@ export type responseBaoCao = {
   id: number;
   ten_cu_dan: string;
   ma_bao_cao: maBaoCao[];
-  ngay_chup_bao_cao: string;
+  ngay_chup_bao_cao: Date | Dayjs | string | null;
   noi_dung: string;
   ma_cu_dan: maCuDan[];
   loai_bao_cao: 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng';
@@ -50,7 +52,7 @@ const init = {
 
 const create = {
   ten_cu_dan: '',
-  ngay_chup_bao_cao: new Date() as Date,
+  ngay_chup_bao_cao: null as Date | Dayjs | string | null,
   noi_dung: '',
   ma_cu_dan: [],
   loai_bao_cao: 'Hằng ngày' as 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng',

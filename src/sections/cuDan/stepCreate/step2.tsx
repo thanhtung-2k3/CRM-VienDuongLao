@@ -103,9 +103,9 @@ export default function Step2({
       <Grid size={9}>
         <TextField
           required
-          label=" Đia Chỉ"
-          name="dia_chi_thuong_chu"
-          value={formData_nguoiThan.dia_chi_thuong_tru}
+          label="Địa Chỉ"
+          name="dia_chi"
+          value={formData_nguoiThan.dia_chi}
           onChange={handleChange_NguoiThan}
           fullWidth
           variant="outlined"

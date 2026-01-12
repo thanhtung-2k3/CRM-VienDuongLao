@@ -7,13 +7,10 @@ import {
   DialogTitle,
   Grid,
   IconButton,
-  Table,
-  TableBody,
   TableCell,
   TableRow,
   TextField,
 } from '@mui/material';
-import TableHead from '@mui/material/TableHead';
 import React, { useEffect, useState } from 'react';
 import type { responseCuDan } from '../../../models/cudan.model';
 import { cuDanModel } from '../../../models/cudan.model';
@@ -42,53 +39,51 @@ const ItemCuDan = ({ id }: { id: string | number }) => {
   }, [id]);
 
   return (
-    <>
-      <TableRow hover tabIndex={0} style={{ cursor: 'pointer' }}>
-        <TableCell component="th" scope="row">
-          <Box
-            sx={{
-              gap: 2,
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            {cuDan.ho_va_ten}
-          </Box>
-        </TableCell>
-        <TableCell component="th" scope="row">
-          <Box
-            sx={{
-              gap: 2,
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            {cuDan.cccd}
-          </Box>
-        </TableCell>
-        <TableCell component="th" scope="row">
-          <Box
-            sx={{
-              gap: 2,
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            {cuDan.gioi_tinh}
-          </Box>
-        </TableCell>
-        <TableCell component="th" scope="row">
-          <Label color={(tinhTrangO_Color[cuDan.tinh_trang_o] as LabelColor) || 'default'}>
-            {cuDan.tinh_trang_o}
-          </Label>
-        </TableCell>
-        <TableCell align="right">
-          <IconButton onClick={() => {}}>
-            <Iconify icon="eva:more-vertical-fill" />
-          </IconButton>
-        </TableCell>
-      </TableRow>
-    </>
+    <TableRow hover tabIndex={0} style={{ cursor: 'pointer' }}>
+      <TableCell component="th" scope="row">
+        <Box
+          sx={{
+            gap: 2,
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        >
+          {cuDan.ho_va_ten}
+        </Box>
+      </TableCell>
+      <TableCell component="th" scope="row">
+        <Box
+          sx={{
+            gap: 2,
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        >
+          {cuDan.cccd}
+        </Box>
+      </TableCell>
+      <TableCell component="th" scope="row">
+        <Box
+          sx={{
+            gap: 2,
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        >
+          {cuDan.gioi_tinh}
+        </Box>
+      </TableCell>
+      <TableCell component="th" scope="row">
+        <Label color={(tinhTrangO_Color[cuDan.tinh_trang_o] as LabelColor) || 'default'}>
+          {cuDan.tinh_trang_o}
+        </Label>
+      </TableCell>
+      <TableCell align="right">
+        <IconButton onClick={() => {}}>
+          <Iconify icon="eva:more-vertical-fill" />
+        </IconButton>
+      </TableCell>
+    </TableRow>
   );
 };
 
@@ -97,9 +92,10 @@ type Props = {
   loading?: boolean;
   open: boolean;
   openForm: (open: boolean, item: responseNguoiThan) => void;
+  reload?: () => void;
 };
 
-export default function DetailFormNguoiThan({ item, loading, open, openForm }: Props) {
+export default function DetailFormNguoiThan({ item, loading, open, openForm, reload = () => {} }: Props) {
   const [formData_nguoiThan, setFormData_nguoiThan] = useState<updateNguoiThan>({});
   const [cudan, setCudan] = useState<responseCuDan[]>([]);
   const [data, setData] = useState<responseNguoiThan>(item);
@@ -150,7 +146,7 @@ export default function DetailFormNguoiThan({ item, loading, open, openForm }: P
     setData(item);
   }, [open]);
 
-    const handleClose = () => {
+  const handleClose = () => {
     setCudan([]);
     setFormData_nguoiThan({});
   };
@@ -188,7 +184,7 @@ export default function DetailFormNguoiThan({ item, loading, open, openForm }: P
               setFormData_nguoiThan({});
             }}
             color="primary"
-            variant="outlined"
+            variant={editState ? 'contained' : 'outlined'}
             disabled={loading}
           >
             Chỉnh sửa
@@ -234,9 +230,9 @@ export default function DetailFormNguoiThan({ item, loading, open, openForm }: P
                   <Grid size={12}>
                     <TextField
                       required
-                      label=" Đia chỉ thường chú"
-                      name="dia_chi_thuong_chu"
-                      value={data.dia_chi_thuong_chu}
+                      label="Địa chỉ"
+                      name="dia_chi"
+                      value={data.dia_chi}
                       onChange={handleChange_nguoiThan}
                       fullWidth
                       disabled={!editState}
@@ -327,4 +323,3 @@ export default function DetailFormNguoiThan({ item, loading, open, openForm }: P
     </>
   );
 }
-

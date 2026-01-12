@@ -7,6 +7,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { Iconify } from '../../components/iconify';
 import { Box, Button } from '@mui/material';
+import { memo, useCallback } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -19,8 +20,11 @@ type UserTableToolbarProps = {
   handleSearch : (value: string) => void
 };
 
-export function UserTableToolbar({ numSelected, filterName, onFilterName, OpenForm, handleSearch,searchValue }: UserTableToolbarProps) {
+export const UserTableToolbar = memo(function UserTableToolbar({ numSelected, filterName, onFilterName, OpenForm, handleSearch,searchValue }: UserTableToolbarProps) {
 
+  const onChangeSearch = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    handleSearch(e.target.value);
+  }, [handleSearch]);
 
   return (
     <Toolbar
@@ -45,7 +49,7 @@ export function UserTableToolbar({ numSelected, filterName, onFilterName, OpenFo
             fullWidth
             style={{ height: '40px' }}
             value={searchValue}
-            onChange={(e)=>handleSearch(e.target.value)}
+            onChange={onChangeSearch}
             placeholder="Tìm cư dân..."
             startAdornment={
               <InputAdornment position="start">
@@ -82,4 +86,4 @@ export function UserTableToolbar({ numSelected, filterName, onFilterName, OpenFo
       </Button>
     </Toolbar>
   );
-}
+});

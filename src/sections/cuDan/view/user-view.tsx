@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -22,7 +22,7 @@ import { Box, Pagination } from '@mui/material';
 
 export function CuDanView({
   data,
-  reload,
+  reload, 
   total,
 }: {
   data: responseCuDan[];
@@ -39,31 +39,69 @@ export function CuDanView({
   const searchDebounce = useDebounce(searchValue.search, 500);
 
   useEffect(() => {
-    if (searchValue.search.trim() != '') {
+    if (searchDebounce.trim() !== '') {
       cuDanApi.search(searchValue.size, searchValue.page, searchDebounce).then((res) => {
         if (res.success) {
           setNewData(res.data);
           setTotalCuDan(res.total);
-          setSearchValue({ ...searchValue, page: 0 });
+          setSearchValue((prev) => ({ ...prev, page: 0 }));
         } else {
           setNewData([]);
         }
       });
     } else {
       setNewData(data);
-      if (searchValue.page != 1){
-      setSearchValue({ search: '', page: 1, size: 10 });
+      if (searchValue.page !== 1) {
+        setSearchValue((prev) => ({ ...prev, search: '', page: 1, size: 10 }));
       }
       setTotalCuDan(total);
     }
-  }, [searchDebounce,searchValue.page]);
+  }, [searchDebounce, searchValue.page, searchValue.size, total]);
 
 
-  const handleOpenEdit = (open: boolean, item: any) => {
-    setOpenEdit({ ...openEdit, open, item });
-  };
+  const handleOpenEdit = useCallback((open: boolean, item: any) => {
+    setOpenEdit((prev) => ({ ...prev, open, item }));
+  }, []);
 
-  const notFound = !newData.length;
+  const handleOpenCreate = useCallback(() => setOpenCreate(true), []);
+  const handleCloseCreate = useCallback(() => setOpenCreate(false), []);
+
+  const notFound = newData.length === 0;
+  const headLabel = useMemo(
+    () => [
+      { id: 'ten', label: 'Cư dân' },
+      { id: 'cccd', label: 'CCCD/CMND' },
+      { id: 'tinhTrang', label: 'Tình trạng ở' },
+      { id: '' },
+    ],
+    []
+  );
+
+  const allIds = useMemo(() => data.map((user) => user.ma_cu_dan.toString()), [data]);
+
+  const paginated = useMemo(
+    () =>
+      newData.slice(table.page * table.rowsPerPage, table.page * table.rowsPerPage + table.rowsPerPage),
+    [newData, table.page, table.rowsPerPage]
+  );
+
+  const handleSelectAllRows = useCallback(
+    (checked: boolean) => {
+      table.onSelectAllRows(checked, allIds);
+    },
+    [table, allIds]
+  );
+
+  const handleSearchValue = useCallback((value: string) => setSearchValue((prev) => ({ ...prev, search: value })), []);
+
+  const handleFilterName = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    setFilterName(event.target.value);
+    table.onResetPage();
+  }, [table]);
+
+  const handlePageChange = useCallback((event: React.ChangeEvent<unknown>, value: number) => {
+    setSearchValue((prev) => ({ ...prev, page: value }));
+  }, []);
 
   useEffect(() => {
     setNewData(data);
@@ -71,18 +109,15 @@ export function CuDanView({
 
   return (
     <DashboardContent>
-      <CreateUserForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload} />
+      <CreateUserForm open={openCreate} handleClose={handleCloseCreate} reload={reload} />
       <Card>
         <UserTableToolbar
           numSelected={table.selected.length}
-          OpenForm={() => setOpenCreate(true)}
+          OpenForm={handleOpenCreate}
           searchValue={searchValue.search}
-          handleSearch={(value: string) => setSearchValue({ ...searchValue, search: value })}
+          handleSearch={handleSearchValue}
           filterName={filterName}
-          onFilterName={(event: React.ChangeEvent<HTMLInputElement>) => {
-            setFilterName(event.target.value);
-            table.onResetPage();
-          }}
+          onFilterName={handleFilterName}
         />
 
         <Scrollbar>
@@ -94,35 +129,20 @@ export function CuDanView({
                 rowCount={data.length}
                 numSelected={table.selected.length}
                 onSort={table.onSort}
-                onSelectAllRows={(checked) => {
-                  table.onSelectAllRows(
-                    checked,
-                    data.map((user) => user.ma_cu_dan.toString())
-                  );
-                }}
-                headLabel={[
-                  { id: 'ten', label: 'Cư dân' },
-                  { id: 'cccd', label: 'CCCD/CMND' },
-                  { id: 'tinhTrang', label: 'Tình trạng ở' },
-                  { id: '' },
-                ]}
+                onSelectAllRows={(checked) => handleSelectAllRows(checked)}
+                headLabel={headLabel}
               />
               <TableBody>
-                {newData
-                  .slice(
-                    table.page * table.rowsPerPage,
-                    table.page * table.rowsPerPage + table.rowsPerPage
-                  )
-                  .map((row, i) => (
-                    <UserTableRow
-                      key={i}
-                      row={row}
-                      selected={table.selected.includes(row.id.toString())}
-                      onSelectRow={() => table.onSelectRow(row.id.toString())}
-                      editForm={handleOpenEdit}
-                      reload={reload}
-                    />
-                  ))}
+                {paginated.map((row) => (
+                  <UserTableRow
+                    key={row.id}
+                    row={row}
+                    selected={table.selected.includes(row.id.toString())}
+                    onSelectRow={() => table.onSelectRow(row.id.toString())}
+                    editForm={handleOpenEdit}
+                    reload={reload}
+                  />
+                ))}
                 <TableEmptyRows
                   height={68}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, data.length)}
@@ -135,12 +155,10 @@ export function CuDanView({
 
         <Box display="flex" justifyContent="right">
           <Pagination
-            style={{padding: "5px"}}
-            count={Math.ceil(totalCuDan / 10)}
+            style={{ padding: '5px' }}
+            count={Math.ceil(totalCuDan / table.rowsPerPage)}
             page={searchValue.page}
-            onChange={(event: React.ChangeEvent<unknown>, value: number) => {
-              setSearchValue({ ...searchValue, page: value  });
-            }}
+            onChange={handlePageChange}
           />
         </Box>
       </Card>

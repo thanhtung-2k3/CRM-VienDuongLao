@@ -1,4 +1,5 @@
 import type { TableRowProps } from '@mui/material/TableRow';
+import { memo } from 'react';
 
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
@@ -10,7 +11,7 @@ type TableEmptyRowsProps = TableRowProps & {
   height?: number;
 };
 
-export function TableEmptyRows({ emptyRows, height, sx, ...other }: TableEmptyRowsProps) {
+export const TableEmptyRows = memo(function TableEmptyRows({ emptyRows, height, sx, ...other }: TableEmptyRowsProps) {
   if (!emptyRows) {
     return null;
   }
@@ -23,4 +24,4 @@ export function TableEmptyRows({ emptyRows, height, sx, ...other }: TableEmptyRo
       <TableCell colSpan={9} />
     </TableRow>
   );
-}
+});

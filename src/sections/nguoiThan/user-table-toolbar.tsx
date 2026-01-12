@@ -4,6 +4,7 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import InputAdornment from '@mui/material/InputAdornment';
+import { useCallback, memo } from 'react';
 
 import { Iconify } from '../../components/iconify';
 import { Box, Button } from '@mui/material';
@@ -19,7 +20,7 @@ type UserTableToolbarProps = {
   searchValue: string;
 };
 
-export function UserTableToolbar({
+export const UserTableToolbar = memo(function UserTableToolbar({
   numSelected,
   filterName,
   onFilterName,
@@ -27,6 +28,11 @@ export function UserTableToolbar({
   handleSearch,
   searchValue,
 }: UserTableToolbarProps) {
+  const onChangeSearch = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    handleSearch(e.target.value);
+  }, [handleSearch]);
+
+  const onOpenCreate = useCallback(() => setOpenCreate(), [setOpenCreate]);
   return (
     <Toolbar
       sx={{
@@ -46,11 +52,11 @@ export function UserTableToolbar({
             {numSelected} selected
           </Typography>
         ) : (
-          <OutlinedInput
+            <OutlinedInput
             style={{ height: '40px' }}
             fullWidth
             value={searchValue}
-            onChange={(e) => handleSearch(e.target.value)}
+            onChange={onChangeSearch}
             placeholder="Tìm kiếm..."
             startAdornment={
               <InputAdornment position="start">
@@ -80,10 +86,10 @@ export function UserTableToolbar({
         variant="contained"
         color="inherit"
         startIcon={<Iconify icon="mingcute:add-line" />}
-        onClick={setOpenCreate}
+        onClick={onOpenCreate}
       >
         Thêm người thân
       </Button>
     </Toolbar>
   );
-}
+});

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -50,42 +50,50 @@ export function NguoiThanView({
     filterName,
   });
 
-  const handleOpenEdit = (open: boolean, item: responseNguoiThan) => {
-    setOpenEdit({ ...openEdit, open, item });
-  };
+  const headLabel = useMemo(
+    () => [
+      { id: 'ho_va_ten', label: 'Họ tên' },
+      { id: 'cccd', label: 'CCCD/CMNN' },
+      { id: 'quan_he', label: 'Quan hệ' },
+      { id: 'email', label: 'Email' },
+      { id: 'sdt', label: 'Số điện thoại' },
+      { id: '' },
+    ],
+    []
+  );
+
+  const allIds = useMemo(() => data.map((d) => d.ma_nguoi_than), [data]);
+
+  const paginated = useMemo(() => {
+    const start = table.page * table.rowsPerPage;
+    return newData.slice(start, start + table.rowsPerPage);
+  }, [newData, table.page, table.rowsPerPage]);
+
+  const handleOpenEdit = useCallback((open: boolean, item: responseNguoiThan) => {
+    setOpenEdit((prev) => ({ ...prev, open, item }));
+  }, []);
 
   const notFound = !newData.length;
 
   useEffect(() => {
-    if (searchValue.search != '') {
-      nguoiThanApi
-        .search(searchValue.size, searchValue.page, searchValue.search)
-        .then((res) => {
-          if (res.success) {
-            setNewData(res.data);
-            setTotalNguoiThan(res.total);
-            setSearchValue({ ...searchValue, page: 0 });
-          } else {
-            setNewData([]);
-          }
-        });
+    if (searchDebounce != '') {
+      nguoiThanApi.search(searchValue.size, searchValue.page, searchDebounce).then((res) => {
+        if (res.success) {
+          setNewData(res.data);
+          setTotalNguoiThan(res.total);
+          setSearchValue((prev) => ({ ...prev, page: 1 }));
+        } else {
+          setNewData([]);
+        }
+      });
     } else {
       setNewData(data);
-      setSearchValue({ search: '', page: 1, size: 10 });
+      if (searchValue.page !== 1) setSearchValue((prev) => ({ ...prev, search: '', page: 1, size: 10 }));
       setTotalNguoiThan(total);
     }
-  }, [searchDebounce]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchDebounce, searchValue.page, data, total]);
 
-  useEffect(() => {
-    nguoiThanApi.search(searchValue.size, searchValue.page , searchValue.search).then((res) => {
-      if (res.success) {
-        setNewData(res.data);
-        setTotalNguoiThan(res.total);
-      } else {
-        setNewData([]);
-      }
-    });
-  }, [searchValue.page]);
 
   return (
     <DashboardContent>
@@ -93,10 +101,8 @@ export function NguoiThanView({
       <Card>
         <UserTableToolbar
           searchValue={searchValue.search}
-          setOpenCreate={() => {
-            setOpenCreate(true);
-          }}
-          handleSearch={(value: string) => setSearchValue({ ...searchValue, search: value })}
+          setOpenCreate={() => setOpenCreate(true)}
+          handleSearch={(value: string) => setSearchValue((prev) => ({ ...prev, search: value }))}
           numSelected={table.selected.length}
           filterName={filterName}
           onFilterName={(event: React.ChangeEvent<HTMLInputElement>) => {
@@ -115,36 +121,21 @@ export function NguoiThanView({
                 numSelected={table.selected.length}
                 onSort={table.onSort}
                 onSelectAllRows={(checked) => {
-                  // table.onSelectAllRows(
-                  //   checked,
-                  //   data.map((user) => user.id)
-                  // )
+                  // table.onSelectAllRows(checked, allIds)
                 }}
-                headLabel={[
-                  { id: 'ho_va_ten', label: 'Họ tên' },
-                  { id: 'cccd', label: 'CCCD/CMNN' },
-                  { id: 'quan_he', label: 'Quan hệ' },
-                  { id: 'email', label: 'Email' },
-                  { id: 'sdt', label: 'Số điện thoại' },
-                  { id: '' },
-                ]}
+                headLabel={headLabel}
               />
               <TableBody>
-                {newData
-                  .slice(
-                    table.page * table.rowsPerPage,
-                    table.page * table.rowsPerPage + table.rowsPerPage
-                  )
-                  .map((row) => (
-                    <NguoiThanTableRow
-                      key={row.ma_nguoi_than}
-                      row={row}
-                      selected={table.selected.includes(row.ma_nguoi_than)}
-                      onSelectRow={() => table.onSelectRow(row.ma_nguoi_than)}
-                      editForm={handleOpenEdit}
-                      reload={reload}
-                    />
-                  ))}
+                {paginated.map((row) => (
+                  <NguoiThanTableRow
+                    key={row.ma_nguoi_than}
+                    row={row}
+                    selected={table.selected.includes(row.ma_nguoi_than)}
+                    onSelectRow={() => table.onSelectRow(row.ma_nguoi_than)}
+                    editForm={handleOpenEdit}
+                    reload={reload}
+                  />
+                ))}
                 <TableEmptyRows
                   height={68}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, data.length)}
@@ -157,14 +148,14 @@ export function NguoiThanView({
         </Scrollbar>
 
        <Box display="flex" justifyContent="right">
-          <Pagination
-            style={{padding: "5px"}}
-            count={Math.ceil(totalNguoiThan / 10)}
-            page={searchValue.page}
-            onChange={(event: React.ChangeEvent<unknown>, value: number) => {
-              setSearchValue({ ...searchValue, page: value  });
-            }}
-          />
+            <Pagination
+              style={{ padding: '5px' }}
+              count={Math.ceil(totalNguoiThan / 10)}
+              page={searchValue.page}
+              onChange={(event: React.ChangeEvent<unknown>, value: number) => {
+                setSearchValue((prev) => ({ ...prev, page: value }));
+              }}
+            />
         </Box>
       </Card>
       <DetailFormNguoiThan
@@ -174,6 +165,7 @@ export function NguoiThanView({
         openForm={(open: boolean, item: responseNguoiThan) =>
           setOpenEdit({ ...openEdit, open, item })
         }
+        reload={reload}
       />
     </DashboardContent>
   );

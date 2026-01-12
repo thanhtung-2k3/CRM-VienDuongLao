@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, memo } from 'react';
 
 import Box from '@mui/material/Box';
 import Avatar from '@mui/material/Avatar';
@@ -29,7 +29,7 @@ type UserTableRowProps = {
   editForm: (open: boolean, item: any) => void;
 };
 
-export function UserTableRow({
+export const UserTableRow = memo(function UserTableRow({ 
   row,
   selected,
   onSelectRow,
@@ -48,7 +48,7 @@ export function UserTableRow({
     setOpenPopover(null);
   }, []);
 
-  const handleRemove = () => {
+  const handleRemove = useCallback(() => {
     setLoading(true);
     cuDanApi
       .delete(row.id)
@@ -63,7 +63,18 @@ export function UserTableRow({
       .finally(() => {
         setLoading(false);
       });
-  };
+  }, [row.id, reload]);
+
+  const handleOpenDetail = useCallback(() => {
+    setOpenDetail({ state: true, itemName: row.ho_va_ten, idItem: row.id });
+  }, [row.ho_va_ten, row.id]);
+
+  const handleOpenDelete = useCallback(() => {
+    setOpenDelete({ state: true, itemName: row.ho_va_ten, idItem: row.ma_cu_dan });
+  }, [row.ho_va_ten, row.ma_cu_dan]);
+
+  const handleCloseDetail = useCallback(() => setOpenDetail({ state: false, itemName: '', idItem: '' }), []);
+  const handleCloseDelete = useCallback(() => setOpenDelete({ state: false, itemName: '', idItem: '' }), []);
 
   return (
     <>
@@ -140,33 +151,23 @@ export function UserTableRow({
             },
           }}
         >
-          <MenuItem
-            onClick={() => {
-              setOpenDetail({ state: true, itemName: row.ho_va_ten, idItem: row.id });
-            }}
-          >
+          <MenuItem onClick={handleOpenDetail}>
             <Iconify icon="solar:pen-bold" />
             Chi tiết
           </MenuItem>
           <MenuItem
-            onClick={() => {
-              setOpenDelete({ state: true, itemName: row.ho_va_ten, idItem: row.ma_cu_dan });
-            }}
+            onClick={handleOpenDelete}
             sx={{ color: 'error.main' }}
           >
             <Iconify icon="solar:trash-bin-trash-bold" />
             Xóa
           </MenuItem>
         </MenuList>
-        <DetailFormCuDan
-          open={openDetail.state}
-          item={row}
-          openForm={() => setOpenDetail({ state: false, itemName: '', idItem: '' })}
-        />
+        <DetailFormCuDan open={openDetail.state} item={row} openForm={handleCloseDetail} reload={reload} />
         <DeleteConfirmationDialog
-          onClose={() => setOpenDelete({ state: false, itemName: '', idItem: '' })}
+          onClose={handleCloseDelete}
           onConfirm={() => {
-            setOpenDelete({ state: false, itemName: '', idItem: '' });
+            handleCloseDelete();
             handleRemove();
           }}
           open={openDelete.state}
@@ -176,4 +177,4 @@ export function UserTableRow({
       </Popover>
     </>
   );
-}
+});

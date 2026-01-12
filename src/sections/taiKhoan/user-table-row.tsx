@@ -204,13 +204,14 @@ export function TaiKhoanTableRow({
           open={openDetail.state}
           item={row}
           openForm={handleCloseDetail}
+          reload={reload}
         />
         
         <SendMailConfirmDialog 
           onClose={handleCloseSend}
           onConfirm={() => {
             handleCloseSend();
-            handleSend();
+            handleSend(); 
           }}
           open={openSend.state}
           itemName={openSend.itemName}

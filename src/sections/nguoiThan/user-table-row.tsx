@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, memo } from 'react';
 
 import Box from '@mui/material/Box';
 import Popover from '@mui/material/Popover';
@@ -36,7 +36,7 @@ type NguoiThanTableRowProps = {
   editForm: (open: boolean, item: responseNguoiThan) => void;
 };
 
-export function NguoiThanTableRow({
+export const NguoiThanTableRow = memo(function NguoiThanTableRow({
   row,
   selected,
   onSelectRow,
@@ -54,7 +54,7 @@ export function NguoiThanTableRow({
     setOpenPopover(null);
   }, []);
 
-  const handleRemove = () => {
+  const handleRemove = useCallback(() => {
     setLoading(true);
     nguoiThanApi
       .delete({ id: row.id })
@@ -64,12 +64,23 @@ export function NguoiThanTableRow({
           reload();
         } else {
           toastMessage({ type: 'error', message: res.message });
-        }
+        } 
       })
       .finally(() => {
         setLoading(false);
       });
-  };
+  }, [row.id, reload]);
+
+  const handleOpenDetail = useCallback(() => {
+    handleClosePopover();
+    editForm(true, row);
+  }, [row]);
+
+  const handleOpenDelete = useCallback(() => {
+    setOpenDelete({ state: true, itemName: row.ho_va_ten, idItem: row.ma_nguoi_than });
+  }, [row.ho_va_ten, row.ma_nguoi_than]);
+
+  const handleCloseDetail = useCallback(() => setOpenDelete({ state: false, itemName: '', idItem: '' }), []);
 
   const handlePhone = String(row.so_dien_thoai).split('-');
 
@@ -133,30 +144,20 @@ export function NguoiThanTableRow({
             },
           }}
         >
-          <MenuItem
-            onClick={() => {
-              handleClosePopover();
-              editForm(true, row);
-            }}
-          >
+          <MenuItem onClick={handleOpenDetail}>
             <Iconify icon="solar:pen-bold" />
             Chi tiết
           </MenuItem>
 
-          <MenuItem
-            onClick={() => {
-              setOpenDelete({ state: true, itemName: row.ho_va_ten, idItem: row.ma_nguoi_than });
-            }}
-            sx={{ color: 'error.main' }}
-          >
+          <MenuItem onClick={handleOpenDelete} sx={{ color: 'error.main' }}>
             <Iconify icon="solar:trash-bin-trash-bold" />
             Xóa
           </MenuItem>
         </MenuList>
         <DeleteConfirmationDialog
-          onClose={() => setOpenDelete({ state: false, itemName: '', idItem: '' })}
+          onClose={handleCloseDetail}
           onConfirm={() => {
-            setOpenDelete({ state: false, itemName: '', idItem: '' });
+            handleCloseDetail();
             handleRemove();
           }}
           open={openDelete.state}
@@ -166,4 +167,4 @@ export function NguoiThanTableRow({
       </Popover>
     </>
   );
-}
+});

@@ -71,6 +71,14 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
         // });
     };
 
+    const handleCancel = useCallback(() => {
+        clearDataCb();
+    }, [clearDataCb]);
+
+    const handleCreateClick = useCallback(() => {
+        handleCreate();
+    }, [handleCreate]);
+
     return (
         <Dialog
             open={open}
@@ -137,14 +145,10 @@ export default function UpdateUserForm({ item, loading, open, editForm }: Props)
                     </Box>)}
             </DialogContent>
             <DialogActions>
-                <Button onClick={useCallback(() => { clearDataCb(); }, [clearDataCb])} color="inherit">
+                <Button onClick={handleCancel} color="inherit">
                     Cancel
                 </Button>
-                <Button
-                    onClick={useCallback(() => handleCreate(), [])}
-                    variant="contained"
-                    color="primary"
-                >
+                <Button onClick={handleCreateClick} variant="contained" color="primary">
                     Create
                 </Button>
             </DialogActions>

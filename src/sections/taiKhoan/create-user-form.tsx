@@ -52,17 +52,20 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
       e.preventDefault();
       setLoading(true);
 
-      if (cuDan.length === 0) {
+      if (cuDan.length == 0 && formData.role == 'User') {
         toastMessage({ type: 'error', message: 'Vui lòng chọn cư dân để tạo tài khoản' });
         setLoading(false);
         return;
       }
 
+      console.log({ ...formData, ma_cu_dan: cuDan.length > 0 ? cuDan[0].id : '' });
+
       taiKhoanApi
-        .create({ ...formData, ma_cu_dan: cuDan[0].id })
+        .create({ ...formData, ma_cu_dan: cuDan.length > 0 ? cuDan[0].id : '' })
         .then((res) => {
           if (res.success) {
             toastMessage({ type: 'success', message: res.message });
+            reload();
             handleClose();
             clearData();
           } else {

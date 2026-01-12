@@ -15,12 +15,10 @@ import { TableEmptyRows } from '../table-empty-rows';
 import { UserTableToolbar } from '../user-table-toolbar';
 import { emptyRows} from '../utils';
 import CreateTaiKhoanForm from '../create-user-form';
-import UpdateUserForm from '../update-user-form';
-import { cuDanModel} from '../../../models/cudan.model';
 import { useDebounce } from 'minimal-shared/hooks';
 import { Box, Pagination } from '@mui/material';
-import { createTaiKhoan, taiKhoanModel, type responseTaiKhoan } from '../../../models/taiKhoan.model';
-import DetailFormTaiKhoan from '../../../components/customs/form/detailFormTaiKoan';
+import {  taiKhoanModel, type responseTaiKhoan } from '../../../models/taiKhoan.model';
+
 
 export function TaiKhoanView({
   data,

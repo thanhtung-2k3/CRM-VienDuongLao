@@ -18,6 +18,7 @@ import { removeTonesAndSpaces } from '../../utils/format-string';
 import DetailFormBaoCao from '../../components/customs/form/detailFormBaoCao';
 import { baoCaoApi } from '../../apis/baoCao.api';
 import { toastMessage } from '../../components/customs/toast/toast';
+import dayjs from 'dayjs';
 
 // ----------------------------------------------------------------------
 
@@ -110,11 +111,9 @@ export function BaoCaoTableRow({
             {row.ten_cu_dan}
           </Box>
         </TableCell>
-        <TableCell>{row.ngay_chup_bao_cao}</TableCell>
+        <TableCell>{dayjs(row.ngay_chup_bao_cao).format('DD/MM/YYYY')}</TableCell>
         <TableCell>
-          {/* <Label color={(colorBaoCao[removeTonesAndSpaces(row.loai_bao_cao) as "Hangngay" | "Hangthang" | "Hangtuan"] as LabelColor) || 'default'}>{row.loai_bao_cao}</Label> */}
           <Label >{row.loai_bao_cao}</Label>
-
         </TableCell>
         <TableCell sx={{
           display: "flex",

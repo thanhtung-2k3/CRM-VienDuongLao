@@ -4,6 +4,7 @@ import Checkbox from '@mui/material/Checkbox';
 import TableHead from '@mui/material/TableHead';
 import TableCell from '@mui/material/TableCell';
 import TableSortLabel from '@mui/material/TableSortLabel';
+import { memo } from 'react';
 
 import { visuallyHidden } from './utils';
 
@@ -19,7 +20,7 @@ type UserTableHeadProps = {
   onSelectAllRows: (checked: boolean) => void;
 };
 
-export function UserTableHead({
+export const UserTableHead = memo(function UserTableHead({
   order,
   onSort,
   orderBy,
@@ -41,9 +42,9 @@ export function UserTableHead({
           />
         </TableCell>
 
-        {headLabel.map((headCell, i) => (
+        {headLabel.map((headCell) => (
           <TableCell
-            key={i}
+            key={headCell.id}
             align={headCell.align || 'left'}
             sortDirection={orderBy === headCell.id ? order : false}
             sx={{ width: headCell.width, minWidth: headCell.minWidth }}
@@ -66,4 +67,4 @@ export function UserTableHead({
       </TableRow>
     </TableHead>
   );
-}
+});

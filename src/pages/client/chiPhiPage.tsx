@@ -25,7 +25,7 @@ import { type RootState } from '../../hook/redux/store';
 import { cuDanApi } from '../../apis/cuDan.api';
 import { cuDanModel, type responseCuDan } from '../../models/cudan.model';
 import { formatNumber } from '../../utils/format-number';
-import { type responseThanhToan, thanhToanModel } from '../../models/thanhToan.model';
+import { type responseThanhToan} from '../../models/thanhToan.model';
 import { thanhToanApi } from '../../apis/thanhToan.api';
 
 const ChiPhiPage = () => {

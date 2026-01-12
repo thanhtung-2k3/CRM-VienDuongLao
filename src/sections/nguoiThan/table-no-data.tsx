@@ -1,4 +1,5 @@
 import type { TableRowProps } from '@mui/material/TableRow';
+import { memo } from 'react';
 
 import Box from '@mui/material/Box';
 import TableRow from '@mui/material/TableRow';
@@ -11,7 +12,7 @@ type TableNoDataProps = TableRowProps & {
   searchQuery: string;
 };
 
-export function TableNoData({ searchQuery, ...other }: TableNoDataProps) {
+export const TableNoData = memo(function TableNoData({ searchQuery, ...other }: TableNoDataProps) {
   return (
     <TableRow {...other}>
       <TableCell align="center" colSpan={7}>
@@ -29,4 +30,4 @@ export function TableNoData({ searchQuery, ...other }: TableNoDataProps) {
       </TableCell>
     </TableRow>
   );
-}
+});

@@ -11,7 +11,6 @@ import {
   MenuItem,
   Select,
   TextField,
-  Typography,
 } from '@mui/material';
 import React, { useState } from 'react';
 import { type createNguoiThan, moiQuanHe, nguoiThanModel } from '../../../models/nguoithan.model';
@@ -25,7 +24,6 @@ type Prop = {
 };
 
 export default function CreateForm({ open, handleClose, reload }: Prop) {
-  // const [formData_cuDan, setFormData_cuDan] = useState<createCuDan>(cuDanModel.create);
   const [formData_nguoiThan, setFormData_nguoiThan] = useState<createNguoiThan>(
     nguoiThanModel.create
   );
@@ -55,9 +53,7 @@ export default function CreateForm({ open, handleClose, reload }: Prop) {
   };
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <DialogTitle>
-       Thêm người thân
-      </DialogTitle>
+      <DialogTitle>Thêm người thân</DialogTitle>
 
       <DialogContent dividers>
         <Box>
@@ -158,9 +154,9 @@ export default function CreateForm({ open, handleClose, reload }: Prop) {
             <Grid size={9}>
               <TextField
                 required
-                label=" Đia Chỉ"
-                name="dia_chi_thuong_tru"
-                value={formData_nguoiThan.dia_chi_thuong_tru}
+                label="Địa Chỉ"
+                name="dia_chi"
+                value={formData_nguoiThan.dia_chi}
                 onChange={handleChange_NguoiThan}
                 fullWidth
                 variant="outlined"

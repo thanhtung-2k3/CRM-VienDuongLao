@@ -34,9 +34,10 @@ type Props = {
   loading?: boolean;
   open: boolean;
   openForm: (open: boolean, item: responseCuDan) => void;
+  reload?: () => void;
 };
 
-export default function DetailFormCuDan({ item, loading, open, openForm }: Props) {
+export default function DetailFormCuDan({ item, loading, open, openForm, reload = () => {} }: Props) {
   const defaultImage = 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png';
 
   const [formData_cuDan, setFormData_cuDan] = useState<updateCuDan>({});
@@ -54,6 +55,12 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
     itemName: '',
     idItem: '',
   });
+
+   const handleClose = () => {
+    setNguoiThan([]);
+    setFormData_cuDan({});
+    setEditState(false);
+  };
 
 
   const handleChange_CuDan = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -113,13 +120,18 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
           if (res.success) {
             toastMessage({ message: res.message, type: 'success' });
             openForm(false, cuDanModel.init);
+            reload();
           } else {
             toastMessage({ message: res.message, type: 'error' });
           }
         })
-        .finally(() => {});
+        .finally(() => {
+         handleClose();
+        });
     }
   };
+
+ 
 
   useEffect(() => {
     if (open) {
@@ -131,12 +143,9 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
         });
       }
     }
-  }, [open]);
+  }, [open, item]);
 
-  const handleClose = () => {
-    setNguoiThan([]);
-    setFormData_cuDan({});
-  };
+  
 
   return (
     <>
@@ -193,7 +202,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm }: Props
                 setFormData_cuDan({});
               }}
               color="primary"
-              variant="outlined"
+              variant={editState ? 'contained' : 'outlined'}
               disabled={loading}
             >
               Chỉnh sửa

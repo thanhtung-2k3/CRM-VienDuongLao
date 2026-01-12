@@ -9,10 +9,10 @@ export const _workspaces: WorkspacesPopoverProps['data'] = [
     plan: 'Enterprise',
     logo: '/assets/icons/workspaces/logo-1.webp',
   },
-    {
-    id: 'saiGon',
-    name: 'Sài Gòn',
-    plan: 'Free',
-    logo: '/assets/icons/workspaces/logo-1.webp',
-  }
+  //   {
+  //   id: 'saiGon',
+  //   name: 'Sài Gòn',
+  //   plan: 'Free',
+  //   logo: '/assets/icons/workspaces/logo-1.webp',
+  // }
 ];

@@ -15,7 +15,6 @@ import {
   TextField,
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import { Iconify } from '../../iconify';
 import { nguoiThanApi } from '../../../apis/nguoiThan.api';
 import { type responseNguoiThan } from '../../../models/nguoithan.model';
 import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
@@ -27,26 +26,21 @@ type Props = {
   loading?: boolean;
   open: boolean;
   openForm: (open: boolean, item: responseCuDan) => void;
-  setValue: (item: responseNguoiThan,  type:"add" | "reduce") => void;
+  setValue: (item: responseNguoiThan, type: 'add' | 'reduce') => void;
 };
 
 export default function DialogFindTableNguoiThan({ open, openForm, setValue, item }: Props) {
   const [searchValue, setSearchValue] = useState('');
   const searchDebounce = useDebounce(searchValue, 500);
   const [nguoiThan, setNguoiThan] = useState<responseNguoiThan[]>([]);
-
-  const handleClose = () => {
-    setSearchValue('');
-    setNguoiThan([]);
-  };
-
   useEffect(() => {
-    nguoiThanApi.search(10, 1, searchValue).then((res) => {
+    if (!open) return;
+    nguoiThanApi.search(10, 1, searchDebounce).then((res) => {
       if (res.success) {
         setNguoiThan(res.data);
       }
     });
-  }, [searchDebounce]);
+  }, [searchDebounce, open]);
 
   return (
     <Dialog
@@ -82,17 +76,12 @@ export default function DialogFindTableNguoiThan({ open, openForm, setValue, ite
           <HeaderTable />
           <TableBody>
             {nguoiThan.map((value, index) => (
-              <ItemNguoiThan
-                nguoiThan={value}
-                item={item}
-                key={index}
-                setValue={setValue}
-              />
+              <ItemNguoiThan nguoiThan={value} item={item} key={index} setValue={setValue} />
             ))}
           </TableBody>
         </Table>
       </DialogContent>
-        <DialogActions>
+      <DialogActions>
         <Button
           onClick={() => {
             openForm(false, cuDanModel.init);
@@ -114,7 +103,7 @@ const ItemNguoiThan = ({
 }: {
   nguoiThan: responseNguoiThan;
   item: responseNguoiThan[];
-  setValue: (item: responseNguoiThan,  type:"add" | "reduce") => void;
+  setValue: (item: responseNguoiThan, type: 'add' | 'reduce') => void;
 }) => {
   const handlePhone = String(nguoiThan.so_dien_thoai).split('-');
   return (
@@ -124,9 +113,9 @@ const ItemNguoiThan = ({
           checked={item.some((value) => value.id == nguoiThan.id)}
           onChange={(e) => {
             if (e.target.checked) {
-              setValue(nguoiThan,'add');
-            }else{
-              setValue(nguoiThan,'reduce');
+              setValue(nguoiThan, 'add');
+            } else {
+              setValue(nguoiThan, 'reduce');
             }
           }}
         />

@@ -79,14 +79,6 @@ export default function Step1({
             }}
           />
         </LocalizationProvider>
-        {/* <TextField
-            required
-            type='date'
-            name="ngay_sinh"
-            value={formData_cuDan.ngay_sinh}
-            onChange={handleChange_CuDan}
-            fullWidth
-            /> */}
       </Grid>
       <Grid size={6}>
         <FormControl fullWidth sx={{}}>

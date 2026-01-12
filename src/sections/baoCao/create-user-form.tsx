@@ -17,14 +17,19 @@ import {
 import { useRef, useState } from 'react';
 import Progress from '../../components/customs/progress/progress';
 import { baoCaonModel, type createBaoCao, statusBaoCao } from '../../models/baocao.model';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import dayjs from 'dayjs';
 
 type Props = {
   open: boolean;
   handleClose: () => void;
   reload?: () => void;
+  openForm ?: (open: boolean, data: createBaoCao) => void;
 };
 
-export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} }: Props) {
+export default function CreateBaoCaoForm({ open, handleClose, reload = () => {}  , openForm = ()=>{} }: Props) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [formData, setFormData] = useState<createBaoCao>(baoCaonModel.create);
@@ -44,19 +49,7 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
   const handleCreate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-
-    // taiKhoanApi
-    //   .create(formData)
-    //   .then((res) => {
-    //     if (res.success) {
-    //       toastMessage({ type: 'success', message: res.message });
-    //       handleClose();
-    //       clearData();
-    //     } else {
-    //       toastMessage({ type: 'error', message: res.message });
-    //     }
-    //   })
-    //   .finally(() => setLoading(false));
+    setLoading(false);
   };
 
   return (
@@ -108,18 +101,35 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
                       </Grid>
 
                       <Grid size={6}>
-                        <TextField
-                          // label="Ngày báo cáo"
-                          name="ngay_chup_bao_cao"
-                          value={formData.ngay_chup_bao_cao}
-                          onChange={handleChange}
-                          fullWidth
-                          type="date"
-                          variant="outlined"
-                          // disabled={!editState}
-                          size="small"
-                          sx={{ mb: 2 }}
-                        />
+                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                          <DatePicker
+                            slotProps={{
+                              textField: {
+                                size: 'small',
+                                sx: {
+                                  '& .MuiInputBase-root': {
+                                    height: '40px',
+                                  },
+                                  '& .MuiInputLabel-root': {
+                                    lineHeight: '1.43em',
+                                  },
+                                },
+                              },
+                            }}
+                            label="Ngày sinh"
+                            format="DD-MM-YYYY"
+                            value={
+                              formData.ngay_chup_bao_cao ? dayjs(formData.ngay_chup_bao_cao) : null
+                            }
+                            onChange={(newvalue) => {
+                              setFormData({
+                                ...formData,
+                                ngay_chup_bao_cao:
+                                  newvalue != null ? newvalue.format('YYYY-MM-DD') : null,
+                              });
+                            }}
+                          />
+                        </LocalizationProvider>
                       </Grid>
 
                       <Grid size={6}>
@@ -134,7 +144,6 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
                             name="loai_bao_cao"
                             value={formData.loai_bao_cao}
                             defaultValue="Hằng ngày"
-                            // disabled={!editState}
                             label="Loại báo cáo"
                             onChange={(e) => {
                               setFormData({
@@ -162,7 +171,6 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
                           value={formData.tinh_trang_suc_khoe}
                           onChange={handleChange}
                           fullWidth
-                          
                           variant="outlined"
                           rows={3}
                           multiline
@@ -170,9 +178,7 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
                           sx={{ mb: 2 }}
                         />
                       </Grid>
-                      <Grid size={12}>
-                        d
-                      </Grid>
+                      <Grid size={12}>d</Grid>
                     </Grid>
                   </Grid>
                 </DialogContentText>
@@ -188,19 +194,6 @@ export default function CreateBaoCaoForm({ open, handleClose, reload = () => {} 
                 >
                   Đóng
                 </Button>
-                {/* 
-        {editState && (
-          <Button
-            onClick={() => {
-              //   submitUpdate();
-            }}
-            color="primary"
-            variant="outlined"
-            disabled={!editState && Object.keys(formData).length != 0}
-          >
-            Xác nhận
-          </Button>
-        )} */}
               </DialogActions>
             </Dialog>
           )}

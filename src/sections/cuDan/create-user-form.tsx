@@ -9,7 +9,7 @@ import {
   Grid,
   Typography,
 } from '@mui/material';
-import {  useRef, useState } from 'react';
+import {  useRef, useState, useMemo, useEffect, useCallback } from 'react';
 import type { createCuDan } from '../../models/cudan.model';
 
 import Progress from '../../components/customs/progress/progress';
@@ -39,6 +39,29 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
   const [nguoiThan, setNguoiThan] = useState<responseNguoiThan[]>([]);
   const [formData_cuDan, setFormData_cuDan] = useState<createCuDan>(cuDanModel.create);
   const defaultImage = 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png';
+  // eslint-disable-next-line arrow-body-style
+  const previewUrl = useMemo(() => {
+    if (!formData_cuDan.anh_chan_dung) return defaultImage;
+    try {
+      return URL.createObjectURL(formData_cuDan.anh_chan_dung as Blob);
+    } catch (e) {
+      return defaultImage;
+    }
+  }, [formData_cuDan.anh_chan_dung]);
+
+  useEffect(() => {
+    function cleanup() {
+      if (formData_cuDan.anh_chan_dung) {
+        try {
+          URL.revokeObjectURL(previewUrl);
+        } catch (e) {
+          // ignore
+        }
+      }
+    }
+
+    return cleanup;
+  }, [formData_cuDan.anh_chan_dung, previewUrl]);
   const [isProcessingId, setIsProcessingId] = useState(false);
   const [dialogFindNguoiThan, setDialogFindNguoiThan] = useState({
     state: false,
@@ -58,6 +81,23 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
     }));
   };
 
+  const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setFormData_cuDan((prev) => ({ ...prev, anh_chan_dung: e.target.files![0] }));
+    }
+  }, []);
+
+  const handleRemoveNguoiThan = useCallback((id: string) => {
+    setNguoiThan((prev) => prev.filter((v) => v.id != id));
+  }, []);
+
+  const closeDialogFind = useCallback(() => setDialogFindNguoiThan({ state: false, itemName: '', idItem: '' }), []);
+
+  const setValueCb = useCallback((item: responseNguoiThan, type: 'add' | 'reduce') => {
+    if (type == 'add') setNguoiThan((prev) => [...prev, item]);
+    else setNguoiThan((prev) => prev.filter((v) => v.id != item.id));
+  }, []);
+
   const handleCreate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -68,11 +108,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
       return;
     }
 
-    const danhSachNguoiThan = () => {
-      const list: string[] = [];
-      nguoiThan.forEach((value) => list.push(value.ma_nguoi_than));
-      return list;
-    };
+    const danhSachNguoiThan = () => nguoiThan.map((value) => value.ma_nguoi_than);
     let dataBody: FormData | { [key: string]: any };
     if (!formData_cuDan.anh_chan_dung) {
       dataBody = {
@@ -140,15 +176,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
               </Grid>
               <Grid size={4}>
                 <div style={{ marginTop: '5%', textAlign: 'center' }}>
-                  <img
-                    src={
-                      formData_cuDan.anh_chan_dung
-                        ? URL.createObjectURL(formData_cuDan.anh_chan_dung)
-                        : defaultImage
-                    }
-                    alt="create user"
-                    style={{ width: '150px', height: '150px', borderRadius: '50%' }}
-                  />
+                  <img src={previewUrl} alt="create user" style={{ width: '150px', height: '150px', borderRadius: '50%' }} />
                 </div>
                 <Grid size={12} marginTop={2}>
                   <Button
@@ -165,18 +193,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
                   >
                     {formData_cuDan.anh_chan_dung == null ? 'Tải hình lên ' : 'Đổi hình'}
                   </Button>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    style={{ display: 'none' }}
-                    ref={fileInputRef}
-                    onChange={(e) => {
-                      if (e.target.files) {
-                        setFormData_cuDan({ ...formData_cuDan, anh_chan_dung: e.target.files[0] });
-                      }
-                    }}
-                  />
+                  <input type="file" accept="image/*" className="hidden" style={{ display: 'none' }} ref={fileInputRef} onChange={handleFileChange} />
                 </Grid>
               </Grid>
               <Grid size={8}>
@@ -210,8 +227,8 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
                   >
                     Chọn người thân
                   </Button>
-                  {nguoiThan.map((value, i) => (
-                    <Box
+                  {nguoiThan.map((value) => (
+                    <Box key={value.id}
                       display="flex"
                       gap={1}
                       sx={{
@@ -225,13 +242,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
                       borderRadius={50}
                     >
                       {value.ho_va_ten}
-                      <SvgColor
-                        onClick={() =>
-                          setNguoiThan(nguoiThan.filter((value1) => value1.id != value.id))
-                        }
-                        sx={{ height: '15px', width: '15px', cursor: 'pointer' }}
-                        src="/assets/icons/navbar/ic-close.svg"
-                      />
+                      <SvgColor onClick={() => handleRemoveNguoiThan(value.id)} sx={{ height: '15px', width: '15px', cursor: 'pointer' }} src="/assets/icons/navbar/ic-close.svg" />
                     </Box>
                   ))}
                 </Box>
@@ -255,16 +266,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
           </Button>
         </DialogActions>
       </Box>
-      <DialogFindTableNguoiThan
-        open={dialogFindNguoiThan.state}
-        openForm={() => setDialogFindNguoiThan({ state: false, itemName: '', idItem: '' })}
-        setValue={(item: responseNguoiThan, type: 'add' | 'reduce') =>
-          type == 'add'
-            ? setNguoiThan([...nguoiThan, item])
-            : setNguoiThan(nguoiThan.filter((value) => value.id != item.id))
-        }
-        item={nguoiThan}
-      />
+      <DialogFindTableNguoiThan open={dialogFindNguoiThan.state} openForm={closeDialogFind} setValue={setValueCb} item={nguoiThan} />
     </Dialog>
   );
 }

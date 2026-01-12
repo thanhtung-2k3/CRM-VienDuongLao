@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useCallback, useMemo, use } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -19,6 +19,7 @@ import { useRouter } from '../../routes/hooks';
 import type { RootState } from '../../hook/redux/store';
 import { Checkbox, FormControl, FormControlLabel, FormGroup } from '@mui/material';
 import { toast } from 'react-toastify';
+import { hashPass, secureHash } from '../../utils/hash-pass';
 
 export function SignInView() {
   const router = useRouter();
@@ -69,6 +70,7 @@ export function SignInView() {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   }, []);
+
 
 
   const toggleShowPassword = useCallback(() => setShowPassword((s) => !s), []);

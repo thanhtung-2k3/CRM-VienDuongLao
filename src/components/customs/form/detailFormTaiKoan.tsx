@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useCallback, useState } from 'react';
 import {
-  Box,
   Button,
   Dialog,
   DialogActions,
@@ -19,6 +18,7 @@ import {
   type updateTaiKhoan,
   type responseTaiKhoan,
   taiKhoanModel,
+  status,
 } from '../../../models/taiKhoan.model';
 import { taiKhoanApi } from '../../../apis/taiKhoan.api';
 import { toastMessage } from '../toast/toast';
@@ -28,8 +28,9 @@ type Props = {
   loading?: boolean;
   open: boolean;
   openForm: (open: boolean, item: responseTaiKhoan) => void;
+  reload?: () => void;
 };
-export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Props) {
+export default function DetailFormTaiKhoan({ item, loading, open, openForm , reload = ()=>{}}: Props) {
   const [formData, setFormData] = useState<updateTaiKhoan>({});
   const [data, setData] = useState<responseTaiKhoan>(item);
   const [editState, setEditState] = useState(false);
@@ -46,23 +47,26 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
     }));
   };
 
+  const handleClose = useCallback(() => {
+    openForm(false, taiKhoanModel.init);
+    setFormData({});
+  }, []);
 
-  const submitUpdate =()=>{
-   taiKhoanApi.update(formData, item.id )
-   .then((res)=>{
-      if(res.success){
-        toastMessage({type:"success", message: res.message})
-      }else{
-        toastMessage({type:"error", message: res.message})
+  const submitUpdate = () => {
+    taiKhoanApi.update(formData, item.id).then((res) => {
+      if (res.success) {
+        toastMessage({ type: 'success', message: res.message });
+        handleClose();
+        reload();
+      } else {
+        toastMessage({ type: 'error', message: res.message });
       }
-   })
-  }
+    });
+  };
   return (
     <Dialog
       open={open}
-      onClose={() => {
-        openForm(false, taiKhoanModel.init);
-      }}
+      onClose={handleClose}
       aria-labelledby="delete-dialog-title"
       aria-describedby="delete-dialog-description"
     >
@@ -70,7 +74,7 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
         id="delete-dialog-title"
         sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
       >
-        <h4>Thông tin tài khoản {data.first_name + " " + data.last_name}</h4>
+        <h4>Thông tin tài khoản {data.first_name + ' ' + data.last_name}</h4>
         <Button
           onClick={() => {
             setEditState((pre) => !pre);
@@ -78,7 +82,7 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
             setFormData({});
           }}
           color="primary"
-          variant="outlined"
+          variant={editState ? 'outlined' : 'contained'}
           disabled={loading}
         >
           Chỉnh sửa
@@ -88,7 +92,6 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
         <DialogContentText id="delete-dialog-description">
           <Grid container spacing={2} sx={{ mt: 1 }}>
             <Grid container spacing={2} sx={{ mt: 1 }}>
-
               <Grid size={6}>
                 <TextField
                   label="Email"
@@ -98,7 +101,7 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
                   fullWidth
                   type="email"
                   variant="outlined"
-                    disabled={!editState}
+                  disabled={!editState}
                   size="small"
                   sx={{ mb: 2 }}
                 />
@@ -112,7 +115,7 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
                   fullWidth
                   variant="outlined"
                   size="small"
-                    disabled={!editState}
+                  disabled={!editState}
                   aria-required
                   sx={{ mb: 2 }}
                 />
@@ -127,10 +130,38 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
                   fullWidth
                   variant="outlined"
                   size="small"
-                    disabled={!editState}
+                  disabled={!editState}
                   aria-required
                   sx={{ mb: 2 }}
                 />
+              </Grid>
+
+              <Grid size={6}>
+                <FormControl fullWidth sx={{}}>
+                  <InputLabel id="role-select-label">Trạng thái</InputLabel>
+                  <Select
+                    variant="outlined"
+                    size="small"
+                    required
+                    labelId="role-select-label"
+                    id="status-select"
+                    name="status"
+                    value={data.status}
+                    defaultValue="Active"
+                    disabled={!editState}
+                    label="Trạng thái"
+                    onChange={(e) => {
+                      setFormData({ ...formData, status: e.target.value as "Active" | "Disable" });
+                      setData({ ...data, status: e.target.value as "Active" | "Disable" });
+                    }}
+                  >
+                    {status.map((value, i) => (
+                      <MenuItem key={i} value={value.id}>
+                        {value.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
               </Grid>
 
               <Grid size={6}>
@@ -158,37 +189,34 @@ export default function DetailFormTaiKhoan({ item, loading, open, openForm }: Pr
                       </MenuItem>
                     ))}
                   </Select>
-                </FormControl> 
+                </FormControl>
               </Grid>
 
-                    
-              <Grid size={12}>
-                <TextField
-                  required
-                  disabled
-                  label="Cư dân"
-                  name="ma_cu_dan"
-                  value={data.ma_cu_dan[0]?.value || ''}
-                  onChange={handleChange}
-                  fullWidth
-                  variant="outlined"
-                  size="small"
-                  sx={{ mb: 2 }}
-                />
-              </Grid>
+              {data.role === 'User' && (
+                <Grid size={6}>
+                  <TextField
+                    required
+                    disabled
+                    label="Cư dân"
+                    name="ma_cu_dan"
+                    value={data.ma_cu_dan[0]?.value || ''}
+                    onChange={handleChange}
+                    fullWidth
+                    variant="outlined"
+                    size="small"
+                    sx={{ mb: 2 }}
+                  />
+                </Grid>
+              )}
             </Grid>
           </Grid>
         </DialogContentText>
       </DialogContent>
       <DialogActions sx={{ padding: 2 }}>
         <Button
-          onClick={() => {
-            openForm(false, taiKhoanModel.init);
-            setFormData({});
-          }}
+          onClick={handleClose}
           color="primary"
           variant="outlined"
-          disabled={!editState}
         >
           {editState && Object.keys(formData).length != 0 ? 'Hủy' : 'Đóng'}
         </Button>
