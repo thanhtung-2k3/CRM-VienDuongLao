@@ -20,8 +20,8 @@ import { WorkspacesPopover } from '../components/workspaces-popover';
 import type { NavItem } from '../nav-config-dashboard';
 import type { WorkspacesPopoverProps } from '../components/workspaces-popover';
 import { useSelector } from 'react-redux';
-import { RootState } from '../../hook/redux/store';
-import { Avatar, ButtonBase, Grid } from '@mui/material';
+import { type RootState } from '../../hook/redux/store';
+import {  ButtonBase} from '@mui/material';
 import { Iconify } from '../../components/iconify';
 
 // ----------------------------------------------------------------------

@@ -3,14 +3,9 @@ const maCuDan = {
   value: '',
   order: '',
 };
-const maKyDongPhi = {
-  id: 0,
-  value: '',
-};
-
 const init = {
   id: 0,
-  ma_ky_dong_phi: [maKyDongPhi],
+  ma_ky_dong_phi: '',
   ma_cu_dan: [maCuDan],
   ten_cu_dan: '',
   so_tien_can_dong: 0,

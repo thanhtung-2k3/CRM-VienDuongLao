@@ -24,11 +24,12 @@ export const baoCaoApi = {
     });
     return result;
   },
-  create :async ({body}: {body: FormData | createBaoCao})=>{
+  create :async ({body, multi}: {body: FormData | createBaoCao, multi: "file" | "json"})=>{
     const result = await http.request<responseBaoCao[]>({
-      url: `/api/reports/`,
+      url: `/api/reports`,
       method: 'POST',
-      body
+      body,
+      type: multi
       
     });
     return result;

@@ -54,10 +54,10 @@ const create = {
   ten_cu_dan: '',
   ngay_chup_bao_cao: null as Date | Dayjs | string | null,
   noi_dung: '',
-  ma_cu_dan: [],
+  ma_cu_dan: '',
   loai_bao_cao: 'Hằng ngày' as 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng',
   tinh_trang_suc_khoe: '',
-  anh_bao_cao: null as File[] | null,
+  anh_bao_cao: null as File[] | null ,
   email_gui: '',
   tinh_trang_gui: 'chua_gui' as 'da_gui' | 'chua_gui',
 };

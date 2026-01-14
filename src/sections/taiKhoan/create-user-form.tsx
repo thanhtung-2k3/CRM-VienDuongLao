@@ -144,6 +144,7 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
       <DialogFindTableCuDan
         open={dialogFindCuDan.state}
         openForm={closeFindDialog}
+        onlyChoose={false}
         setValue={useCallback(
           (item: responseCuDan, type: 'add' | 'reduce') =>
             type == 'add'

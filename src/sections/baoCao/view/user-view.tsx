@@ -14,11 +14,10 @@ import { UserTableHead } from '../user-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
 import { UserTableToolbar } from '../user-table-toolbar';
 import { emptyRows } from '../utils';
-import CreateTaiKhoanForm from '../create-user-form';
 import { useDebounce } from 'minimal-shared/hooks';
 import { Box, Pagination } from '@mui/material';
-import { taiKhoanModel, type responseTaiKhoan } from '../../../models/taiKhoan.model';
-import { responseBaoCao } from '../../../models/baocao.model';
+import { taiKhoanModel} from '../../../models/taiKhoan.model';
+import { type responseBaoCao } from '../../../models/baocao.model';
 import CreateBaoCaoForm from '../create-user-form';
 
 export function BaoCaoView({
@@ -43,34 +42,6 @@ export function BaoCaoView({
   const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 10 });
   const searchDebounce = useDebounce(searchValue.search, 500);
 
-  useEffect(() => {
-    // if (searchValue.search != '') {
-    //   cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
-    //     if (res.success) {
-    //       setNewData(res.data);
-    //       setTotalCuDan(res.total);
-    //       setSearchValue({ ...searchValue, page: 0 });
-    //     } else {
-    //       setNewData([]);
-    //     }
-    //   });
-    // } else {
-    //   setNewData(data);
-    //   setSearchValue({ search: '', page: 1, size: 10 });
-    //   setTotalCuDan(total);
-    // }
-  }, [searchDebounce]);
-
-  useEffect(() => {
-    // cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
-    //   if (res.success) {
-    //     setNewData(res.data);
-    //     setTotalCuDan(res.total);
-    //   } else {
-    //     setNewData([]);
-    //   }
-    // });
-  }, [searchValue.page]);
 
   const handleOpenEdit = (open: boolean, item: any) => {
     setOpenEdit({ ...openEdit, open, item });
@@ -108,10 +79,10 @@ export function BaoCaoView({
                 numSelected={table.selected.length}
                 onSort={table.onSort}
                 onSelectAllRows={(checked) => {
-                  // table.onSelectAllRows(
-                  //   checked,
-                  //   data.map((user) => user.id.toString())
-                  // );
+                  table.onSelectAllRows(
+                    checked,
+                    data.map((user) => user.id.toString())
+                  );
                 }}
                 headLabel={[
                   { id: 'hoVaTen', label: 'Tên cư dân' },

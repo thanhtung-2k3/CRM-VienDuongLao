@@ -11,12 +11,12 @@ const maCuDan = {
 };
 
 const init = {
-  id: 1,
+  id: 0,
   ten_cu_dan: '',
   ma_lich_su_thanh_toan: '',
   ma_ky_dong_phi: [maKyDongPhi],
-  so_tien_da_dong: 0,
-  phuong_thuc: '',
+  so_tien_dong: 0,
+  phuong_thuc: "Tiền mặt" as 'Tiền mặt' | 'Chuyển khoản' | 'Khác',
   ngay_dong_phi: '',
   ghi_chu: null,
   tao_ngay: '',

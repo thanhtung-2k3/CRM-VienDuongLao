@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 
 import Popover from '@mui/material/Popover';
 import TableRow from '@mui/material/TableRow';
@@ -8,13 +8,11 @@ import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 
-import { Label, type LabelColor } from '../../components/label';
+import { Label } from '../../components/label';
 import { Iconify } from '../../components/iconify';
 import DeleteConfirmationDialog from '../../components/customs/form/deleteForm';
 import { type responseBaoCao } from '../../models/baocao.model';
 import { Avatar, AvatarGroup, Box } from '@mui/material';
-import { colorBaoCao } from '../../configs/color';
-import { removeTonesAndSpaces } from '../../utils/format-string';
 import DetailFormBaoCao from '../../components/customs/form/detailFormBaoCao';
 import { baoCaoApi } from '../../apis/baoCao.api';
 import { toastMessage } from '../../components/customs/toast/toast';
@@ -176,6 +174,7 @@ export function BaoCaoTableRow({
           onConfirm={() => {
             handleCloseDelete();
             handleRemove();
+
           }}
           open={openDelete.state}
           itemName={openDelete.itemName}

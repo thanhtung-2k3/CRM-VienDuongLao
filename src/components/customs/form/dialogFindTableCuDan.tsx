@@ -6,7 +6,6 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  IconButton,
   Table,
   TableBody,
   TableCell,
@@ -26,9 +25,16 @@ type Props = {
   open: boolean;
   openForm: (open: boolean, item: responseCuDan) => void;
   setValue: (item: responseCuDan, type: 'add' | 'reduce') => void;
+  onlyChoose?: boolean;
 };
 
-export default function DialogFindTableCuDan({ open, openForm, setValue, item }: Props) {
+export default function DialogFindTableCuDan({
+  open,
+  openForm,
+  setValue,
+  item,
+  onlyChoose = true,
+}: Props) {
   const [searchValue, setSearchValue] = useState('');
   const searchDebounce = useDebounce(searchValue, 500);
   const [cuDan, setCuDan] = useState<responseCuDan[]>([]);
@@ -79,10 +85,16 @@ export default function DialogFindTableCuDan({ open, openForm, setValue, item }:
       </DialogTitle>
       <DialogContent>
         <Table>
-          <HeaderTable />
+          <HeaderTable onlyChoose={onlyChoose} />
           <TableBody>
             {cuDan.map((value, index) => (
-              <ItemCuDan cuDan={value} item={item} key={index} setValue={setValue} />
+              <ItemCuDan
+                cuDan={value}
+                item={item}
+                key={index}
+                setValue={setValue}
+                onlyChoose={onlyChoose}
+              />
             ))}
           </TableBody>
         </Table>
@@ -106,10 +118,12 @@ const ItemCuDan = ({
   cuDan,
   setValue,
   item,
+  onlyChoose,
 }: {
   cuDan: responseCuDan;
   item: responseCuDan[];
   setValue: (item: responseCuDan, type: 'add' | 'reduce') => void;
+  onlyChoose: boolean;
 }) => {
   console.log('');
   return (
@@ -118,13 +132,23 @@ const ItemCuDan = ({
       tabIndex={0}
       style={{
         cursor: 'pointer',
-        backgroundColor: item.some((value) => value.id != cuDan.id) || cuDan.tai_khoan.length > 0 ? '#e0e0e0' : 'white',
+        backgroundColor: onlyChoose
+          ? item.some((value) => value.id != cuDan.id)
+            ? '#e0e0e0'
+            : 'white'
+          : item.some((value) => value.id != cuDan.id) || cuDan.tai_khoan.length > 0
+            ? '#e0e0e0'
+            : 'white',
       }}
     >
       <TableCell component="th" scope="row">
         <Checkbox
           checked={item.some((value) => value.id == cuDan.id)}
-          disabled={item.some((value) => value.id != cuDan.id) || cuDan.tai_khoan.length > 0}
+          disabled={
+            onlyChoose
+              ? item.some((value) => value.id != cuDan.id)
+              : item.some((value) => value.id != cuDan.id) || cuDan.tai_khoan.length > 0
+          }
           onChange={(e) => {
             if (e.target.checked) {
               setValue(cuDan, 'add');
@@ -167,22 +191,26 @@ const ItemCuDan = ({
           {cuDan.tinh_trang_o}
         </Box>
       </TableCell>
-      <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          <Label color={cuDan.tai_khoan.length > 0 ? 'success' : 'error'}>{cuDan.tai_khoan.length > 0 ? 'Đã có' : 'Chưa có'}</Label>
-        </Box>
-      </TableCell>
+      {!onlyChoose && (
+        <TableCell component="th" scope="row">
+          <Box
+            sx={{
+              gap: 2,
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <Label color={cuDan.tai_khoan.length > 0 ? 'success' : 'error'}>
+              {cuDan.tai_khoan.length > 0 ? 'Đã có' : 'Chưa có'}
+            </Label>
+          </Box>
+        </TableCell>
+      )}
     </TableRow>
   );
 };
 
-const HeaderTable = () => (
+const HeaderTable = ({ onlyChoose }: { onlyChoose: boolean }) => (
   <TableHead>
     <TableRow
       style={{
@@ -227,17 +255,20 @@ const HeaderTable = () => (
           Tình trạng ở
         </Box>
       </TableCell>
-            <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          Tài khoản
-        </Box>
-      </TableCell>
+
+      {!onlyChoose && (
+        <TableCell component="th" scope="row">
+          <Box
+            sx={{
+              gap: 2,
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            Tài khoản
+          </Box>
+        </TableCell>
+      )}
     </TableRow>
   </TableHead>
 );

@@ -25,13 +25,13 @@ import { type RootState } from '../../hook/redux/store';
 import { cuDanApi } from '../../apis/cuDan.api';
 import { cuDanModel, type responseCuDan } from '../../models/cudan.model';
 import { formatNumber } from '../../utils/format-number';
-import { type responseThanhToan} from '../../models/thanhToan.model';
-import { thanhToanApi } from '../../apis/thanhToan.api';
+import { KyDongPhiApi } from '../../apis/kyDongPhiApi.api';
+import { type responseKyDongPhi } from '../../models/kyDongPhi.model';
 
 const ChiPhiPage = () => {
   const stateLogin = useSelector((state: RootState) => state.Oauth);
   const [cuDan, setCuDan] = useState<responseCuDan>(cuDanModel.init);
-  const [thanhToan, setThanhToan] = useState<responseThanhToan[]>([])
+  const [kyDongPhi, setKyDongPhi] = useState<responseKyDongPhi[]>([])
 
   useEffect(() => {
     if (stateLogin.user.id) {
@@ -39,10 +39,10 @@ const ChiPhiPage = () => {
         cuDanApi.getId({ id: stateLogin.user.ma_cu_dan[0].id }).then((res) => {
           if (res.success) {
             setCuDan(res.data);
-            thanhToanApi.getIdResident(res.data.id)
+            KyDongPhiApi.getByIdResident(res.data.id)
             .then((response) => {
               if(response.success){
-                setThanhToan(response.data)
+                setKyDongPhi(response.data)
               }
             })
           }
@@ -81,7 +81,7 @@ const ChiPhiPage = () => {
                     }}
                   >
                     <Typography variant="h5" fontWeight="bold">
-                      {formatNumber(cuDan.phi_dong )}
+                      {formatNumber(kyDongPhi.length > 0 ? kyDongPhi[0].so_tien_can_dong : 0)}
                       <small style={{ fontSize: 12 }}> VND</small>
                     </Typography>
                     <CalendarToday sx={{ color: '#ccc' }} />
@@ -112,7 +112,7 @@ const ChiPhiPage = () => {
                     }}
                   >
                     <Typography variant="h6" fontWeight="bold">
-                      {cuDan.tong_so_thang} 
+                      {kyDongPhi.length} tháng
                     </Typography>
                     <Typography
                       variant="h5"
@@ -120,7 +120,7 @@ const ChiPhiPage = () => {
                       fontWeight="bold"
                       sx={{ color: '#10b981' }}
                     >
-                      {formatNumber(cuDan.tong_so_tien_da_dong)} VND
+                      {formatNumber(kyDongPhi.reduce((a, b) => a + b.so_tien_can_dong, 0))} VND
                     </Typography>
                   </Box>
                   <LinearProgress
@@ -154,7 +154,7 @@ const ChiPhiPage = () => {
               <CreditCard fontSize="small" /> Danh sách hóa đơn
             </Typography>
             <List sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              {thanhToan.map((item) => (
+              {kyDongPhi.map((item) => (
                 <ListItem
                   key={item.id}
                   sx={{
@@ -179,7 +179,7 @@ const ChiPhiPage = () => {
                       />
                     </Box>
                     <Box>
-                      <Typography fontWeight="bold">Viện dưỡng lão {item.ma_ky_dong_phi}</Typography>
+                      <Typography fontWeight="bold">{item.ma_ky_dong_phi || ""}</Typography>
                       <Typography variant="caption" color="text.secondary">
                          Hạn chót: {new Date(item.tao_ngay).toLocaleDateString('vn')}
                       </Typography>

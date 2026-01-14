@@ -66,7 +66,7 @@ const ResidentProfile = () => {
             </Stack>
           )}
         </Stack>
-
+ 
         {stateLogin.user.ma_cu_dan.length > 0 && (
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, md: 4 }}>

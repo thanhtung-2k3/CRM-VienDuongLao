@@ -2,7 +2,6 @@ import {
   AccessTime,
   CalendarToday,
   GetApp,
-  Label,
   PieChart,
   Search,
   TrendingUp,
@@ -32,7 +31,12 @@ import { KyDongPhiApi } from '../../apis/kyDongPhiApi.api';
 import dayjs from 'dayjs';
 import { fNumber } from '../../utils/format-number';
 import { LichSuThanhToanApi } from '../../apis/lichSuThanhToan.api';
-import { lichSuTHnahToanModel, type responseLichSuThanhToan } from '../../models/lichSuThanhToan.model';
+import {
+  lichSuTHnahToanModel,
+  type responseLichSuThanhToan,
+} from '../../models/lichSuThanhToan.model';
+import { colorPhuongThuc } from '../../configs/color';
+import { Label, type LabelColor } from '../../components/label';
 
 interface StatCardProps {
   icon: React.ElementType;
@@ -71,15 +75,42 @@ export default function HoaDonPage() {
   const [kyDongPhi, setKyDongPhi] = useState<responseKyDongPhi[]>([]);
   useEffect(() => {
     if (kyDongPhi.length === 0) {
-      KyDongPhiApi.getAll(10, 1, '').then((res) => {
+      KyDongPhiApi.getAll('', 'all', 'all').then((res) => {
         setKyDongPhi(res.data || []);
       });
     }
-  }, [kyDongPhi]);
+  }, []);
   return (
-    <Box sx={{ p: 4, bgcolor: '#f8f9fa', minHeight: '100vh' }}>
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid sx={{ mb: { xs: 12, md: 3, sm: 3 } }}>
+    <Box sx={{ bgcolor: '#f8f9fa', minHeight: '100vh', px: 4 }}>
+      <Box mb={3} sx={{ display: 'flex', gap: 1, alignItems: 'center' , justifyContent:"right" }}>
+        <TextField
+          size="small"
+          placeholder="Tìm tên cư dân..."
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search fontSize="small" />
+              </InputAdornment>
+            ),
+          }}
+          sx={{ width: 250, '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
+        />
+        <Select size="small" value="12" sx={{ borderRadius: 3, minWidth: 120 }}>
+          <MenuItem value="12">Tháng 12</MenuItem>
+        </Select>
+        <Select size="small" value="2025" sx={{ borderRadius: 3, minWidth: 100 }}>
+          <MenuItem value="2025">2025</MenuItem>
+        </Select>
+        <Button
+          variant="contained"
+          startIcon={<GetApp />}
+          sx={{ bgcolor: '#004d40', borderRadius: 2, textTransform: 'none' }}
+        >
+          Xuất Báo Cáo
+        </Button>
+      </Box>
+      <Grid container justifyContent="space-between" sx={{ mb: 3, xs: 12, md: 4 }}>
+        <Grid width="24%">
           <StatCard
             icon={TrendingUp}
             title="Tổng doanh thu tích lũy"
@@ -88,7 +119,8 @@ export default function HoaDonPage() {
             color="#2e7d32"
           />
         </Grid>
-        <Grid sx={{ mb: { xs: 12, md: 3, sm: 3 } }}>
+
+        <Grid width="24%">
           <StatCard
             icon={CalendarToday}
             title="Doanh thu trong tháng"
@@ -97,7 +129,8 @@ export default function HoaDonPage() {
             color="#1976d2"
           />
         </Grid>
-        <Grid sx={{ mb: { xs: 12, md: 3, sm: 6 } }}>
+
+        <Grid width="24%">
           <StatCard
             icon={AccessTime}
             title="Số cụ chưa đóng phí (T12)"
@@ -106,7 +139,8 @@ export default function HoaDonPage() {
             color="#ed6c02"
           />
         </Grid>
-        <Grid sx={{ mb: { xs: 12, md: 3, sm: 6 } }}>
+
+        <Grid width="24%">
           <StatCard
             icon={PieChart}
             title="Trung bình phí / Cụ"
@@ -154,34 +188,6 @@ export default function HoaDonPage() {
             <Typography variant="caption" color="text.secondary">
               Danh sách tổng hợp tất cả giao dịch trong hệ thống
             </Typography>
-          </Box>
-
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <TextField
-              size="small"
-              placeholder="Tìm tên cư dân..."
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Search fontSize="small" />
-                  </InputAdornment>
-                ),
-              }}
-              sx={{ width: 250, '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
-            />
-            <Select size="small" value="12" sx={{ borderRadius: 3, minWidth: 120 }}>
-              <MenuItem value="12">Tháng 12</MenuItem>
-            </Select>
-            <Select size="small" value="2025" sx={{ borderRadius: 3, minWidth: 100 }}>
-              <MenuItem value="2025">2025</MenuItem>
-            </Select>
-            <Button
-              variant="contained"
-              startIcon={<GetApp />}
-              sx={{ bgcolor: '#004d40', borderRadius: 2, textTransform: 'none' }}
-            >
-              Xuất Báo Cáo
-            </Button>
           </Box>
         </Box>
 
@@ -250,17 +256,13 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
     <>
       <TableRow sx={{ '& td': { borderBottom: 'none' } }}>
         <TableCell sx={{ color: 'text.secondary', fontSize: '0.875rem' }}>
-          {kyDongPhi.ma_ky_dong_phi[0]?.value || ''}
+          {kyDongPhi.ma_ky_dong_phi[0] || ''}
         </TableCell>
         <TableCell>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-            <Avatar sx={{ width: 32, height: 32 }} src="/path-to-avatar.jpg" />
             <Box>
               <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                 {kyDongPhi.ten_cu_dan || ''}
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
-                Phòng 101
               </Typography>
             </Box>
           </Box>
@@ -303,11 +305,13 @@ const ChiTietLichSuThanhToan = ({
   item: responseKyDongPhi;
   setShowDetail: (show: boolean) => void;
 }) => {
-  const [thanhToan, setThanhToan] = useState<responseLichSuThanhToan>(lichSuTHnahToanModel.init);
+  const [lichSuThanhToan, setLichSuThanhToan] = useState<responseLichSuThanhToan>(
+    lichSuTHnahToanModel.init
+  );
   useEffect(() => {
     if (show) {
       LichSuThanhToanApi.getId(item.id).then((res) => {
-        setThanhToan(res.success ? res.data : lichSuTHnahToanModel.init);
+        setLichSuThanhToan(res.success ? res.data : lichSuTHnahToanModel.init);
       });
     }
   }, [show, item.id]);
@@ -325,32 +329,33 @@ const ChiTietLichSuThanhToan = ({
                   }}
                 >
                   <TableCell sx={{ fontWeight: 700 }}>Mã giao dịch</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Tên cư dân</TableCell>
+                  <TableCell sx={{ fontWeight: 700 }}>Phương thức</TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>Ngày thanh toán</TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>Số tiền</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Kỳ đóng phí</TableCell>
+                  <TableCell sx={{ fontWeight: 700 }}>Ghi chú</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {thanhToan.id !== 0 ? (
+                {lichSuThanhToan.id ? (
                   <TableRow>
-                    <TableCell sx={{ fontWeight: 700 }}>
-                      {thanhToan.ma_lich_su_thanh_toan}
+                    <TableCell>{lichSuThanhToan.ma_lich_su_thanh_toan}</TableCell>
+                    <TableCell>
+                      <Label color={colorPhuongThuc[lichSuThanhToan.phuong_thuc] as LabelColor}>
+                        {lichSuThanhToan.phuong_thuc}
+                      </Label>
                     </TableCell>
-                    <TableCell sx={{ fontWeight: 700 }}>{thanhToan.ten_cu_dan}</TableCell>
+
                     <TableCell sx={{ fontWeight: 700 }}>
-                      {dayjs(thanhToan.ngay_dong_phi).format('DD/MM/YYYY')}
+                      {dayjs(lichSuThanhToan.ngay_dong_phi).format('DD/MM/YYYY')}
                     </TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>
-                      {fNumber(thanhToan.so_tien_da_dong)} Vnd
+                      {fNumber(lichSuThanhToan.so_tien_dong)} Vnd
                     </TableCell>
-                    <TableCell sx={{ fontWeight: 700 }}>
-                      {thanhToan.ma_ky_dong_phi[0].value}
-                    </TableCell>
+                    <TableCell sx={{ fontWeight: 700 }}>{lichSuThanhToan.ghi_chu}</TableCell>
                   </TableRow>
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={3} align="center" sx={{ py: 3 }}>
+                    <TableCell colSpan={4} align="center" sx={{ py: 3 }}>
                       <Box sx={{ fontSize: '15px', fontWeight: 600 }}>
                         Chưa có lịch sử thanh toán
                       </Box>

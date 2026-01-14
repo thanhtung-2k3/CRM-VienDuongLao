@@ -57,7 +57,7 @@ const ImagePopup = ({ imageUrl, altText }: { imageUrl: string; altText: string }
             sx={{
               maxHeight: '80vh',
               width: '100%',
-              objectFit: 'contain',
+              objectFit: 'cover',
             }}
           />
         </DialogContent>

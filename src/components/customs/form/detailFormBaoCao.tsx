@@ -39,7 +39,37 @@ export default function DetailFormBaoCao({ item, loading, open, openForm }: Prop
       ...prevData,
       [name]: value,
     }));
+    setData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
   };
+
+
+  //   const handleButtonClick = () => {
+  //   if (fileInputRef.current != null) {
+  //     fileInputRef.current.click();
+  //   }
+  // };
+
+  // const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  //   const selectedFiles = event.target.files;
+  //   if (selectedFiles) {
+  //     const newFiles = Array.from(selectedFiles);
+  //     setFormData((prev) => ({
+  //       ...prev,
+  //       anh_bao_cao: prev.anh_bao_cao ? [...Array.from(prev.anh_bao_cao), ...newFiles] : newFiles,
+  //     }));
+  //   }
+  // };
+
+  // const handleRemoveImage = (index: number) => {
+  //   setFormData((prev) => {
+  //     const currentFiles = Array.from(prev.anh_bao_cao || []);
+  //     const updatedFiles = currentFiles.filter((_, i) => i !== index);
+  //     return { ...prev, anh_bao_cao: updatedFiles };
+  //   });
+  // };
   return (
     <Dialog
       open={open}
@@ -100,6 +130,22 @@ export default function DetailFormBaoCao({ item, loading, open, openForm }: Prop
                 />
               </Grid>
 
+              <Grid size={12}>
+                <TextField
+                  label="Tình trạng sức khỏe"
+                  name="tinh_trang_suc_khoe"
+                  value={data.tinh_trang_suc_khoe}
+                  onChange={handleChange}
+                  fullWidth
+                  multiline
+                  rows={3}
+                  variant="outlined"
+                  disabled={!editState}
+                  size="small"
+                  sx={{ mb: 2 }}
+                />
+              </Grid>
+
               <Grid size={6}>
                 <FormControl fullWidth sx={{}}>
                   <InputLabel id="role-select-label"> Loại báo cáo</InputLabel>
@@ -134,21 +180,36 @@ export default function DetailFormBaoCao({ item, loading, open, openForm }: Prop
                 </FormControl>
               </Grid>
 
+              <Grid size={6}>
+                {/* <input
+                  type="file"
+                  ref={fileInputRef}
+                  style={{ display: 'none' }}
+                  accept="image/*"
+                  multiple
+                  onChange={handleFileChange}
+                /> */}
+
+                <Button variant="contained" fullWidth >
+                  Tải ảnh lên
+                </Button>
+              </Grid>
+
               <Grid size={12}>
-                <ImageList sx={{ width: "100%", height: 250 }} cols={3} rowHeight={164}>
-                  {item.anh_bao_cao != null && item.anh_bao_cao.map((value, i) => (
-                    <ImageListItem key={value + i} >
-                      <img
-                        srcSet={`${value}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
-                        src={`${value}?w=164&h=164&fit=crop&auto=format`}
-                        alt={item.ma_cu_dan[0].value + i}
-                        loading="lazy"
-                        style={{borderRadius: "5px"}}
-                      />
-                    </ImageListItem>
-                  ))}
+                <ImageList sx={{ width: '100%', height: 250 }} cols={3} rowHeight={164}>
+                  {item.anh_bao_cao != null &&
+                    item.anh_bao_cao.map((value, i) => (
+                      <ImageListItem key={value + i}>
+                        <img
+                          srcSet={`${value}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
+                          src={`${value}?w=164&h=164&fit=crop&auto=format`}
+                          alt={item.ma_cu_dan[0].value + i}
+                          loading="lazy"
+                          style={{ borderRadius: '5px' }}
+                        />
+                      </ImageListItem>
+                    ))}
                 </ImageList>
-            
               </Grid>
             </Grid>
           </Grid>

@@ -27,7 +27,7 @@ export const ChiPhi = lazy(() => import('../pages/client/chiPhiPage'));
 export const BaoCaoUserPage = lazy(() => import('../pages/client/baoCaoPage'));
 export const ComingSoon = lazy(() => import('../pages/comingsoon'));
 export const BlockedPage = lazy(() => import('../pages/block-account'));
-export const HoaDonPage = lazy(() => import('../pages/client/KyThanhToan&HoaDonPage'));
+export const HoaDonPage = lazy(() => import('../pages/admin/KyThanhToan&HoaDonPage'));
 
 const renderFallback = () => (
   <Box

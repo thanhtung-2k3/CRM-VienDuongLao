@@ -23,3 +23,9 @@ export const colorGioiTinh = {
   ['Nữ']: '#E91E63',
   ['Khác']: '#9E9E9E',
 };
+
+export const colorPhuongThuc = {
+  ['Tiền mặt']: 'success',
+  ['Chuyển khoản']: 'info',
+  ['Khác']: 'default',
+};

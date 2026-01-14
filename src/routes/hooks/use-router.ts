@@ -17,7 +17,11 @@ export function useRouter() {
           return `/admin${path}`;
         }
         return path;
-      } 
+      }else{
+        if(path.includes('admin')){
+          return '/';
+        }
+        }
     }
     return path;
   };
