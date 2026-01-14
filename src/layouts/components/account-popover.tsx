@@ -47,7 +47,7 @@ export function AccountPopover({ data = [], sx, ...other }: AccountPopoverProps)
     },
     [handleClosePopover, router]
   );
-
+ 
   const handleLogout = useCallback(() => {
     dispatch(logout())
     router.push('/sign-in');

@@ -37,6 +37,8 @@ import {
 } from '../../models/lichSuThanhToan.model';
 import { colorPhuongThuc } from '../../configs/color';
 import { Label, type LabelColor } from '../../components/label';
+import { icon } from '../../layouts/nav-config-dashboard';
+import { KyThanhToanPopover } from '../../components/menu/KyThanhToan.menu';
 
 interface StatCardProps {
   icon: React.ElementType;
@@ -81,115 +83,115 @@ export default function HoaDonPage() {
     }
   }, []);
   return (
-    <Box sx={{ bgcolor: '#f8f9fa', minHeight: '100vh', px: 4 }}>
-      <Box mb={3} sx={{ display: 'flex', gap: 1, alignItems: 'center' , justifyContent:"right" }}>
-        <TextField
-          size="small"
-          placeholder="Tìm tên cư dân..."
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Search fontSize="small" />
-              </InputAdornment>
-            ),
-          }}
-          sx={{ width: 250, '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
-        />
-        <Select size="small" value="12" sx={{ borderRadius: 3, minWidth: 120 }}>
-          <MenuItem value="12">Tháng 12</MenuItem>
-        </Select>
-        <Select size="small" value="2025" sx={{ borderRadius: 3, minWidth: 100 }}>
-          <MenuItem value="2025">2025</MenuItem>
-        </Select>
-        <Button
-          variant="contained"
-          startIcon={<GetApp />}
-          sx={{ bgcolor: '#004d40', borderRadius: 2, textTransform: 'none' }}
-        >
-          Xuất Báo Cáo
-        </Button>
-      </Box>
-      <Grid container justifyContent="space-between" sx={{ mb: 3, xs: 12, md: 4 }}>
-        <Grid width="24%">
-          <StatCard
-            icon={TrendingUp}
-            title="Tổng doanh thu tích lũy"
-            value="176.000.000 đ"
-            subTitle="LIFETIME TOTAL"
-            color="#2e7d32"
-          />
-        </Grid>
-
-        <Grid width="24%">
-          <StatCard
-            icon={CalendarToday}
-            title="Doanh thu trong tháng"
-            value="15.000.000 đ"
-            subTitle="THÁNG 12/2025"
-            color="#1976d2"
-          />
-        </Grid>
-
-        <Grid width="24%">
-          <StatCard
-            icon={AccessTime}
-            title="Số cụ chưa đóng phí (T12)"
-            value="5 cụ"
-            subTitle="T12"
-            color="#ed6c02"
-          />
-        </Grid>
-
-        <Grid width="24%">
-          <StatCard
-            icon={PieChart}
-            title="Trung bình phí / Cụ"
-            value="14.666.667 đ"
-            subTitle=""
-            color="#00897b"
-          />
-        </Grid>
-      </Grid>
-
+    <Box sx={{ bgcolor: '#f8f9fa', minHeight: '100vh', px: 6 }}>
       <Paper sx={{ p: 3, borderRadius: 4, border: '1px solid #f0f0f0' }} elevation={0}>
         <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            mb: 3,
-            flexWrap: 'wrap',
-            gap: 2,
-          }}
+          mb={3}
+          sx={{ display: 'flex', gap: 1, alignItems: 'center', justifyContent: 'space-between' }}
         >
-          <Box>
-            <Typography
-              variant="h6"
-              sx={{ display: 'flex', alignItems: 'center', fontWeight: 700 }}
-            >
-              <Box
-                sx={{
-                  bgcolor: '#2e7d32',
-                  color: 'white',
-                  borderRadius: 1,
-                  p: 2,
-                  mr: 1,
-                  display: 'flex',
-                  width: 24,
-                  height: 24,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              mb: 3,
+              flexWrap: 'wrap',
+              gap: 2,
+            }}
+          >
+            <Box>
+              <Typography
+                variant="h6"
+                sx={{ display: 'flex', alignItems: 'center', fontWeight: 700 }}
               >
-                $
-              </Box>
-              Lịch sử Hóa đơn & Thanh toán
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              Danh sách tổng hợp tất cả giao dịch trong hệ thống
-            </Typography>
+                <Box
+                  sx={{
+                    bgcolor: '#2e7d32',
+                    color: 'white',
+                    borderRadius: 1,
+                    p: 2,
+                    mr: 1,
+                    display: 'flex',
+                    width: 24,
+                    height: 24,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  $
+                </Box>
+                Lịch sử Hóa đơn & Thanh toán
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Danh sách tổng hợp tất cả giao dịch trong hệ thống
+              </Typography>
+            </Box>
+          </Box>
+          <Box display="flex" gap={1}>
+            <TextField
+              size="small"
+              placeholder="Tìm cư dân..."
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search fontSize="small" />
+                  </InputAdornment>
+                ),
+              }}
+              sx={{ width: 250, '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
+            />
+            <Select size="small" value="12" sx={{ borderRadius: 3, minWidth: 120 }}>
+              <MenuItem value="12">Tháng 12</MenuItem>
+            </Select>
+            <Select size="small" value="2025" sx={{ borderRadius: 3, minWidth: 100 }}>
+              <MenuItem value="2025">2025</MenuItem>
+            </Select>
+
+            <KyThanhToanPopover />
           </Box>
         </Box>
+        <Grid container justifyContent="space-between" sx={{ mb: 3, xs: 12, md: 4 }}>
+          <Grid width="24%" >
+            <StatCard
+            sx={{boxShadow : "5px 5px 5px black"}}
+              icon={TrendingUp}
+              title="Tổng doanh thu tích lũy"
+              value="176.000.000 đ"
+              subTitle="LIFETIME TOTAL"
+              color="#2e7d32"
+            />
+          </Grid>
+
+          <Grid width="24%">
+            <StatCard
+              icon={CalendarToday}
+              title="Doanh thu trong tháng"
+              value="15.000.000 đ"
+              subTitle="THÁNG 12/2025"
+              color="#1976d2"
+            />
+          </Grid>
+
+          <Grid width="24%">
+            <StatCard
+              icon={AccessTime}
+              title="Số cụ chưa đóng phí (T12)"
+              value="5 cụ"
+              subTitle="T12"
+              color="#ed6c02"
+            />
+          </Grid>
+
+          <Grid width="24%">
+            <StatCard
+              icon={PieChart}
+              title="Trung bình phí / Cụ"
+              value="14.666.667 đ"
+              subTitle=""
+              color="#00897b"
+            />
+          </Grid>
+        </Grid>
 
         <TableContainer>
           <Table>
@@ -204,11 +206,10 @@ export default function HoaDonPage() {
                   },
                 }}
               >
-                <TableCell>MÃ HÓA ĐƠN</TableCell>
-                <TableCell>CƯ DÂN</TableCell>
+                <TableCell>TÊN CƯ DÂN</TableCell>
                 <TableCell>KỲ THANH TOÁN</TableCell>
                 <TableCell>SỐ TIỀN</TableCell>
-                <TableCell>NGÀY ĐÓNG</TableCell>
+                <TableCell>NGÀY TẠO</TableCell>
                 <TableCell>TRẠNG THÁI</TableCell>
                 <TableCell align="right">TÙY CHỌN</TableCell>
               </TableRow>
@@ -220,8 +221,6 @@ export default function HoaDonPage() {
             </TableBody>
           </Table>
         </TableContainer>
-
-        {/* Footer của Bảng */}
         <Box
           sx={{
             mt: 3,
@@ -255,9 +254,6 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
   return (
     <>
       <TableRow sx={{ '& td': { borderBottom: 'none' } }}>
-        <TableCell sx={{ color: 'text.secondary', fontSize: '0.875rem' }}>
-          {kyDongPhi.ma_ky_dong_phi[0] || ''}
-        </TableCell>
         <TableCell>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Box>
@@ -287,7 +283,7 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
             sx={{ minWidth: 0, p: 0.5, borderColor: '#eee' }}
             onClick={toggleShowDetail}
           >
-            📄
+            {icon('ic_show', '#637381', 22)}
           </Button>
         </TableCell>
       </TableRow>
@@ -309,8 +305,8 @@ const ChiTietLichSuThanhToan = ({
     lichSuTHnahToanModel.init
   );
   useEffect(() => {
-    if (show) {
-      LichSuThanhToanApi.getId(item.id).then((res) => {
+    if (show && item.ma_lich_su_thanh_toan.length > 0) {
+      LichSuThanhToanApi.getId(item.ma_lich_su_thanh_toan[0].id).then((res) => {
         setLichSuThanhToan(res.success ? res.data : lichSuTHnahToanModel.init);
       });
     }
@@ -336,7 +332,7 @@ const ChiTietLichSuThanhToan = ({
                 </TableRow>
               </TableHead>
               <TableBody>
-                {lichSuThanhToan.id ? (
+                {item.ma_lich_su_thanh_toan.length ? (
                   <TableRow>
                     <TableCell>{lichSuThanhToan.ma_lich_su_thanh_toan}</TableCell>
                     <TableCell>
@@ -355,7 +351,7 @@ const ChiTietLichSuThanhToan = ({
                   </TableRow>
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={4} align="center" sx={{ py: 3 }}>
+                    <TableCell colSpan={5} align="center" sx={{ py: 3 }}>
                       <Box sx={{ fontSize: '15px', fontWeight: 600 }}>
                         Chưa có lịch sử thanh toán
                       </Box>

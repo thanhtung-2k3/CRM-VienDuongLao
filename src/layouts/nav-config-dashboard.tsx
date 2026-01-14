@@ -2,8 +2,8 @@ import { SvgColor } from '../components/svg-color';
 
 // ----------------------------------------------------------------------
 
-export const icon = (name: string, size: number = 24) => (
-  <SvgColor sx={{ width: size, height: size }} src={`/assets/icons/custom/${name}.svg`} />
+export const icon = (name: string, color?: string, size: number = 24) => (
+  <SvgColor sx={{ width: size, height: size, color }} src={`/assets/icons/custom/${name}.svg`} />
 );
 
 export type NavItem = {
