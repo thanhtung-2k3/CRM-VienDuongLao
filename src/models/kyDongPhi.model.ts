@@ -20,11 +20,20 @@ const init = {
   nam: 0,
   trang_thai: 'Chưa thanh toán' as 'Đã thanh toán' | 'Chưa thanh toán',
   tao_ngay: '',
-  ma_lich_su_thanh_toan: [] as typeof malichsuthanhtoan[],
+  ma_lich_su_thanh_toan: [] as (typeof malichsuthanhtoan)[],
+};
+
+const statistics = {
+  total_accumulated_revenue: 0,
+  monthly_revenue: 0,
+  unpaid_residents_count: 0,
+  average_fee_per_resident: 0,
 };
 
 export const kyDongPhiModel = {
   init,
+  statistics,
 };
 
 export type responseKyDongPhi = typeof init;
+export type responseKyDongPhiThongKe = typeof statistics

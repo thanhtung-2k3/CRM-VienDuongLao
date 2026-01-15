@@ -1,11 +1,4 @@
-import {
-  AccessTime,
-  CalendarToday,
-  GetApp,
-  PieChart,
-  Search,
-  TrendingUp,
-} from '@mui/icons-material';
+import { AccessTime, CalendarToday, PieChart, Search, TrendingUp } from '@mui/icons-material';
 import {
   Avatar,
   Box,
@@ -16,6 +9,7 @@ import {
   MenuItem,
   Paper,
   Select,
+  type SxProps,
   Table,
   TableBody,
   TableCell,
@@ -23,9 +17,14 @@ import {
   TableHead,
   TableRow,
   TextField,
+  type Theme,
   Typography,
 } from '@mui/material';
-import { type responseKyDongPhi } from '../../models/kyDongPhi.model';
+import {
+  kyDongPhiModel,
+  type responseKyDongPhiThongKe,
+  type responseKyDongPhi,
+} from '../../models/kyDongPhi.model';
 import { useEffect, useState, useCallback } from 'react';
 import { KyDongPhiApi } from '../../apis/kyDongPhiApi.api';
 import dayjs from 'dayjs';
@@ -46,12 +45,20 @@ interface StatCardProps {
   value: string;
   subTitle: string;
   color: string;
+  sx?: SxProps<Theme>;
 }
 
-const StatCard = ({ icon: Icon, title, value, subTitle, color }: StatCardProps) => (
+const StatCard = ({ icon: Icon, title, value, subTitle, color, sx }: StatCardProps) => (
   <Paper
     elevation={0}
-    sx={{ p: 2, borderRadius: 3, border: '1px solid #f0f0f0', height: '100%', minHeight: 120 }}
+    sx={{
+      p: 2,
+      borderRadius: 3,
+      border: '1px solid #f0f0f0',
+      height: '100%',
+      minHeight: 120,
+      ...sx,
+    }}
   >
     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1, alignItems: 'center' }}>
       <Avatar sx={{ bgcolor: `${color}15`, color }}>
@@ -64,10 +71,10 @@ const StatCard = ({ icon: Icon, title, value, subTitle, color }: StatCardProps) 
         {subTitle}
       </Typography>
     </Box>
-    <Typography variant="body2" color="text.secondary" gutterBottom>
+    <Typography variant="body2" sx={{ color }} gutterBottom>
       {title}
     </Typography>
-    <Typography variant="h5" sx={{ fontWeight: 700 }}>
+    <Typography variant="h5" sx={{ fontWeight: 700, color }}>
       {value}
     </Typography>
   </Paper>
@@ -75,18 +82,22 @@ const StatCard = ({ icon: Icon, title, value, subTitle, color }: StatCardProps) 
 
 export default function HoaDonPage() {
   const [kyDongPhi, setKyDongPhi] = useState<responseKyDongPhi[]>([]);
+  const [ThongKe, setThongKe] = useState<responseKyDongPhiThongKe>(kyDongPhiModel.statistics);
+  const fecthData = () =>
+    KyDongPhiApi.getAll('', 'all', 'all').then((res) => {
+      setKyDongPhi(res.data || []);
+    });
   useEffect(() => {
     if (kyDongPhi.length === 0) {
-      KyDongPhiApi.getAll('', 'all', 'all').then((res) => {
-        setKyDongPhi(res.data || []);
-      });
+      fecthData();
     }
+    KyDongPhiApi.getStatistics().then((res) => setThongKe(res.data));
   }, []);
   return (
     <Box sx={{ bgcolor: '#f8f9fa', minHeight: '100vh', px: 6 }}>
       <Paper sx={{ p: 3, borderRadius: 4, border: '1px solid #f0f0f0' }} elevation={0}>
         <Box
-          mb={3}
+          mb={1}
           sx={{ display: 'flex', gap: 1, alignItems: 'center', justifyContent: 'space-between' }}
         >
           <Box
@@ -151,12 +162,12 @@ export default function HoaDonPage() {
           </Box>
         </Box>
         <Grid container justifyContent="space-between" sx={{ mb: 3, xs: 12, md: 4 }}>
-          <Grid width="24%" >
+          <Grid width="24%">
             <StatCard
-            sx={{boxShadow : "5px 5px 5px black"}}
+              sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#2e7d3225' }}
               icon={TrendingUp}
               title="Tổng doanh thu tích lũy"
-              value="176.000.000 đ"
+              value={fNumber(ThongKe?.total_accumulated_revenue || 0) + 'đ'}
               subTitle="LIFETIME TOTAL"
               color="#2e7d32"
             />
@@ -164,9 +175,10 @@ export default function HoaDonPage() {
 
           <Grid width="24%">
             <StatCard
+              sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#1976d225' }}
               icon={CalendarToday}
               title="Doanh thu trong tháng"
-              value="15.000.000 đ"
+              value={fNumber(ThongKe.monthly_revenue.toString()) + 'đ'}
               subTitle="THÁNG 12/2025"
               color="#1976d2"
             />
@@ -174,9 +186,10 @@ export default function HoaDonPage() {
 
           <Grid width="24%">
             <StatCard
+              sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#ed6c0225' }}
               icon={AccessTime}
               title="Số cụ chưa đóng phí (T12)"
-              value="5 cụ"
+              value={ThongKe.unpaid_residents_count.toString()}
               subTitle="T12"
               color="#ed6c02"
             />
@@ -184,9 +197,10 @@ export default function HoaDonPage() {
 
           <Grid width="24%">
             <StatCard
+              sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#00897b25' }}
               icon={PieChart}
               title="Trung bình phí / Cụ"
-              value="14.666.667 đ"
+              value={fNumber(ThongKe.average_fee_per_resident.toString()) + 'đ'}
               subTitle=""
               color="#00897b"
             />
@@ -253,7 +267,15 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
 
   return (
     <>
-      <TableRow sx={{ '& td': { borderBottom: 'none' } }}>
+      <TableRow
+        onClick={toggleShowDetail}
+        sx={{
+          borderBottom: '1px solid #f0f0f0',
+          '&:hover': {
+            bgcolor: '#9e9e9e',
+          },
+        }}
+      >
         <TableCell>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Box>
@@ -277,6 +299,14 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
         </TableCell>
 
         <TableCell align="right">
+          {/* <Button
+            variant="outlined"
+            size="small"
+            sx={{ minWidth: 0, p: 0.5, borderColor: '#eee' }}
+            onClick={toggleShowDetail}
+          >
+            Thanh toán
+          </Button> */}
           <Button
             variant="outlined"
             size="small"
@@ -315,7 +345,7 @@ const ChiTietLichSuThanhToan = ({
     <TableRow>
       <TableCell sx={{ p: 0, borderBottom: show ? '1px solid #f0f0f0' : 'none' }} colSpan={7}>
         <Collapse in={show} timeout="auto" unmountOnExit>
-          <Box sx={{ p: 4, bgcolor: '#f5f5f5', borderRadius: 2, fontWeight: 600 }}>
+          <Box sx={{ p: 0, bgcolor: '#f5f5f5', borderRadius: 0, fontWeight: 600 }}>
             <Table>
               <TableHead>
                 <TableRow
