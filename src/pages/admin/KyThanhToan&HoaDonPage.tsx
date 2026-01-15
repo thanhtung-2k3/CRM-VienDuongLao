@@ -178,7 +178,7 @@ export default function HoaDonPage() {
               sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#1976d225' }}
               icon={CalendarToday}
               title="Doanh thu trong tháng"
-              value={fNumber(ThongKe.monthly_revenue.toString()) + 'đ'}
+              value={fNumber(ThongKe?.monthly_revenue.toString() || 0) + 'đ'}
               subTitle="THÁNG 12/2025"
               color="#1976d2"
             />

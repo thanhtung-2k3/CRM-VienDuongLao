@@ -23,4 +23,11 @@ export const KyDongPhiApi = {
     });
     return result;
   },
+  createAllPaymentCycle: async ()=>{
+      const result = await http.request<responseKyDongPhiThongKe>({
+      url: `/api/payment-cycles/generate-all`,
+      method: 'GET',
+    });
+    return result;
+  }
 };
