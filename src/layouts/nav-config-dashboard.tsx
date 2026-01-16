@@ -36,21 +36,14 @@ export const navData = [
   },
   {
     title: 'Báo cáo',
-    path: '/baocao',
+    path: '/baoCao',
     icon: icon('ic-baocao'),
   },
   {
     title: 'Hóa đơn & Chi phí',
     path: '/hoaDon',
     icon: icon('ic-thanhtoan'),
-  },
-
-  // ,
-  // {
-  //   title: 'Not found',
-  //   path: '/404',
-  //   icon: icon('ic-disabled'),
-  // },
+  }
 ];
 
 export const navDataUser = [

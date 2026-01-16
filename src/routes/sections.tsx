@@ -65,7 +65,7 @@ export const routesSection: RouteObject[] = [
       { path: 'admin/cuDan', element: <CuDanPage /> },
       { path: 'admin/nguoiThan', element: <NguoiThanPage /> },
       { path: 'admin/taiKhoan', element: <TaiKhoanPage /> },
-      { path: 'admin/baocao', element: <BaoCaoPage /> },
+      { path: 'admin/baoCao', element: <BaoCaoPage /> },
       { path: 'admin/hoaDon', element: <HoaDonPage /> },
       { path: 'nguoiThan', element: <NguoiThanPage /> },
       { path: '/', element: <CuDanInfo /> },

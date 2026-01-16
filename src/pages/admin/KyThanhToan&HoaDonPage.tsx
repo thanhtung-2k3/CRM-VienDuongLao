@@ -91,7 +91,11 @@ export default function HoaDonPage() {
     if (kyDongPhi.length === 0) {
       fecthData();
     }
-    KyDongPhiApi.getStatistics().then((res) => setThongKe(res.data));
+    KyDongPhiApi.getStatistics().then((res) => {
+      if (res.success) {
+        setThongKe(res.data);
+      }
+    });
   }, []);
   return (
     <Box sx={{ bgcolor: '#f8f9fa', minHeight: '100vh', px: 6 }}>
@@ -189,7 +193,7 @@ export default function HoaDonPage() {
               sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#ed6c0225' }}
               icon={AccessTime}
               title="Số cụ chưa đóng phí (T12)"
-              value={ThongKe.unpaid_residents_count.toString()}
+              value={ThongKe?.unpaid_residents_count.toString() || '0'}
               subTitle="T12"
               color="#ed6c02"
             />
@@ -200,7 +204,7 @@ export default function HoaDonPage() {
               sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#00897b25' }}
               icon={PieChart}
               title="Trung bình phí / Cụ"
-              value={fNumber(ThongKe.average_fee_per_resident.toString()) + 'đ'}
+              value={fNumber(ThongKe?.average_fee_per_resident.toString()) + 'đ'}
               subTitle=""
               color="#00897b"
             />

@@ -73,7 +73,7 @@ const ResidentProfile = () => {
               <Card sx={{ p: 3, textAlign: 'center', borderRadius: 4 }}>
                 <Box sx={{ position: 'relative', display: 'inline-block', mb: 2 }}>
                   <Avatar
-                    src={cuDan.anh_chan_dung || 'https://via.placeholder.com/150'}
+                    src={cuDan.anh_chan_dung || 'https://www.svgrepo.com/show/452030/avatar-default.svg'}
                     sx={{
                       width: 120,
                       height: 120,
