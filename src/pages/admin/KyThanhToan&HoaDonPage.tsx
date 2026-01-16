@@ -85,7 +85,7 @@ export default function HoaDonPage() {
   const [ThongKe, setThongKe] = useState<responseKyDongPhiThongKe>(kyDongPhiModel.statistics);
   const fecthData = () =>
     KyDongPhiApi.getAll('', 'all', 'all').then((res) => {
-      setKyDongPhi(res.data || []);
+      setKyDongPhi(res.success ? res.data : []);
     });
   useEffect(() => {
     if (kyDongPhi.length === 0) {
