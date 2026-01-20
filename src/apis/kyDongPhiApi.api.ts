@@ -1,8 +1,12 @@
 import { http } from '../configs/http';
-import { type responseKyDongPhiThongKe, type responseKyDongPhi } from '../models/kyDongPhi.model';
+import { type responseKyDongPhiThongKe, type responseKyDongPhi, createKyDongPhi, createAllKyDongPhi } from '../models/kyDongPhi.model';
 
 export const KyDongPhiApi = {
-  getAll: async (name: string, month: number | 'all' = 'all', year: number | 'all' = 'all') => {
+  getFilter: async (
+    name: string,
+    month: number | string | 'all' = 'all',
+    year: number | string | 'all' = 'all'
+  ) => {
     const result = await http.request<responseKyDongPhi[]>({
       url: `/api/payment-cycles?name=${name}"&month=${month == 'all' ? '' : month}&year=${year == 'all' ? '' : year}`,
       method: 'GET',
@@ -23,11 +27,27 @@ export const KyDongPhiApi = {
     });
     return result;
   },
-  createAllPaymentCycle: async ()=>{
-      const result = await http.request<responseKyDongPhiThongKe>({
+  createAll: async (body : createAllKyDongPhi) => {
+    const result = await http.request<responseKyDongPhi[]>({ 
       url: `/api/payment-cycles/generate-all`,
-      method: 'GET',
+      method: 'POST',
+      body
     });
     return result;
-  }
+  },
+  create : async (body : createKyDongPhi) => {
+    const result = await http.request<responseKyDongPhi>({ 
+      url: `/api/payment-cycles`,
+      method: 'POST',
+      body
+    });
+    return result;
+  },
+  delete: async (id:number|string) => {
+    const result = await http.request<void>({
+      url: `/api/payment-cycles/${id}`,
+      method: 'DELETE',
+    });
+    return result;
+  },
 };

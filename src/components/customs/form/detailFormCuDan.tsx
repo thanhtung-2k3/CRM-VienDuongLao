@@ -258,7 +258,6 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                             ...formData_cuDan,
                             anh_chan_dung: e.target.files[0],
                           });
-                          // setData({ ...formData_cuDan, anh_chan_dung: e.target.files[0] });
                         }
                       }}
                     />

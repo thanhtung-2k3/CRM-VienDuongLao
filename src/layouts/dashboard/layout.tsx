@@ -6,7 +6,7 @@ import { useBoolean } from 'minimal-shared/hooks';
 import Box from '@mui/material/Box';
 import Alert from '@mui/material/Alert';
 import { useTheme } from '@mui/material/styles';
-
+ 
 import { _langs, _notifications } from '../../_mock';
 
 import { NavMobile, NavDesktop } from './nav';
@@ -81,11 +81,11 @@ export function DashboardLayout({
       ),
       rightArea: (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0, sm: 0.75 } }}>
-          <Searchbar />
-          <LanguagePopover data={_langs} />
+          {/* <Searchbar /> */}
+          {/* <LanguagePopover data={_langs} /> */}
           <NotificationsPopover data={_notifications} />
 
-          <AccountPopover data={_account} />
+          {/* <AccountPopover data={_account} /> */}
         </Box>
       ),
     };

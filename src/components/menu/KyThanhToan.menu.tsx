@@ -1,28 +1,24 @@
-import type { IconButtonProps } from '@mui/material/IconButton';
-
 import { useState, useCallback } from 'react';
 
-import Box from '@mui/material/Box';
-import Avatar from '@mui/material/Avatar';
 import Popover from '@mui/material/Popover';
 import Divider from '@mui/material/Divider';
 import MenuList from '@mui/material/MenuList';
-import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
-import { useRouter, usePathname } from '../../routes/hooks';
-import { _myAccount } from '../../_mock';
-import { useDispatch } from 'react-redux';
-import { Button, MenuItem, menuItemClasses } from '@mui/material';
+
+import { useRouter } from '../../routes/hooks';
+import { Box, Button, MenuItem, menuItemClasses } from '@mui/material';
 import { icon } from '../../layouts/nav-config-dashboard';
+import { Iconify } from '../iconify';
+import CreateFormKyThanhToan from '../customs/form/create/createFormKyThanhToan';
+import { kyDongPhiModel } from '../../models/kyDongPhi.model';
 
 export function KyThanhToanPopover() {
+    const [openCreate, setOpenCreate] = useState({ open: false, item:'', loading: false });
+  
   const router = useRouter();
   const [openPopover, setOpenPopover] = useState<HTMLButtonElement | null>(null);
-
   const handleOpenPopover = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     setOpenPopover(event.currentTarget);
   }, []);
-
   const handleClosePopover = useCallback(() => {
     setOpenPopover(null);
   }, []);
@@ -36,24 +32,22 @@ export function KyThanhToanPopover() {
   );
 
   const data = [
-    { id: 0, title: 'Tạo kỳ thanh toán' },
-    { id: 1, title: 'Xuất xuất báo cáo' },
+    { id: 0, title: 'Tạo kỳ thanh toán', openFunc: ()=>setOpenCreate(pre => ({...pre,open:true})) },
+    { id: 1, title: 'Xuất xuất báo cáo',openFunc: ()=>{} },
   ];
 
   return (
     <>
       <Button
-          variant="contained"
-          onClick={handleOpenPopover}
-          endIcon={icon('ic_arrowDown','', 18)}
-          sx={{
-            bgcolor: '#004d40',
-            borderRadius: 2,
-          }}
-          
-        > 
-          Chức năng
-      
+        variant="contained"
+        onClick={handleOpenPopover}
+        endIcon={icon('ic_arrowDown', '', 18)}
+        sx={{
+          bgcolor: '#004d40',
+          borderRadius: 2,
+        }}
+      >
+        Chức năng
       </Button>
 
       <Popover
@@ -68,8 +62,6 @@ export function KyThanhToanPopover() {
           },
         }}
       >
-
-
         <Divider sx={{ borderStyle: 'dashed' }} />
 
         <MenuList
@@ -94,16 +86,106 @@ export function KyThanhToanPopover() {
           }}
         >
           {data.map((option) => (
-            <MenuItem
-              key={option.title}
-            >
-
-              {option.title}
-            </MenuItem>
+            <MenuItem key={option.title} onClick={option.openFunc}>{option.title}</MenuItem>
           ))}
         </MenuList>
 
         <Divider sx={{ borderStyle: 'dashed' }} />
+      </Popover>
+
+      <CreateFormKyThanhToan open={openCreate.open} handleClose={()=>setOpenCreate((pre)=> ({...pre, open: false}))} />
+    </>
+  );
+}
+
+export function KyThanhToanItem_Menu() {
+  const [openPopover, setOpenPopover] = useState<HTMLButtonElement | null>(null);
+  const handleOpenPopover = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+    setOpenPopover(event.currentTarget);
+  }, []);
+
+  const handleClosePopover = useCallback(() => {
+    setOpenPopover(null);
+  }, []);
+
+  const data = [
+    { id: 0, title: 'Thanh toán' },
+    { id: 1, title: 'Sửa' },
+    { id: 2, title: 'Xóa' },
+  ];
+
+  return (
+    <>
+      <Box
+        component="button"
+        onClick={handleOpenPopover}
+        height={30}
+        width={30}
+        sx={{
+          display: 'flex',
+          border: 'none',
+          borderRadius: 2,
+          mr: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          '&:hover': {
+            bgcolor: '#000',
+          },
+        }}
+      >
+        {icon('ic_menu', '#637381', 22)}
+      </Box>
+
+      <Popover
+        open={!!openPopover}
+        anchorEl={openPopover}
+        onClose={handleClosePopover}
+        anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+      >
+        <MenuList
+          disablePadding
+          sx={{
+            p: 0.5,
+            gap: 0.5,
+            width: 140,
+            display: 'flex',
+            flexDirection: 'column',
+            [`& .${menuItemClasses.root}`]: {
+              px: 1,
+              gap: 2,
+              borderRadius: 0.75,
+              [`&.${menuItemClasses.selected}`]: { bgcolor: 'action.selected' },
+            },
+          }}
+        >
+          <MenuItem>
+            <Iconify icon="solar:pen-bold" />
+            Thanh toán
+          </MenuItem>
+          <MenuItem>
+            <Iconify icon="solar:pen-bold" />
+            Sửa
+          </MenuItem>
+          <MenuItem
+            // onClick={handleOpenDelete}
+            sx={{ color: 'error.main' }}
+          >
+            <Iconify icon="solar:trash-bin-trash-bold" />
+            Xóa
+          </MenuItem>
+        </MenuList>
+
+        {/* <DeleteConfirmationDialog
+          onClose={handleCloseDelete}
+          onConfirm={() => {
+            handleCloseDelete();
+            handleRemove();
+          }}
+          open={openDelete.state}
+          itemName={openDelete.itemName}
+          loading={loading}
+        /> */}
       </Popover>
     </>
   );

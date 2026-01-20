@@ -6,7 +6,7 @@ export const icon = (name: string, color?: string, size: number = 24) => (
   <SvgColor sx={{ width: size, height: size, color }} src={`/assets/icons/custom/${name}.svg`} />
 );
 
-export type NavItem = {
+export type NavItem = { 
   title: string;
   path: string;
   icon: React.ReactNode;
@@ -20,46 +20,46 @@ export const navData = [
     icon: icon('ic-analytics'),
   },
   {
-    title: 'Cư Dân',
-    path: '/cuDan',
+    title: 'Cư dân',
+    path: '/cudan',
     icon: icon('ic-user'),
   },
   {
-    title: 'Người Thân',
-    path: '/nguoiThan',
+    title: 'Người thân',
+    path: '/nguoithan',
     icon: icon('ic-nguoithan'),
   },
   {
     title: 'Tài khoản',
-    path: '/taiKhoan',
+    path: '/taikhoan',
     icon: icon('ic-taikhoan'),
   },
   {
     title: 'Báo cáo',
-    path: '/baoCao',
+    path: '/baocao',
     icon: icon('ic-baocao'),
   },
   {
-    title: 'Hóa đơn & Chi phí',
-    path: '/hoaDon',
+    title: 'Hóa đơn & chi phí',
+    path: '/hoadon',
     icon: icon('ic-thanhtoan'),
   }
 ];
 
 export const navDataUser = [
   {
-    title: 'Cư Dân',
+    title: 'Cư dân',
     path: '/',
     icon: icon('ic-user'),
   },
   {
-    title: 'Hóa đơn & Chi phí',
-    path: '/chiPhi',
+    title: 'Hóa đơn & chi phí',
+    path: '/chiphi',
     icon: icon('ic-thanhtoan'),
   },
   {
     title: 'Báo cáo',
-    path: '/baoCao',
+    path: '/baocao',
     icon: icon('ic-baocao'),
   },
 ];

@@ -37,10 +37,10 @@ export function SignInView() {
           localStorage.setItem('accessToken', res.data.token);
           authApi.Oauth().then((response) => {
             if (response.success) {
-              if(response.data.status === "Disabled"){
+              if (response.data.status === 'Disabled') {
                 toastMessage({ type: 'error', message: 'Tài khoản của bạn đã bị vô hiệu hóa.' });
                 dispatch(auth({ user: authModel.me, token: '' }));
-                localStorage.removeItem("accessToken")
+                localStorage.removeItem('accessToken');
                 router.replace('/blocked');
                 return;
               }
@@ -71,17 +71,18 @@ export function SignInView() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   }, []);
 
-
-
   const toggleShowPassword = useCallback(() => setShowPassword((s) => !s), []);
 
-  const endAdornment = useMemo(() => (
-    <InputAdornment position="end">
-      <IconButton onClick={toggleShowPassword} edge="end">
-        <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
-      </IconButton>
-    </InputAdornment>
-  ), [showPassword, toggleShowPassword]);
+  const endAdornment = useMemo(
+    () => (
+      <InputAdornment position="end">
+        <IconButton onClick={toggleShowPassword} edge="end">
+          <Iconify icon={showPassword ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+        </IconButton>
+      </InputAdornment>
+    ),
+    [showPassword, toggleShowPassword]
+  );
 
   const renderForm = (
     <form onSubmit={handleSignIn}>
@@ -92,7 +93,7 @@ export function SignInView() {
           flexDirection: 'column',
         }}
       >
-          <TextField
+        <TextField
           fullWidth
           name="email"
           label="Email"
@@ -105,7 +106,7 @@ export function SignInView() {
           }}
         />
 
-          <TextField
+        <TextField
           fullWidth
           name="password"
           label="Mật khẩu"
@@ -121,14 +122,7 @@ export function SignInView() {
         />
         <FormControl fullWidth sx={{ mb: 1.5 }}>
           <FormGroup aria-label="position" row>
-                <FormControlLabel
-              control={
-                <Checkbox
-                  onChange={handleChange}
-                />
-              }
-              label="Remember me"
-            />
+            <FormControlLabel control={<Checkbox name='remember' onChange={ (e)=> setFormData(pre => ({...pre, remember: e.target.checked})  )} />} label="Remember me" />
           </FormGroup>
         </FormControl>
 

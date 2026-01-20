@@ -1,3 +1,5 @@
+import dayjs from "dayjs";
+
 const maCuDan = {
   id: 0,
   value: '',
@@ -23,6 +25,17 @@ const init = {
   ma_lich_su_thanh_toan: [] as (typeof malichsuthanhtoan)[],
 };
 
+const createAll ={
+  thang: dayjs().month() as number | string , 
+  nam : dayjs().year() as number | string ,
+}
+
+const create = {
+  thang: dayjs().month() as number | string , 
+  nam : dayjs().year() as number | string ,
+  ma_cu_dan: 0 as number | string,
+}
+
 const statistics = {
   total_accumulated_revenue: 0,
   monthly_revenue: 0,
@@ -33,7 +46,11 @@ const statistics = {
 export const kyDongPhiModel = {
   init,
   statistics,
+  createAll,
+  create
 };
 
 export type responseKyDongPhi = typeof init;
 export type responseKyDongPhiThongKe = typeof statistics
+export type createAllKyDongPhi = typeof createAll
+export type createKyDongPhi = typeof create

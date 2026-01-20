@@ -21,7 +21,7 @@ import {
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import Progress from '../../components/customs/progress/progress';
 import { baoCaonModel, type createBaoCao, statusBaoCao } from '../../models/baocao.model';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -52,6 +52,21 @@ export default function CreateBaoCaoForm({
   const [formData, setFormData] = useState<createBaoCao>(baoCaonModel.create);
   const [cuDan, setCuDan] = useState<responseCuDan[]>([]);
 
+   const [dialogFindCuDan, setDialogFindCuDan] = useState({
+    state: false,
+    itemName: '',
+    idItem: '',
+  });
+  const openFindDialog = useCallback(
+    () => setDialogFindCuDan({ state: true, itemName: 'Cư dân', idItem: '' }),
+    []
+  );
+  const closeFindDialog = useCallback(
+    () => setDialogFindCuDan({ state: false, itemName: '', idItem: '' }),
+    []
+  );
+ 
+
   const clearData = () => {
     setFormData(baoCaonModel.create);
   };
@@ -66,19 +81,19 @@ export default function CreateBaoCaoForm({
 
   const handleCreate = () => {
     setLoading(true);
-    const formDataCovert = convert_FormData({...formData, ma_cu_dan: cuDan[0].ma_cu_dan});
-    if(formData.anh_bao_cao && formData.anh_bao_cao?.length > 1 ){
-      formDataCovert.delete('anh_bao_cao')
-      formData.anh_bao_cao.map((value)=>formDataCovert.append('anh_bao_cao[]', value))
+    const formDataCovert = convert_FormData({ ...formData, ma_cu_dan: cuDan[0].ma_cu_dan });
+    if (formData.anh_bao_cao && formData.anh_bao_cao?.length > 1) {
+      formDataCovert.delete('anh_bao_cao');
+      formData.anh_bao_cao.map((value) => formDataCovert.append('anh_bao_cao[]', value));
     }
     baoCaoApi
       .create({ body: formDataCovert, multi: 'file' })
       .then((res) => {
         if (res.success) {
           toastMessage({ message: res.message, type: 'success' });
-          handleClose()
-          clearData()
-          reload()
+          handleClose();
+          clearData();
+          reload();
         } else {
           toastMessage({ message: res.message, type: 'error' });
         }
@@ -88,19 +103,6 @@ export default function CreateBaoCaoForm({
       });
   };
 
-  const openFindDialog = useCallback(
-    () => setDialogFindCuDan({ state: true, itemName: 'Cư dân', idItem: '' }),
-    []
-  );
-  const closeFindDialog = useCallback(
-    () => setDialogFindCuDan({ state: false, itemName: '', idItem: '' }),
-    []
-  );
-  const [dialogFindCuDan, setDialogFindCuDan] = useState({
-    state: false,
-    itemName: '',
-    idItem: '',
-  });
 
   const handleButtonClick = () => {
     if (fileInputRef.current != null) {
@@ -128,10 +130,15 @@ export default function CreateBaoCaoForm({
   };
 
   return (
-    <Dialog open={open} onClose={()=>{
-      clearData()
-      handleClose()
-    }} maxWidth="sm" fullWidth>
+    <Dialog
+      open={open}
+      onClose={() => {
+        clearData();
+        handleClose();
+      }}
+      maxWidth="sm"
+      fullWidth
+    >
       <form onSubmit={handleCreate}>
         <DialogContent dividers>
           {loading && <Progress />}
@@ -154,146 +161,149 @@ export default function CreateBaoCaoForm({
                 }}
               >
                 <h4>Tạo báo cáo</h4>
-                <Button
-                  sx={{ marginRight: '5px' }}
-                  onClick={openFindDialog}
-                  color="primary"
-                  variant="outlined"
-                  disabled={loading}
-                >
-                  Cư dân
-                </Button>
               </DialogTitle>
 
               <DialogContent>
                 <DialogContentText id="delete-dialog-description">
-                  <Grid container spacing={2} sx={{ mt: 1 }}>
-                    <Grid container spacing={2} sx={{ mt: 1 }}>
-                      <Grid size={6}>
-                        <TextField
-                          required
-                          label="Tên cư dân"
-                          name="ten_cu_dan"
-                          value={cuDan[0]?.ho_va_ten || ''}
-                          onChange={handleChange}
-                          fullWidth
-                          variant="outlined"
-                          disabled
-                          size="small"
-                          sx={{ mb: 2 }}
-                        />
-                      </Grid>
+                  <Grid container spacing={2}>
+                    <Grid size={6}>
+                      <Button
+                        sx={{ marginRight: '5px' }} 
+                        onClick={openFindDialog}
+                        color="primary"
+                        variant={cuDan.length == 0 ?"contained":"outlined"}
+                        disabled={loading}
+                        fullWidth
+                      >
+                        Cư dân
+                      </Button>
+                    </Grid>
+                    <Grid size={6}>
+                      <input
+                        type="file"
+                        ref={fileInputRef}
+                        style={{ display: 'none' }}
+                        accept="image/*"
+                        multiple
+                        onChange={handleFileChange}
+                      />
 
-                      <Grid size={6}>
-                        <FormControl fullWidth sx={{}}>
-                          <InputLabel id="role-select-label"> Loại báo cáo</InputLabel>
-                          <Select
-                            variant="outlined"
-                            size="small"
-                            required
-                            labelId="role-select-label"
-                            id="gioi_tinh-select"
-                            name="loai_bao_cao"
-                            value={formData.loai_bao_cao}
-                            defaultValue="Hằng ngày"
-                            label="Loại báo cáo"
-                            onChange={(e) => {
-                              setFormData({
-                                ...formData,
-                                loai_bao_cao: e.target.value as
-                                  | 'Hằng ngày'
-                                  | 'Hằng tuần'
-                                  | 'Hằng tháng',
-                              });
-                            }}
-                          >
-                            {statusBaoCao.map((value, i) => (
-                              <MenuItem key={value + i} value={value}>
-                                {value}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        </FormControl>
-                      </Grid>
+                      <Button
+                        variant="contained"
+                        fullWidth
+                        onClick={handleButtonClick}
+                        disabled={cuDan.length == 0}
+                      >
+                        Tải ảnh lên
+                      </Button>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 4 }}>
+                      <TextField
+                        required
+                        label="Tên cư dân"
+                        name="ten_cu_dan"
+                        value={cuDan[0]?.ho_va_ten || ''}
+                        onChange={handleChange}
+                        fullWidth
+                        variant="outlined"
+                        disabled
+                        size="small"
+                        sx={{ mb: 2 }}
+                      />
+                    </Grid>
 
-                  
-
-                         <Grid size={12}>
-                        <TextField
-                          label="Tình trạng sức khỏe"
-                          name="tinh_trang_suc_khoe"
-                          value={formData.tinh_trang_suc_khoe}
-                          onChange={handleChange}
-                          fullWidth
-                          variant="outlined"
-                          rows={3}
-                          multiline
-                          size="small"
-                          sx={{ mb: 2 }}
-                        />
-                      </Grid>
-
-                          <Grid size={6}>
-                        <LocalizationProvider dateAdapter={AdapterDayjs}>
-                          <DatePicker
-                            slotProps={{
-                              textField: {
-                                size: 'small',
-                                sx: {
-                                  '& .MuiInputBase-root': {
-                                    height: '40px',
-                                  },
-                                  '& .MuiInputLabel-root': {
-                                    lineHeight: '1.43em',
-                                  },
+                    <Grid size={{ xs: 6, md: 4 }}>
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                          disabled={cuDan.length == 0}
+                          slotProps={{
+                            textField: {
+                              size: 'small',
+                              sx: {
+                                '& .MuiInputBase-root': {
+                                  height: '40px',
+                                },
+                                '& .MuiInputLabel-root': {
+                                  lineHeight: '1.43em',
                                 },
                               },
-                            }}
-                            label="Ngày chụp báo cáo"
-                            format="DD-MM-YYYY"
-                            value={
-                              formData.ngay_chup_bao_cao ? dayjs(formData.ngay_chup_bao_cao) : null
-                            }
-                            onChange={(newvalue) => {
-                              setFormData({
-                                ...formData,
-                                ngay_chup_bao_cao:
-                                  newvalue != null ? newvalue.format('YYYY-MM-DD') : null,
-                              });
-                            }}
-                          />
-                        </LocalizationProvider>
-                      </Grid>
-
-                      
-                      <Grid size={6}>
-                        <input
-                          type="file"
-                          ref={fileInputRef}
-                          style={{ display: 'none' }}
-                          accept="image/*"
-                          multiple
-                          onChange={handleFileChange}
+                            },
+                          }}
+                          label="Ngày chụp"
+                          format="DD-MM-YYYY"
+                          value={
+                            formData.ngay_chup_bao_cao ? dayjs(formData.ngay_chup_bao_cao) : null
+                          }
+                          onChange={(newvalue) => {
+                            setFormData({
+                              ...formData,
+                              ngay_chup_bao_cao:
+                                newvalue != null ? newvalue.format('YYYY-MM-DD') : null,
+                            });
+                          }}
                         />
-
-                        <Button variant="contained" fullWidth onClick={handleButtonClick}>
-                          Tải ảnh lên
-                        </Button>
-                      </Grid>
-
-                   
-
-                      <Stack sx={{ width: '100%' }} gap={1}>
-                        {formData.anh_bao_cao &&
-                          Array.from(formData.anh_bao_cao).map((file: any, index: number) => (
-                            <ItemImage
-                              key={index}
-                              file={file}
-                              onDelete={() => handleRemoveImage(index)}
-                            />
-                          ))}
-                      </Stack>
+                      </LocalizationProvider>
                     </Grid>
+
+                    <Grid size={{ xs: 6, md: 4 }}>
+                      <FormControl fullWidth sx={{}}>
+                        <InputLabel id="role-select-label"> Loại báo cáo</InputLabel>
+                        <Select
+                          disabled={cuDan.length == 0}
+                          variant="outlined"
+                          size="small"
+                          required
+                          labelId="role-select-label"
+                          id="gioi_tinh-select"
+                          name="loai_bao_cao"
+                          value={formData.loai_bao_cao}
+                          defaultValue="Hằng ngày"
+                          label="Loại báo cáo"
+                          onChange={(e) => {
+                            setFormData({
+                              ...formData,
+                              loai_bao_cao: e.target.value as
+                                | 'Hằng ngày'
+                                | 'Hằng tuần'
+                                | 'Hằng tháng',
+                            });
+                          }}
+                        >
+                          {statusBaoCao.map((value, i) => (
+                            <MenuItem key={value + i} value={value}>
+                              {value}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                    </Grid>
+
+                    <Grid size={12}>
+                      <TextField
+                        disabled={cuDan.length == 0}
+                        label="Tình trạng sức khỏe"
+                        name="tinh_trang_suc_khoe"
+                        value={formData.tinh_trang_suc_khoe}
+                        onChange={handleChange}
+                        fullWidth
+                        variant="outlined"
+                        rows={3}
+                        multiline
+                        size="small"
+                        sx={{ mb: 2 }}
+                      />
+                    </Grid>
+
+                    <Stack sx={{ width: '100%' }} gap={1}>
+                      {formData.anh_bao_cao &&
+                        Array.from(formData.anh_bao_cao).map((file: any, index: number) => (
+                          <ItemImage
+                            key={index}
+                            file={file}
+                            onDelete={() => handleRemoveImage(index)}
+                          />
+                        ))}
+                    </Stack>
                   </Grid>
                 </DialogContentText>
               </DialogContent>
@@ -308,7 +318,7 @@ export default function CreateBaoCaoForm({
                 >
                   Đóng
                 </Button>
-                <Button onClick={handleCreate} color="primary" variant='contained'>
+                <Button onClick={handleCreate} color="primary" variant="contained">
                   Tạo
                 </Button>
               </DialogActions>

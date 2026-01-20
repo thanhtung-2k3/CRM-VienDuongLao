@@ -71,7 +71,6 @@ export default function Step1({
             format="DD-MM-YYYY"
             value={formData_cuDan.ngay_sinh ? dayjs(formData_cuDan.ngay_sinh) : null}
             onChange={(newvalue) => {
-              console.log('Selected date:', newvalue?.format('YYYY-MM-DD'));
               setFormData_cuDan({
                 ...formData_cuDan,
                 ngay_sinh: newvalue != null ? newvalue.format('YYYY-MM-DD') : null,

@@ -95,7 +95,13 @@ type Props = {
   reload?: () => void;
 };
 
-export default function DetailFormNguoiThan({ item, loading, open, openForm, reload = () => {} }: Props) {
+export default function DetailFormNguoiThan({
+  item,
+  loading,
+  open,
+  openForm,
+  reload = () => {},
+}: Props) {
   const [formData_nguoiThan, setFormData_nguoiThan] = useState<updateNguoiThan>({});
   const [cudan, setCudan] = useState<responseCuDan[]>([]);
   const [data, setData] = useState<responseNguoiThan>(item);
@@ -272,21 +278,6 @@ export default function DetailFormNguoiThan({ item, loading, open, openForm, rel
             </Grid>
           </Grid>
         </DialogContent>
-        {/* 
-      <DialogTitle display="flex" justifyContent="space-between">
-        <Box>Thông tin cư dân đã giúp đỡ</Box>
-      </DialogTitle>
-      <DialogContent style={{ overflow: 'hidden', width: '100%' }}>
-        <Table>
-          <HeaderTable />
-          <TableBody>
-          {data.ma_cu_dan.map((value, index) => (
-            <ItemCuDan id={value.id} key={index} />
-          ))}
-          </TableBody>
-
-        </Table>
-      </DialogContent> */}
 
         <DialogActions sx={{ padding: 2 }}>
           <Button

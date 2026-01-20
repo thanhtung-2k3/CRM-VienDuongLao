@@ -36,8 +36,9 @@ import {
 } from '../../models/lichSuThanhToan.model';
 import { colorPhuongThuc } from '../../configs/color';
 import { Label, type LabelColor } from '../../components/label';
-import { icon } from '../../layouts/nav-config-dashboard';
-import { KyThanhToanPopover } from '../../components/menu/KyThanhToan.menu';
+import { KyThanhToanItem_Menu, KyThanhToanPopover } from '../../components/menu/KyThanhToan.menu';
+import useDebounce from '../../hook/custom/useDebounce';
+import { fGetAllMonth, fGetAllYear } from '../../utils/format-time';
 
 interface StatCardProps {
   icon: React.ElementType;
@@ -48,48 +49,22 @@ interface StatCardProps {
   sx?: SxProps<Theme>;
 }
 
-const StatCard = ({ icon: Icon, title, value, subTitle, color, sx }: StatCardProps) => (
-  <Paper
-    elevation={0}
-    sx={{
-      p: 2,
-      borderRadius: 3,
-      border: '1px solid #f0f0f0',
-      height: '100%',
-      minHeight: 120,
-      ...sx,
-    }}
-  >
-    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1, alignItems: 'center' }}>
-      <Avatar sx={{ bgcolor: `${color}15`, color }}>
-        <Icon fontSize="small" />
-      </Avatar>
-      <Typography
-        variant="caption"
-        sx={{ color, fontWeight: 'bold', bgcolor: `${color}10`, px: 1, borderRadius: 1 }}
-      >
-        {subTitle}
-      </Typography>
-    </Box>
-    <Typography variant="body2" sx={{ color }} gutterBottom>
-      {title}
-    </Typography>
-    <Typography variant="h5" sx={{ fontWeight: 700, color }}>
-      {value}
-    </Typography>
-  </Paper>
-);
-
 export default function HoaDonPage() {
   const [kyDongPhi, setKyDongPhi] = useState<responseKyDongPhi[]>([]);
   const [ThongKe, setThongKe] = useState<responseKyDongPhiThongKe>(kyDongPhiModel.statistics);
-  const fecthData = () =>
-    KyDongPhiApi.getAll('', 'all', 'all').then((res) => {
+  const [filterData, setFilterData] = useState({
+    name: '',
+    month: dayjs().month(),
+    year: dayjs().year(),
+  });
+  const filterDataDebounce = useDebounce(filterData.name, 1000);
+  const fecthData = (name: string = '', month: number | string = '', year: number | string = '') =>
+    KyDongPhiApi.getFilter(name, month, year).then((res) => {
       setKyDongPhi(res.success ? res.data : []);
     });
   useEffect(() => {
     if (kyDongPhi.length === 0) {
-      fecthData();
+      fecthData(String(filterDataDebounce), filterData.month + 1, filterData.year);
     }
     KyDongPhiApi.getStatistics().then((res) => {
       if (res.success) {
@@ -97,6 +72,13 @@ export default function HoaDonPage() {
       }
     });
   }, []);
+
+  useEffect(() => {
+    if (filterData || filterDataDebounce) {
+      fecthData(String(filterDataDebounce), filterData.month + 1, filterData.year);
+    }
+  }, [filterData, filterDataDebounce]);
+
   return (
     <Box sx={{ bgcolor: '#f8f9fa', minHeight: '100vh', px: 6 }}>
       <Paper sx={{ p: 3, borderRadius: 4, border: '1px solid #f0f0f0' }} elevation={0}>
@@ -154,12 +136,31 @@ export default function HoaDonPage() {
                 ),
               }}
               sx={{ width: 250, '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
+              onChange={(e) => setFilterData((pre) => ({ ...pre, name: e.target.value }))}
             />
-            <Select size="small" value="12" sx={{ borderRadius: 3, minWidth: 120 }}>
-              <MenuItem value="12">Tháng 12</MenuItem>
+            <Select
+              size="small"
+              value={filterData.month}
+              sx={{ borderRadius: 3, minWidth: 120 }}
+              onChange={(e) => setFilterData((pre) => ({ ...pre, month: e.target.value }))}
+            >
+              {fGetAllMonth.map((value, i) => (
+                <MenuItem key={value + i} value={value}>
+                  Tháng {value + 1}
+                </MenuItem>
+              ))}
             </Select>
-            <Select size="small" value="2025" sx={{ borderRadius: 3, minWidth: 100 }}>
-              <MenuItem value="2025">2025</MenuItem>
+            <Select
+              size="small"
+              value={filterData.year}
+              sx={{ borderRadius: 3, minWidth: 100 }}
+              onChange={(e) => setFilterData((pre) => ({ ...pre, year: e.target.value }))}
+            >
+              {fGetAllYear({}).map((value, i) => (
+                <MenuItem key={value + i} value={value}>
+                  {value}
+                </MenuItem>
+              ))}
             </Select>
 
             <KyThanhToanPopover />
@@ -265,6 +266,38 @@ export default function HoaDonPage() {
   );
 }
 
+const StatCard = ({ icon: Icon, title, value, subTitle, color, sx }: StatCardProps) => (
+  <Paper
+    elevation={0}
+    sx={{
+      p: 2,
+      borderRadius: 3,
+      border: '1px solid #f0f0f0',
+      height: '100%',
+      minHeight: 120,
+      ...sx,
+    }}
+  >
+    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1, alignItems: 'center' }}>
+      <Avatar sx={{ bgcolor: `${color}15`, color }}>
+        <Icon fontSize="small" />
+      </Avatar>
+      <Typography
+        variant="caption"
+        sx={{ color, fontWeight: 'bold', bgcolor: `${color}10`, px: 1, borderRadius: 1 }}
+      >
+        {subTitle}
+      </Typography>
+    </Box>
+    <Typography variant="body2" sx={{ color }} gutterBottom>
+      {title}
+    </Typography>
+    <Typography variant="h5" sx={{ fontWeight: 700, color }}>
+      {value}
+    </Typography>
+  </Paper>
+);
+
 const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
   const [showDetail, setShowDetail] = useState<boolean>(false);
   const toggleShowDetail = useCallback(() => setShowDetail((pre) => !pre), [setShowDetail]);
@@ -272,15 +305,15 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
   return (
     <>
       <TableRow
-        onClick={toggleShowDetail}
         sx={{
           borderBottom: '1px solid #f0f0f0',
+          cursor: 'pointer',
           '&:hover': {
-            bgcolor: '#9e9e9e',
+            bgcolor: '#eaeaeaea',
           },
         }}
       >
-        <TableCell>
+        <TableCell onClick={toggleShowDetail}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Box>
               <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
@@ -289,36 +322,26 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
             </Box>
           </Box>
         </TableCell>
-        <TableCell>
+        <TableCell onClick={toggleShowDetail}>
           {kyDongPhi.thang} - {kyDongPhi.nam}
         </TableCell>
-        <TableCell sx={{ fontWeight: 700 }}>{fNumber(kyDongPhi.so_tien_can_dong)} Vnd</TableCell>
-        <TableCell sx={{ color: 'text.secondary' }}>
+        <TableCell onClick={toggleShowDetail} sx={{ fontWeight: 700 }}>
+          {fNumber(kyDongPhi.so_tien_can_dong)} Vnd
+        </TableCell>
+        <TableCell onClick={toggleShowDetail} sx={{ color: 'text.secondary' }}>
           {dayjs(kyDongPhi.tao_ngay).format('DD/MM/YYYY')}
         </TableCell>
-        <TableCell>
+        <TableCell onClick={toggleShowDetail}>
           <Label color={kyDongPhi.trang_thai === 'Đã thanh toán' ? 'success' : 'error'}>
             {kyDongPhi.trang_thai}
           </Label>
         </TableCell>
 
-        <TableCell align="right">
-          {/* <Button
-            variant="outlined"
-            size="small"
-            sx={{ minWidth: 0, p: 0.5, borderColor: '#eee' }}
-            onClick={toggleShowDetail}
-          >
-            Thanh toán
-          </Button> */}
-          <Button
-            variant="outlined"
-            size="small"
-            sx={{ minWidth: 0, p: 0.5, borderColor: '#eee' }}
-            onClick={toggleShowDetail}
-          >
-            {icon('ic_show', '#637381', 22)}
-          </Button>
+        <TableCell
+          align="right"
+          sx={{ display: 'flex', alignItems: 'center', justifyContent: 'right' }}
+        >
+          <KyThanhToanItem_Menu />
         </TableCell>
       </TableRow>
       <ChiTietLichSuThanhToan show={showDetail} item={kyDongPhi} setShowDetail={setShowDetail} />
@@ -339,34 +362,39 @@ const ChiTietLichSuThanhToan = ({
     lichSuTHnahToanModel.init
   );
   useEffect(() => {
-    if (show && item.ma_lich_su_thanh_toan.length > 0) {
+    if (
+      show &&
+      item.ma_lich_su_thanh_toan.length > 0 &&
+      lichSuThanhToan.id != item.ma_lich_su_thanh_toan[0].id
+    ) {
       LichSuThanhToanApi.getId(item.ma_lich_su_thanh_toan[0].id).then((res) => {
         setLichSuThanhToan(res.success ? res.data : lichSuTHnahToanModel.init);
       });
     }
   }, [show, item.id]);
+
   return (
     <TableRow>
       <TableCell sx={{ p: 0, borderBottom: show ? '1px solid #f0f0f0' : 'none' }} colSpan={7}>
         <Collapse in={show} timeout="auto" unmountOnExit>
           <Box sx={{ p: 0, bgcolor: '#f5f5f5', borderRadius: 0, fontWeight: 600 }}>
-            <Table>
-              <TableHead>
-                <TableRow
-                  sx={{
-                    backgroundColor: '#e0e0e0',
-                    '& th': { fontWeight: 700, color: '#333' },
-                  }}
-                >
-                  <TableCell sx={{ fontWeight: 700 }}>Mã giao dịch</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Phương thức</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Ngày thanh toán</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Số tiền</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Ghi chú</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {item.ma_lich_su_thanh_toan.length ? (
+            {item.ma_lich_su_thanh_toan.length ? (
+              <Table>
+                <TableHead>
+                  <TableRow
+                    sx={{
+                      backgroundColor: '#e0e0e0',
+                      '& th': { fontWeight: 700, color: '#333' },
+                    }}
+                  >
+                    <TableCell sx={{ fontWeight: 700 }}>Mã giao dịch</TableCell>
+                    <TableCell sx={{ fontWeight: 700 }}>Phương thức</TableCell>
+                    <TableCell sx={{ fontWeight: 700 }}>Ngày thanh toán</TableCell>
+                    <TableCell sx={{ fontWeight: 700 }}>Số tiền</TableCell>
+                    <TableCell sx={{ fontWeight: 700 }}>Ghi chú</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
                   <TableRow>
                     <TableCell>{lichSuThanhToan.ma_lich_su_thanh_toan}</TableCell>
                     <TableCell>
@@ -383,17 +411,18 @@ const ChiTietLichSuThanhToan = ({
                     </TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>{lichSuThanhToan.ghi_chu}</TableCell>
                   </TableRow>
-                ) : (
-                  <TableRow>
-                    <TableCell colSpan={5} align="center" sx={{ py: 3 }}>
-                      <Box sx={{ fontSize: '15px', fontWeight: 600 }}>
-                        Chưa có lịch sử thanh toán
-                      </Box>
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
+                </TableBody>
+              </Table>
+            ) : (
+              <Box
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                sx={{ fontSize: '15px', padding: 3, fontWeight: 600 }}
+              >
+                Chưa có lịch sử thanh toán
+              </Box>
+            )}
           </Box>
         </Collapse>
       </TableCell>
