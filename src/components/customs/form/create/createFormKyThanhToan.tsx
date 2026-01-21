@@ -7,22 +7,20 @@ import {
   DialogTitle,
   FormControl,
   Grid,
-  InputLabel,
+  MenuItem,
   Select,
   Switch,
   TextField,
   Typography,
 } from '@mui/material';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { type FormEvent, useCallback, useState } from 'react';
 import { type responseCuDan } from '../../../../models/cudan.model';
 import DialogFindTableCuDan from '../dialogFindTableCuDan';
 import { KyDongPhiApi } from '../../../../apis/kyDongPhiApi.api';
 import { type createAllKyDongPhi, type createKyDongPhi } from '../../../../models/kyDongPhi.model';
 import { toastMessage } from '../../toast/toast';
-import dayjs, { type Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
+import { fGetAllMonth, fGetAllYear } from '../../../../utils/format-time';
 
 type Props = {
   open: boolean;
@@ -33,7 +31,7 @@ type Props = {
 export default function CreateFormKyThanhToan({ open, handleClose, reload = () => {} }: Props) {
   const [togoForm, setTogoForm] = useState(false);
   const [currentCuDan, setCurrentCuDan] = useState<responseCuDan[]>([]);
-  const [selectDay, setSelectDay] = useState<Dayjs | string | null>(null);
+  const [selectDay, setSelectDay] = useState({ month: dayjs().month(), year: dayjs().year() });
 
   const [dialogFindCuDan, setDialogFindCuDan] = useState({
     state: false,
@@ -49,37 +47,41 @@ export default function CreateFormKyThanhToan({ open, handleClose, reload = () =
     []
   );
 
+  const Close = useCallback(() => {
+    handleClose();
+    setCurrentCuDan([]);
+    setTogoForm(false);
+    setSelectDay({ month: dayjs().month(), year: dayjs().year() });
+  }, [handleClose]);
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (selectDay) {
       const result = togoForm
         ? KyDongPhiApi.create({
             thang:
-              'T' +
-              (dayjs(selectDay).month() + 1 < 10
-                ? `0${dayjs(selectDay).month() + 1}`
-                : dayjs(selectDay).month() + 1),
-            nam: dayjs(selectDay).year(),
+              'T' + (selectDay.month + 1 < 10 ? `0${selectDay.month + 1}` : selectDay.month + 1),
+            nam: selectDay.year,
             ma_cu_dan: currentCuDan[0].ma_cu_dan,
           } as createKyDongPhi)
         : KyDongPhiApi.createAll({
-            thang: dayjs(selectDay).month() + 1,
-            nam: dayjs(selectDay).year(),
+            thang:
+              'T' + (selectDay.month + 1 < 10 ? `0${selectDay.month + 1}` : selectDay.month + 1),
+            nam: selectDay.year,
           } as createAllKyDongPhi);
 
       result.then((res) => {
         if (res.success) {
           toastMessage({ type: 'success', message: res.message });
+          reload();
+          Close();
         } else {
           toastMessage({ type: 'error', message: res.message });
         }
       });
     }
   };
-
-  const Close = useCallback(() => {
-    handleClose();
-  }, [handleClose]);
 
   return (
     <Dialog open={open} onClose={Close} fullWidth maxWidth="sm">
@@ -96,36 +98,83 @@ export default function CreateFormKyThanhToan({ open, handleClose, reload = () =
               </Typography>
             </Grid>
             <Grid size={8}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Typography variant="body2">Tất cả</Typography>
-                <Switch value={togoForm} onChange={(e) => setTogoForm(e.target.checked)} />
-                <Typography variant="body2">Cá nhân</Typography>
-              </Box>
+              <FormControl fullWidth>
+                <Select
+                  variant="outlined"
+                  size="small"
+                  labelId="role-select-label"
+                  name="doiTuong"
+                  defaultValue="Tất cả"
+                  onChange={(e) => setTogoForm(e.target.value == 'Tất cả' ? false : true)}
+                >
+                  {['Tất cả', 'Cá nhân'].map((value, i) => (
+                    <MenuItem key={i} value={value}>
+                      {value}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
             </Grid>
 
             <Grid size={4}>
               <Typography variant="body1" fontWeight="500">
-                Ngày tạo:
+                Chọn tháng/năm:
               </Typography>
             </Grid>
             <Grid size={8}>
-              {/* <Box>
-                <FormControl fullWidth sx={{}}>
-  
+              <Box display="flex" gap={2}>
+                <FormControl fullWidth>
+                  <Select
+                    label="Tháng"
+                    title="Tháng"
+                    variant="outlined"
+                    size="small"
+                    name="thang"
+                    className="SelectThang"
+                    defaultValue={dayjs().month()}
+                    onChange={(e) => setSelectDay((pre) => ({ ...pre, month: e.target.value }))}
+                    MenuProps={{
+                      PaperProps: {
+                        sx: {
+                          maxHeight: 250,
+                        },
+                      },
+                    }}
+                  >
+                    {fGetAllMonth.map((value, i) => (
+                      <MenuItem key={i} value={value}>
+                        {value + 1}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+
+                <FormControl fullWidth>
                   <Select
                     variant="outlined"
                     size="small"
-                    labelId="role-select-label"
-                    id="gioi_tinh-select"
-                    name="Tháng"
-                    defaultValue="Nam"
-                    // disabled={isProcessingId}
-                    label="Giới tính"
+                    label="Năm"
+                    name="nam"
+                    defaultValue={dayjs().year()}
+                    onChange={(e) => setSelectDay((pre) => ({ ...pre, year: e.target.value }))}
+                    MenuProps={{
+                      PaperProps: {
+                        sx: {
+                          maxHeight: 250,
+                        },
+                      },
+                    }}
                   >
-                   {}
+                    {fGetAllYear({ startYear: 2020, endYear: dayjs().year() + 1 }).map(
+                      (value, i) => (
+                        <MenuItem key={i} value={value}>
+                          {value}
+                        </MenuItem>
+                      )
+                    )}
                   </Select>
                 </FormControl>
-              </Box> */}
+              </Box>
             </Grid>
 
             {togoForm && (

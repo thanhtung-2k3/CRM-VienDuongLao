@@ -8,7 +8,7 @@ import Alert from '@mui/material/Alert';
 
 import { RouterLink } from '../../routes/components';
 
-import { Logo } from '../../components/logo';
+import { Logo, WebLogo } from '../../components/logo';
 
 import { AuthContent } from './content';
 import { MainSection } from '../core/main-section';
@@ -50,10 +50,8 @@ export function AuthLayout({
         </Alert>
       ),
       leftArea: (
-        <>
-          {/** @slot Logo */}
-          <Logo />
-        </>
+
+          <WebLogo size={150} />
       ),
       rightArea: (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 } }}>

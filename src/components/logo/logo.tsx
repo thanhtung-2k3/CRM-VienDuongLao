@@ -9,12 +9,26 @@ import { styled, useTheme } from '@mui/material/styles';
 import { RouterLink } from '../../routes/components';
 
 import { logoClasses } from './classes';
+import { Box } from '@mui/material';
+import { useRouter } from '../../routes/hooks';
 
 // ----------------------------------------------------------------------
 
 export type LogoProps = LinkProps & {
   isSingle?: boolean;
   disabled?: boolean;
+};
+
+export const WebLogo = ({ size = 100 }: { size: number }) =>{ 
+  const navigate = useRouter()
+  return(
+  <Box display="flex" alignItems="center" justifyContent="center" >
+    <img width={size} src="/assets/images/logo-web.png" onClick={()=>navigate.replace('/')}/>
+  </Box>
+);}
+
+export const TabLogo = () => {
+  <img  src="/assets/images/logo-tab.png"/>
 };
 
 export function Logo({

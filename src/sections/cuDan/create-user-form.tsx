@@ -261,7 +261,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
           >
             Hủy
           </Button>
-          <Button type="submit" color="primary" variant="outlined">
+          <Button type="submit" color="primary" variant="contained">
             Tạo
           </Button>
         </DialogActions>

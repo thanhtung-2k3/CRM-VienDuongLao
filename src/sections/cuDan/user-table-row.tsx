@@ -166,7 +166,7 @@ export const UserTableRow = memo(function UserTableRow({
         <DetailFormCuDan open={openDetail.state} item={row} openForm={handleCloseDetail} reload={reload} />
         <DeleteConfirmationDialog
           onClose={handleCloseDelete}
-          onConfirm={() => {
+          onConfirm={() => { 
             handleCloseDelete();
             handleRemove();
           }}

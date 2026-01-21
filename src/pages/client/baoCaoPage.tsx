@@ -15,7 +15,6 @@ import {
   Stack,
   styled,
   AvatarGroup,
-  Avatar,
 } from '@mui/material';
 import {
   VisibilityOutlined,
@@ -32,15 +31,6 @@ import dayjs from 'dayjs';
 
 type ReportType = 'Hằng ngày' | 'Hằng tuần' | 'Hằng tháng';
 
-interface HealthReport {
-  id: string;
-  residentCode: string;
-  scanDate: string;
-  type: ReportType;
-  diagnosis: string;
-  imageUrl?: string;
-  createdAt: string;
-}
 
 const StyledTableCell = styled(TableCell)({
   fontWeight: 600,
@@ -99,9 +89,9 @@ const HealthReportTable = () => {
         spacing={2}
         sx={{ mb: 4 }}
       >
-        <Box>
-          <Typography variant="h5" fontWeight={800} sx={{ color: '#1a3353' }}>
-            Báo cáo Hình ảnh Sức khỏe
+        <Box width="100%">
+          <Typography variant="h5" sx={{ color: '#1a3353' }}>
+            Báo cáo hình ảnh sức khỏe
           </Typography>
           <Typography variant="body2" color="text.secondary">
             Danh sách kết quả cận lâm sàng và chứng từ y tế.

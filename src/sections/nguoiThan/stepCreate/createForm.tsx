@@ -188,7 +188,8 @@ export default function CreateForm({ open, handleClose, reload }: Prop) {
             handleClose();
             clearData();
           }}
-          color="inherit"
+          color="error"
+          variant='outlined'
         >
           Hủy
         </Button>

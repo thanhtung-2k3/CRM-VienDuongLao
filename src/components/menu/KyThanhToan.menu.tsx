@@ -9,11 +9,14 @@ import { Box, Button, MenuItem, menuItemClasses } from '@mui/material';
 import { icon } from '../../layouts/nav-config-dashboard';
 import { Iconify } from '../iconify';
 import CreateFormKyThanhToan from '../customs/form/create/createFormKyThanhToan';
-import { kyDongPhiModel } from '../../models/kyDongPhi.model';
+import DeleteConfirmationDialog from '../customs/form/deleteForm';
+import { type responseKyDongPhi } from '../../models/kyDongPhi.model';
+import { KyDongPhiApi } from '../../apis/kyDongPhiApi.api';
+import { toastMessage } from '../customs/toast/toast';
 
-export function KyThanhToanPopover() {
-    const [openCreate, setOpenCreate] = useState({ open: false, item:'', loading: false });
-  
+export function KyThanhToanPopover({ reload = () => {} }: { reload?: () => void }) {
+  const [openCreate, setOpenCreate] = useState({ open: false, item: '', loading: false });
+
   const router = useRouter();
   const [openPopover, setOpenPopover] = useState<HTMLButtonElement | null>(null);
   const handleOpenPopover = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
@@ -23,17 +26,13 @@ export function KyThanhToanPopover() {
     setOpenPopover(null);
   }, []);
 
-  const handleClickItem = useCallback(
-    (path: string) => {
-      handleClosePopover();
-      router.push(path);
-    },
-    [handleClosePopover, router]
-  );
-
   const data = [
-    { id: 0, title: 'Tạo kỳ thanh toán', openFunc: ()=>setOpenCreate(pre => ({...pre,open:true})) },
-    { id: 1, title: 'Xuất xuất báo cáo',openFunc: ()=>{} },
+    {
+      id: 0,
+      title: 'Tạo kỳ thanh toán',
+      openFunc: () => setOpenCreate((pre) => ({ ...pre, open: true })),
+    },
+    { id: 1, title: 'Xuất xuất báo cáo', openFunc: () => {} },
   ];
 
   return (
@@ -86,33 +85,64 @@ export function KyThanhToanPopover() {
           }}
         >
           {data.map((option) => (
-            <MenuItem key={option.title} onClick={option.openFunc}>{option.title}</MenuItem>
+            <MenuItem key={option.title} onClick={option.openFunc}>
+              {option.title}
+            </MenuItem>
           ))}
         </MenuList>
 
         <Divider sx={{ borderStyle: 'dashed' }} />
       </Popover>
 
-      <CreateFormKyThanhToan open={openCreate.open} handleClose={()=>setOpenCreate((pre)=> ({...pre, open: false}))} />
+      <CreateFormKyThanhToan
+        open={openCreate.open}
+        handleClose={() => setOpenCreate((pre) => ({ ...pre, open: false }))}
+        reload={reload}
+      />
     </>
   );
 }
 
-export function KyThanhToanItem_Menu() {
+export function KyThanhToanItem_Menu({
+  kyDongPhi,
+  reload = () => {},
+}: {
+  kyDongPhi: responseKyDongPhi;
+  reload?: () => void;
+}) {
   const [openPopover, setOpenPopover] = useState<HTMLButtonElement | null>(null);
+  const [loading, setLoading] = useState(false);
   const handleOpenPopover = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     setOpenPopover(event.currentTarget);
   }, []);
-
+  const [openDelete, setOpenDelete] = useState({ state: false, itemName: '', idItem: '' });
+  const handleCloseDelete = useCallback(
+    () => setOpenDelete({ state: false, itemName: '', idItem: '' }),
+    []
+  );
   const handleClosePopover = useCallback(() => {
     setOpenPopover(null);
   }, []);
 
-  const data = [
-    { id: 0, title: 'Thanh toán' },
-    { id: 1, title: 'Sửa' },
-    { id: 2, title: 'Xóa' },
-  ];
+  const handleOpenDelete = useCallback(() => {
+    setOpenDelete({ state: true, itemName: kyDongPhi.ten_cu_dan, idItem: '' });
+  }, [kyDongPhi.ten_cu_dan]);
+
+  const handleRemove = useCallback(() => {
+    setLoading(true);
+    KyDongPhiApi.delete(kyDongPhi.id)
+      .then((res) => {
+        if (res.success) {
+          toastMessage({ type: 'success', message: res.message });
+          reload();
+        } else {
+          toastMessage({ type: 'error', message: res.message });
+        }
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [kyDongPhi.id]);
 
   return (
     <>
@@ -128,9 +158,9 @@ export function KyThanhToanItem_Menu() {
           mr: 1,
           alignItems: 'center',
           justifyContent: 'center',
-          '&:hover': {
-            bgcolor: '#000',
-          },
+          // '&:hover': {
+          //   bgcolor: '#000',
+          // },
         }}
       >
         {icon('ic_menu', '#637381', 22)}
@@ -163,20 +193,13 @@ export function KyThanhToanItem_Menu() {
             <Iconify icon="solar:pen-bold" />
             Thanh toán
           </MenuItem>
-          <MenuItem>
-            <Iconify icon="solar:pen-bold" />
-            Sửa
-          </MenuItem>
-          <MenuItem
-            // onClick={handleOpenDelete}
-            sx={{ color: 'error.main' }}
-          >
+          <MenuItem onClick={handleOpenDelete} sx={{ color: 'error.main' }}>
             <Iconify icon="solar:trash-bin-trash-bold" />
             Xóa
           </MenuItem>
         </MenuList>
 
-        {/* <DeleteConfirmationDialog
+        <DeleteConfirmationDialog
           onClose={handleCloseDelete}
           onConfirm={() => {
             handleCloseDelete();
@@ -185,7 +208,7 @@ export function KyThanhToanItem_Menu() {
           open={openDelete.state}
           itemName={openDelete.itemName}
           loading={loading}
-        /> */}
+        />
       </Popover>
     </>
   );

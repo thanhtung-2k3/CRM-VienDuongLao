@@ -40,7 +40,7 @@ const ResidentProfile = () => {
   return (
     <Box
       sx={{
-        bgcolor: '#f5f7f9',
+        // bgcolor: '#f5f7f9',
         minHeight: stateLogin.user.ma_cu_dan.length <= 0 ? '40vh' : '100vh',
         py: 4,
       }}
@@ -189,7 +189,7 @@ const ResidentProfile = () => {
                       Cập nhật: 10:00 AM Hôm nay
                     </Typography>
                   </Stack>
-                  <Grid container spacing={2}>
+                  <Grid container spacing={2} justifyContent='center'>
                     <Grid>
                       <Box sx={{ p: 2, border: '1px solid #ffebee', borderRadius: 2 }}>
                         <Typography variant="caption" color="error">

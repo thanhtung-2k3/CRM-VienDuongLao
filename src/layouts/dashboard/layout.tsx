@@ -15,19 +15,16 @@ import { _account } from '../nav-config-account';
 import { dashboardLayoutVars } from './css-vars';
 import { navData, navDataUser } from '../nav-config-dashboard';
 import { MainSection } from '../core/main-section';
-import { Searchbar } from '../components/searchbar';
 import { _workspaces } from '../nav-config-workspace';
 import { MenuButton } from '../components/menu-button';
 import { HeaderSection } from '../core/header-section';
 import { LayoutSection } from '../core/layout-section';
-import { AccountPopover } from '../components/account-popover';
-import { LanguagePopover } from '../components/language-popover';
 import { NotificationsPopover } from '../components/notifications-popover';
 
 import type { MainSectionProps } from '../core/main-section';
 import type { HeaderSectionProps } from '../core/header-section';
 import type { LayoutSectionProps } from '../core/layout-section';
-import { useDispatch, useSelector } from 'react-redux';
+import {  useSelector } from 'react-redux';
 import type { RootState } from '../../hook/redux/store';
 
 // ----------------------------------------------------------------------
@@ -61,8 +58,6 @@ export function DashboardLayout({
       },
     };
 
-     
-
     const headerSlots: HeaderSectionProps['slots'] = {
       topArea: (
         <Alert severity="info" sx={{ display: 'none', borderRadius: 0 }}>
@@ -76,16 +71,13 @@ export function DashboardLayout({
             onClick={onOpen}
             sx={{ mr: 1, ml: -1, [theme.breakpoints.up(layoutQuery)]: { display: 'none' } }}
           />
+
           <NavMobile data={stateLogin.user.role == "Admin" ? navData : navDataUser} open={open} onClose={onClose} workspaces={_workspaces} />
         </>
       ),
       rightArea: (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0, sm: 0.75 } }}>
-          {/* <Searchbar /> */}
-          {/* <LanguagePopover data={_langs} /> */}
           <NotificationsPopover data={_notifications} />
-
-          {/* <AccountPopover data={_account} /> */}
         </Box>
       ),
     };

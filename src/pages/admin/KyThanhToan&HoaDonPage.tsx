@@ -57,27 +57,30 @@ export default function HoaDonPage() {
     month: dayjs().month(),
     year: dayjs().year(),
   });
-  const filterDataDebounce = useDebounce(filterData.name, 1000);
+  const filterDataDebounce = useDebounce(filterData.name, 800);
   const fecthData = (name: string = '', month: number | string = '', year: number | string = '') =>
     KyDongPhiApi.getFilter(name, month, year).then((res) => {
       setKyDongPhi(res.success ? res.data : []);
     });
-  useEffect(() => {
-    if (kyDongPhi.length === 0) {
-      fecthData(String(filterDataDebounce), filterData.month + 1, filterData.year);
-    }
-    KyDongPhiApi.getStatistics().then((res) => {
+
+  const fecthStatistics = (month: number | string = '', year: number | string = '') =>
+    KyDongPhiApi.getStatistics(month, year).then((res) => {
       if (res.success) {
         setThongKe(res.data);
       }
     });
+
+  useEffect(() => {
+    Promise.all([
+      fecthStatistics(filterData.month + 1, filterData.year),
+      fecthData(String(filterDataDebounce), filterData.month + 1, filterData.year),
+    ]);
   }, []);
 
   useEffect(() => {
-    if (filterData || filterDataDebounce) {
-      fecthData(String(filterDataDebounce), filterData.month + 1, filterData.year);
-    }
-  }, [filterData, filterDataDebounce]);
+    fecthStatistics(filterData.month + 1, filterData.year);
+    fecthData(String(filterDataDebounce), filterData.month + 1, filterData.year);
+  }, [filterData.month, filterData.year, filterDataDebounce]);
 
   return (
     <Box sx={{ bgcolor: '#f8f9fa', minHeight: '100vh', px: 6 }}>
@@ -86,131 +89,156 @@ export default function HoaDonPage() {
           mb={1}
           sx={{ display: 'flex', gap: 1, alignItems: 'center', justifyContent: 'space-between' }}
         >
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              mb: 3,
-              flexWrap: 'wrap',
-              gap: 2,
-            }}
-          >
-            <Box>
-              <Typography
-                variant="h6"
-                sx={{ display: 'flex', alignItems: 'center', fontWeight: 700 }}
-              >
-                <Box
-                  sx={{
-                    bgcolor: '#2e7d32',
-                    color: 'white',
-                    borderRadius: 1,
-                    p: 2,
-                    mr: 1,
-                    display: 'flex',
-                    width: 24,
-                    height: 24,
-                    alignItems: 'center',
-                    justifyContent: 'center',
+          <Grid width="100%" container justifyContent="space-between" size={12}>
+            <Grid sx={{ mb: 2, xs: 12, md: 6 }} justifyContent="center">
+              <Box>
+                <Typography
+                  variant="h6"
+                  sx={{ display: 'flex', alignItems: 'center', fontWeight: 700 }}
+                >
+                  <Box
+                    sx={{
+                      bgcolor: '#2e7d32',
+                      color: 'white',
+                      borderRadius: 1,
+                      p: 2,
+                      mr: 1,
+                      display: 'flex',
+                      width: 24,
+                      height: 24,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    $
+                  </Box>
+                  Lịch sử Hóa đơn & Thanh toán
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Danh sách tổng hợp tất cả giao dịch trong hệ thống
+                </Typography>
+              </Box>
+            </Grid>
+            <Grid sx={{ mb: 2, xs: 12, md: 6 }} justifyContent="center">
+              <Box display="flex" gap={1}>
+                <TextField
+                  size="small"
+                  placeholder="Tìm cư dân..."
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <Search fontSize="small" />
+                      </InputAdornment>
+                    ),
+                  }}
+                  sx={{ width: 250, '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
+                  onChange={(e) => setFilterData((pre) => ({ ...pre, name: e.target.value }))}
+                />
+                <Select
+                  size="small"
+                  value={filterData.month}
+                  sx={{ borderRadius: 3, minWidth: 120 }}
+                  id="thangSelect"
+                  onChange={(e) => setFilterData((pre) => ({ ...pre, month: e.target.value }))}
+                  MenuProps={{
+                    PaperProps: {
+                      sx: {
+                        maxHeight: 250,
+                      },
+                    },
                   }}
                 >
-                  $
-                </Box>
-                Lịch sử Hóa đơn & Thanh toán
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
-                Danh sách tổng hợp tất cả giao dịch trong hệ thống
-              </Typography>
-            </Box>
-          </Box>
-          <Box display="flex" gap={1}>
-            <TextField
-              size="small"
-              placeholder="Tìm cư dân..."
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Search fontSize="small" />
-                  </InputAdornment>
-                ),
-              }}
-              sx={{ width: 250, '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
-              onChange={(e) => setFilterData((pre) => ({ ...pre, name: e.target.value }))}
-            />
-            <Select
-              size="small"
-              value={filterData.month}
-              sx={{ borderRadius: 3, minWidth: 120 }}
-              onChange={(e) => setFilterData((pre) => ({ ...pre, month: e.target.value }))}
-            >
-              {fGetAllMonth.map((value, i) => (
-                <MenuItem key={value + i} value={value}>
-                  Tháng {value + 1}
-                </MenuItem>
-              ))}
-            </Select>
-            <Select
-              size="small"
-              value={filterData.year}
-              sx={{ borderRadius: 3, minWidth: 100 }}
-              onChange={(e) => setFilterData((pre) => ({ ...pre, year: e.target.value }))}
-            >
-              {fGetAllYear({}).map((value, i) => (
-                <MenuItem key={value + i} value={value}>
-                  {value}
-                </MenuItem>
-              ))}
-            </Select>
+                  {fGetAllMonth.map((value, i) => (
+                    <MenuItem key={value + i} value={value}>
+                      Tháng {value + 1}
+                    </MenuItem>
+                  ))}
+                </Select>
+                <Select
+                  size="small"
+                  value={filterData.year}
+                  sx={{ borderRadius: 3, minWidth: 100 }}
+                  onChange={(e) => setFilterData((pre) => ({ ...pre, year: e.target.value }))}
+                >
+                  {fGetAllYear({}).map((value, i) => (
+                    <MenuItem key={value + i} value={value}>
+                      {value}
+                    </MenuItem>
+                  ))}
+                </Select>
 
-            <KyThanhToanPopover />
-          </Box>
+                <KyThanhToanPopover
+                  reload={() =>
+                    fecthData(String(filterDataDebounce), filterData.month + 1, filterData.year)
+                  }
+                />
+              </Box>
+            </Grid>
+          </Grid>
         </Box>
-        <Grid container justifyContent="space-between" sx={{ mb: 3, xs: 12, md: 4 }}>
-          <Grid width="24%">
-            <StatCard
-              sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#2e7d3225' }}
-              icon={TrendingUp}
-              title="Tổng doanh thu tích lũy"
-              value={fNumber(ThongKe?.total_accumulated_revenue || 0) + 'đ'}
-              subTitle="LIFETIME TOTAL"
-              color="#2e7d32"
-            />
-          </Grid>
+        <Box sx={{ flexGrow: 1, mb: 4, width: '100%' }}>
+          <Grid container spacing={3} justifyContent="center">
+            <Grid sx={{ xs: 12, sm: 12, md: 12 }}>
+              <StatCard
+                sx={{
+                  boxShadow: '0px 4px 10px rgba(0,0,0,0.05)',
+                  bgcolor: '#2e7d3208',
+                  height: '100%',
+                }}
+                icon={TrendingUp}
+                title="Tổng doanh thu tích lũy"
+                value={fNumber(ThongKe?.total_accumulated_revenue || 0) + 'đ'}
+                subTitle="LIFETIME TOTAL"
+                color="#2e7d32"
+              />
+            </Grid>
 
-          <Grid width="24%">
-            <StatCard
-              sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#1976d225' }}
-              icon={CalendarToday}
-              title="Doanh thu trong tháng"
-              value={fNumber(ThongKe?.monthly_revenue.toString() || 0) + 'đ'}
-              subTitle="THÁNG 12/2025"
-              color="#1976d2"
-            />
-          </Grid>
+            <Grid sx={{ xs: 12, sm: 6, md: 3 }}>
+              <StatCard
+                sx={{
+                  boxShadow: '0px 4px 10px rgba(0,0,0,0.05)',
+                  bgcolor: '#1976d208',
+                  height: '100%',
+                }}
+                icon={CalendarToday}
+                title={`Doanh thu trong tháng (${filterData.month + 1})`}
+                value={fNumber(ThongKe?.monthly_revenue || 0) + 'đ'}
+                subTitle={`THÁNG ${filterData.month + 1}/${filterData.year}`}
+                color="#1976d2"
+              />
+            </Grid>
 
-          <Grid width="24%">
-            <StatCard
-              sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#ed6c0225' }}
-              icon={AccessTime}
-              title="Số cụ chưa đóng phí (T12)"
-              value={ThongKe?.unpaid_residents_count.toString() || '0'}
-              subTitle="T12"
-              color="#ed6c02"
-            />
-          </Grid>
+            <Grid sx={{ xs: 12, sm: 6, md: 3 }}>
+              <StatCard
+                sx={{
+                  boxShadow: '0px 4px 10px rgba(0,0,0,0.05)',
+                  bgcolor: '#ed6c0208',
+                  height: '100%',
+                }}
+                icon={AccessTime}
+                title="Số cụ chưa đóng phí"
+                value={ThongKe?.unpaid_residents_count?.toString() || '0'}
+                subTitle={`T${filterData.month + 1}`}
+                color="#ed6c02"
+              />
+            </Grid>
 
-          <Grid width="24%">
-            <StatCard
-              sx={{ boxShadow: '5px 5px 5px #00000025', bgcolor: '#00897b25' }}
-              icon={PieChart}
-              title="Trung bình phí / Cụ"
-              value={fNumber(ThongKe?.average_fee_per_resident.toString()) + 'đ'}
-              subTitle=""
-              color="#00897b"
-            />
+            <Grid sx={{ xs: 12, sm: 6, md: 3 }}>
+              <StatCard
+                sx={{
+                  boxShadow: '0px 4px 10px rgba(0,0,0,0.05)',
+                  bgcolor: '#00897b08',
+                  height: '100%',
+                }}
+                icon={PieChart}
+                title="Trung bình phí / Cụ"
+                value={fNumber(ThongKe?.average_fee_per_resident || 0) + 'đ'}
+                subTitle=""
+                color="#00897b"
+              />
+            </Grid>
           </Grid>
-        </Grid>
+        </Box>
 
         <TableContainer>
           <Table>
@@ -228,14 +256,20 @@ export default function HoaDonPage() {
                 <TableCell>TÊN CƯ DÂN</TableCell>
                 <TableCell>KỲ THANH TOÁN</TableCell>
                 <TableCell>SỐ TIỀN</TableCell>
-                <TableCell>NGÀY TẠO</TableCell>
                 <TableCell>TRẠNG THÁI</TableCell>
+                <TableCell>NGÀY TẠO</TableCell>
                 <TableCell align="right">TÙY CHỌN</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {kyDongPhi.map((kyDongPhiItem) => (
-                <KyDongPhi key={kyDongPhiItem.id} kyDongPhi={kyDongPhiItem} />
+                <KyDongPhi
+                  key={kyDongPhiItem.id}
+                  kyDongPhi={kyDongPhiItem}
+                  reload={() =>
+                    fecthData(String(filterDataDebounce), filterData.month + 1, filterData.year)
+                  }
+                />
               ))}
             </TableBody>
           </Table>
@@ -257,7 +291,7 @@ export default function HoaDonPage() {
               TỔNG CỘNG (THEO BỘ LỌC)
             </Typography>
             <Typography variant="h6" sx={{ color: '#004d40', fontWeight: 700 }}>
-              15.000.000 đ
+              {fNumber(kyDongPhi.reduce((acc, curr) => acc + curr.so_tien_can_dong, 0))}đ
             </Typography>
           </Box>
         </Box>
@@ -267,41 +301,59 @@ export default function HoaDonPage() {
 }
 
 const StatCard = ({ icon: Icon, title, value, subTitle, color, sx }: StatCardProps) => (
-  <Paper
-    elevation={0}
+  <Box
     sx={{
       p: 2,
-      borderRadius: 3,
+      borderRadius: 4,
       border: '1px solid #f0f0f0',
       height: '100%',
-      minHeight: 120,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      minHeight: 140,
+      minWidth: 250,
+      boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
       ...sx,
     }}
   >
-    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1, alignItems: 'center' }}>
-      <Avatar sx={{ bgcolor: `${color}15`, color }}>
+    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
+      <Avatar sx={{ bgcolor: `${color}15`, color, width: 40, height: 40 }}>
         <Icon fontSize="small" />
       </Avatar>
       <Typography
         variant="caption"
-        sx={{ color, fontWeight: 'bold', bgcolor: `${color}10`, px: 1, borderRadius: 1 }}
+        sx={{
+          color,
+          fontWeight: 700,
+          bgcolor: `${color}10`,
+          borderRadius: 1,
+        }}
       >
         {subTitle}
       </Typography>
     </Box>
-    <Typography variant="body2" sx={{ color }} gutterBottom>
-      {title}
-    </Typography>
-    <Typography variant="h5" sx={{ fontWeight: 700, color }}>
-      {value}
-    </Typography>
-  </Paper>
+
+    {/* Phần dưới: Tiêu đề và Số liệu */}
+    <Box>
+      <Typography variant="body2" sx={{ color, opacity: 0.8, mb: 0.5, fontWeight: 500 }}>
+        {title}
+      </Typography>
+      <Typography variant="h5" sx={{ fontWeight: 800, color }}>
+        {value}
+      </Typography>
+    </Box>
+  </Box>
 );
 
-const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
+const KyDongPhi = ({
+  kyDongPhi,
+  reload = () => {},
+}: {
+  kyDongPhi: responseKyDongPhi;
+  reload?: () => void;
+}) => {
   const [showDetail, setShowDetail] = useState<boolean>(false);
   const toggleShowDetail = useCallback(() => setShowDetail((pre) => !pre), [setShowDetail]);
-
   return (
     <>
       <TableRow
@@ -314,7 +366,15 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
         }}
       >
         <TableCell onClick={toggleShowDetail}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.5,
+              width: 150,
+              overflow: 'inherit',
+            }}
+          >
             <Box>
               <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                 {kyDongPhi.ten_cu_dan || ''}
@@ -328,20 +388,20 @@ const KyDongPhi = ({ kyDongPhi }: { kyDongPhi: responseKyDongPhi }) => {
         <TableCell onClick={toggleShowDetail} sx={{ fontWeight: 700 }}>
           {fNumber(kyDongPhi.so_tien_can_dong)} Vnd
         </TableCell>
-        <TableCell onClick={toggleShowDetail} sx={{ color: 'text.secondary' }}>
-          {dayjs(kyDongPhi.tao_ngay).format('DD/MM/YYYY')}
-        </TableCell>
-        <TableCell onClick={toggleShowDetail}>
+        <TableCell onClick={toggleShowDetail} width={150}>
           <Label color={kyDongPhi.trang_thai === 'Đã thanh toán' ? 'success' : 'error'}>
             {kyDongPhi.trang_thai}
           </Label>
+        </TableCell>
+        <TableCell onClick={toggleShowDetail} sx={{ color: 'text.secondary' }}>
+          {dayjs(kyDongPhi.tao_ngay).format('DD/MM/YYYY')}
         </TableCell>
 
         <TableCell
           align="right"
           sx={{ display: 'flex', alignItems: 'center', justifyContent: 'right' }}
         >
-          <KyThanhToanItem_Menu />
+          <KyThanhToanItem_Menu kyDongPhi={kyDongPhi} reload={reload} />
         </TableCell>
       </TableRow>
       <ChiTietLichSuThanhToan show={showDetail} item={kyDongPhi} setShowDetail={setShowDetail} />

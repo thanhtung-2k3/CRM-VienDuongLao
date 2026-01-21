@@ -11,7 +11,7 @@ import Drawer, { drawerClasses } from '@mui/material/Drawer';
 
 import { usePathname, useRouter } from '../../routes/hooks';
 
-import { Logo } from '../../components/logo';
+import { Logo, WebLogo } from '../../components/logo';
 import { Scrollbar } from '../../components/scrollbar';
 
 import { NavUpgrade } from '../components/nav-upgrade';
@@ -67,6 +67,7 @@ export function NavDesktop({
         ...sx,
       }}
     >
+
       <NavContent data={data} slots={slots} workspaces={workspaces} />
     </Box>
   );
@@ -105,6 +106,7 @@ export function NavMobile({
         },
       }}
     >
+      
       <NavContent data={data} slots={slots} workspaces={workspaces} />
     </Drawer>
   );
@@ -134,7 +136,9 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
   };
   return (
     <>
-      <Logo />
+      {/* <Logo /> 
+       */}
+       <WebLogo size={200}/>
       {slots?.topArea}
 
       {/* {stateLogin.user.role == 'Admin' ? (
@@ -177,6 +181,24 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
           <Iconify width={16} icon="carbon:chevron-sort" sx={{ color: 'text.disabled' }} />
         </ButtonBase>
       )} */}
+      <Box
+        sx={{
+          // my: 3,
+          pl: 2,
+          // py: 3,
+          gap: 1.5,
+          pr: 1.5,
+          width: 1,
+          borderRadius: 1.5,
+          textAlign: 'left',
+          marginBottom: 3,
+          justifyContent: 'flex-start',
+          // bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
+          ...sx,
+        }}
+      >
+        <></>
+      </Box>
       <Scrollbar fillContent>
         <Box
           component="nav"
@@ -244,9 +266,16 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
       </Scrollbar>
 
       {slots?.bottomArea}
-      <Box mb={2} >
+      <Box mb={2}>
         <UserProfileCard />
-        <Button fullWidth color="error" size="medium" variant="text" onClick={handleLogout} sx={{mt:2}}>
+        <Button
+          fullWidth
+          color="error"
+          size="medium"
+          variant="text"
+          onClick={handleLogout}
+          sx={{ mt: 2 }}
+        >
           Logout
         </Button>
       </Box>
@@ -261,14 +290,14 @@ const UserProfileCard = () => {
   return (
     <Box
       sx={{
-        cursor:"pointer",
+        cursor: 'pointer',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        backgroundColor: '#edf4fe',
+        backgroundColor: '#00897b15',
         padding: '12px 20px',
         borderRadius: '16px',
-        color: 'white',
+        // color: 'white',
       }}
     >
       <Stack direction="row" spacing={2} alignItems="center">
@@ -282,18 +311,18 @@ const UserProfileCard = () => {
         />
 
         <Box>
-          <Stack direction="row" alignItems="center" spacing={0.5} >
-            <Typography  sx={{ fontWeight: 600, fontSize: '14px', color:"#118d57" }}>
-              {stateLogin.user.first_name +" "+ stateLogin.user.last_name} 
+          <Stack direction="row" alignItems="center" spacing={0.5}>
+            <Typography sx={{ fontWeight: 600, fontSize: '14px', color: '#00897b' }}>
+              {stateLogin.user.first_name + ' ' + stateLogin.user.last_name}
             </Typography>
-            
           </Stack>
 
           <Typography
             sx={{
-              color: '#000',
+              color: '#00897b80',
               fontWeight: 500,
-              fontSize:"12px"
+              fontSize: '12px',
+
             }}
           >
             {stateLogin.user.email}

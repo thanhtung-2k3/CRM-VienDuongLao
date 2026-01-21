@@ -130,11 +130,12 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
                 handleClose();
                 clearData();
               }, [handleClose, clearData])}
-              color="inherit"
+              color="error"
+              variant='outlined'
             >
               Hủy
             </Button>
-            <Button type="submit" color="inherit">
+            <Button type="submit" color="primary" variant='contained'>
               Tạo
             </Button>
           </DialogActions>
