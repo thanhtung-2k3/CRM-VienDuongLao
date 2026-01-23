@@ -9,7 +9,7 @@ import {
   Grid,
   Typography,
 } from '@mui/material';
-import {  useRef, useState, useMemo, useEffect, useCallback } from 'react';
+import { useRef, useState, useMemo, useEffect, useCallback } from 'react';
 import type { createCuDan } from '../../models/cudan.model';
 
 import Progress from '../../components/customs/progress/progress';
@@ -91,7 +91,10 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
     setNguoiThan((prev) => prev.filter((v) => v.id != id));
   }, []);
 
-  const closeDialogFind = useCallback(() => setDialogFindNguoiThan({ state: false, itemName: '', idItem: '' }), []);
+  const closeDialogFind = useCallback(
+    () => setDialogFindNguoiThan({ state: false, itemName: '', idItem: '' }),
+    []
+  );
 
   const setValueCb = useCallback((item: responseNguoiThan, type: 'add' | 'reduce') => {
     if (type == 'add') setNguoiThan((prev) => [...prev, item]);
@@ -130,6 +133,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
       .then((res) => {
         if (res.success) {
           toastMessage({ type: 'success', message: res.message });
+          reload()
           handleClose();
           clearData();
         } else {
@@ -138,7 +142,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
       })
       .finally(() => setLoading(false));
   };
- 
+
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <Box component="form" onSubmit={(e) => handleCreate(e)}>
@@ -147,108 +151,123 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
         </DialogTitle>
 
         <DialogContent dividers>
-          {loading && <Progress />}
-          {!loading && (
-            <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid>
-                {!isProcessingId && (
-                  <IDCardFormButtons
-                    setFormData_cuDan={setFormData_cuDan}
-                    formData_cuDan={formData_cuDan}
-                    setIsProcessingId={setIsProcessingId}
-                    isProcessingId={isProcessingId}
-                  />
-                )}
-                {isProcessingId && (
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      justifyItems: 'center',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      height: '50px',
-                      width: '100%',
-                    }}
-                  >
-                    <CircularProgress />
-                  </Box>
-                )}
-              </Grid>
-              <Grid size={4}>
-                <div style={{ marginTop: '5%', textAlign: 'center' }}>
-                  <img src={previewUrl} alt="create user" style={{ width: '150px', height: '150px', borderRadius: '50%' }} />
-                </div>
-                <Grid size={12} marginTop={2}>
-                  <Button
-                    variant="outlined"
-                    component="label"
-                    fullWidth
-                    onClick={() => fileInputRef.current?.click()}
-                    sx={{
-                      flexGrow: 1,
-                      padding: '6px 8px',
-                      borderColor: 'divider',
-                      color: 'primary.main',
-                    }}
-                  >
-                    {formData_cuDan.anh_chan_dung == null ? 'Tải hình lên ' : 'Đổi hình'}
-                  </Button>
-                  <input type="file" accept="image/*" className="hidden" style={{ display: 'none' }} ref={fileInputRef} onChange={handleFileChange} />
-                </Grid>
-              </Grid>
-              <Grid size={8}>
-                <Box sx={{ width: '100%' }}>
-                  <Step1
-                    handleChange_CuDan={handleChange_CuDan}
-                    formData_cuDan={formData_cuDan}
-                    setFormData_cuDan={setFormData_cuDan}
-                  />
-                </Box>
+          <Grid container spacing={2} sx={{ mt: 1 }}>
+            <Grid>
+              {!isProcessingId && (
+                <IDCardFormButtons
+                  setFormData_cuDan={setFormData_cuDan}
+                  formData_cuDan={formData_cuDan}
+                  setIsProcessingId={setIsProcessingId}
+                  isProcessingId={isProcessingId}
+                />
+              )}
+              {isProcessingId && (
                 <Box
-                  display="flex"
-                  gap={1}
-                  flexWrap="wrap"
-                  alignItems="start"
-                  minHeight={70}
-                  bgcolor="#f9fafb"
+                  sx={{
+                    display: 'flex',
+                    justifyItems: 'center',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    height: '50px',
+                    width: '100%',
+                  }}
                 >
-                  <Button
+                  <CircularProgress />
+                </Box>
+              )}
+            </Grid>
+            <Grid size={4}>
+              <div style={{ marginTop: '5%', textAlign: 'center' }}>
+                <img
+                  src={previewUrl}
+                  alt="create user"
+                  style={{ width: '150px', height: '150px', borderRadius: '50%' }}
+                />
+              </div>
+              <Grid size={12} marginTop={2}>
+                <Button
+                  variant="outlined"
+                  component="label"
+                  fullWidth
+                  disabled={loading}
+                  onClick={() => fileInputRef.current?.click()}
+                  sx={{
+                    flexGrow: 1,
+                    padding: '6px 8px',
+                    borderColor: 'divider',
+                    color: 'primary.main',
+                  }}
+                >
+                  {formData_cuDan.anh_chan_dung == null ? 'Tải hình lên ' : 'Đổi hình'}
+                </Button>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  style={{ display: 'none' }}
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                />
+              </Grid>
+            </Grid>
+            <Grid size={8}>
+              <Box sx={{ width: '100%' }}>
+                <Step1
+                  handleChange_CuDan={handleChange_CuDan}
+                  formData_cuDan={formData_cuDan}
+                  setFormData_cuDan={setFormData_cuDan}
+                  loading={loading}
+                />
+              </Box>
+              <Box
+                display="flex"
+                gap={1}
+                flexWrap="wrap"
+                alignItems="start"
+                minHeight={70}
+                bgcolor="#f9fafb"
+              >
+                <Button
+                  sx={{
+                    alignItems: 'center',
+                    fontSize: '13px',
+                    padding: '2px 10px',
+                    borderRadius: 50,
+                  }}
+                  onClick={() => {
+                    setDialogFindNguoiThan({ state: true, itemName: '', idItem: '' });
+                  }}
+                  color="primary"
+                  variant="outlined"
+                >
+                  Chọn người thân
+                </Button>
+                {nguoiThan.map((value) => (
+                  <Box
+                    key={value.id}
+                    display="flex"
+                    gap={1}
                     sx={{
                       alignItems: 'center',
                       fontSize: '13px',
                       padding: '2px 10px',
-                      borderRadius: 50,
+                      backgroundColor: '#f9ede3',
+                      color: '#f97417',
                     }}
-                    onClick={() => {
-                      setDialogFindNguoiThan({ state: true, itemName: '', idItem: '' });
-                    }}
-                    color="primary"
-                    variant="outlined"
+                    border="#f97417"
+                    borderRadius={50}
                   >
-                    Chọn người thân
-                  </Button>
-                  {nguoiThan.map((value) => (
-                    <Box key={value.id}
-                      display="flex"
-                      gap={1}
-                      sx={{
-                        alignItems: 'center',
-                        fontSize: '13px',
-                        padding: '2px 10px',
-                        backgroundColor: '#f9ede3',
-                        color: '#f97417',
-                      }}
-                      border="#f97417"
-                      borderRadius={50}
-                    >
-                      {value.ho_va_ten}
-                      <SvgColor onClick={() => handleRemoveNguoiThan(value.id)} sx={{ height: '15px', width: '15px', cursor: 'pointer' }} src="/assets/icons/navbar/ic-close.svg" />
-                    </Box>
-                  ))}
-                </Box>
-              </Grid>
+                    {value.ho_va_ten}
+                    <SvgColor
+                      onClick={() => handleRemoveNguoiThan(value.id)}
+                      sx={{ height: '15px', width: '15px', cursor: 'pointer' }}
+                      src="/assets/icons/navbar/ic-close.svg"
+                    />
+                  </Box>
+                ))}
+              </Box>
             </Grid>
-          )}
+          </Grid>
         </DialogContent>
         <DialogActions>
           <Button
@@ -258,15 +277,21 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
             }}
             color="error"
             variant="outlined"
+            disabled={loading}
           >
             Hủy
           </Button>
-          <Button type="submit" color="primary" variant="contained">
+          <Button type="submit" disabled={loading} color="primary" variant={loading ?'outlined':'contained'} startIcon={loading && <CircularProgress size={20} color='info'/> }>
             Tạo
           </Button>
         </DialogActions>
       </Box>
-      <DialogFindTableNguoiThan open={dialogFindNguoiThan.state} openForm={closeDialogFind} setValue={setValueCb} item={nguoiThan} />
+      <DialogFindTableNguoiThan
+        open={dialogFindNguoiThan.state}
+        openForm={closeDialogFind}
+        setValue={setValueCb}
+        item={nguoiThan}
+      />
     </Dialog>
   );
 }

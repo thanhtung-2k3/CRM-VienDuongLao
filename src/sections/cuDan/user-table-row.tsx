@@ -121,11 +121,13 @@ export const UserTableRow = memo(function UserTableRow({
             {row.tinh_trang_o}
           </Label>
         </TableCell>
+         <TableCell>{row.ngay_bat_dau?.toLocaleString()}</TableCell>
         <TableCell align="right">
           <IconButton onClick={handleOpenPopover}>
             <Iconify icon="eva:more-vertical-fill" />
           </IconButton>
         </TableCell>
+        
       </TableRow>
 
       <Popover

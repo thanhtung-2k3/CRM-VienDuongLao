@@ -26,9 +26,10 @@ export function DashboardContent({
   return (
     <Container
       className={mergeClasses([layoutClasses.content, className])}
-      maxWidth={maxWidth}
+      maxWidth='xl'
       sx={[
         (theme) => ({
+        
           display: 'flex',
           flex: '1 1 auto',
           flexDirection: 'column',

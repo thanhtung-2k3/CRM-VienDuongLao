@@ -78,7 +78,7 @@ export const UserTableToolbar = memo(function UserTableToolbar({ numSelected, fi
 
       <Button
         variant="contained"
-        color="inherit"
+        color="success"
         startIcon={<Iconify icon="mingcute:add-line" />}
         onClick={OpenForm}
       >

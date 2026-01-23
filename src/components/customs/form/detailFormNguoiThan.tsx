@@ -1,19 +1,16 @@
 import {
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   Grid,
-  IconButton,
-  TableCell,
-  TableRow,
   TextField,
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import type { responseCuDan } from '../../../models/cudan.model';
-import { cuDanModel } from '../../../models/cudan.model';
 import { toTitleCase } from '../../../utils/form_data';
 import {
   nguoiThanModel,
@@ -23,69 +20,7 @@ import {
 import { nguoiThanApi } from '../../../apis/nguoiThan.api';
 import { cuDanApi } from '../../../apis/cuDan.api';
 import { toastMessage } from '../toast/toast';
-import { Iconify } from '../../iconify';
-import { Label, type LabelColor } from '../../label';
-import { tinhTrangO_Color } from '../../../configs/color';
 import DialogTableCuDan from './dialogTableCudan';
-
-const ItemCuDan = ({ id }: { id: string | number }) => {
-  const [cuDan, setCuDan] = useState<responseCuDan>(cuDanModel.init);
-  useEffect(() => {
-    cuDanApi.getId({ id }).then((res) => {
-      if (res.success) {
-        setCuDan(res.data);
-      }
-    });
-  }, [id]);
-
-  return (
-    <TableRow hover tabIndex={0} style={{ cursor: 'pointer' }}>
-      <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          {cuDan.ho_va_ten}
-        </Box>
-      </TableCell>
-      <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          {cuDan.cccd}
-        </Box>
-      </TableCell>
-      <TableCell component="th" scope="row">
-        <Box
-          sx={{
-            gap: 2,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          {cuDan.gioi_tinh}
-        </Box>
-      </TableCell>
-      <TableCell component="th" scope="row">
-        <Label color={(tinhTrangO_Color[cuDan.tinh_trang_o] as LabelColor) || 'default'}>
-          {cuDan.tinh_trang_o}
-        </Label>
-      </TableCell>
-      <TableCell align="right">
-        <IconButton onClick={() => {}}>
-          <Iconify icon="eva:more-vertical-fill" />
-        </IconButton>
-      </TableCell>
-    </TableRow>
-  );
-};
 
 type Props = {
   item: responseNguoiThan;
@@ -106,6 +41,7 @@ export default function DetailFormNguoiThan({
   const [cudan, setCudan] = useState<responseCuDan[]>([]);
   const [data, setData] = useState<responseNguoiThan>(item);
   const [editState, setEditState] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
   const [openDetailDialogCuDan, setOpenDetailDialogCuDan] = useState({
     state: false,
     itemName: '',
@@ -124,6 +60,7 @@ export default function DetailFormNguoiThan({
   };
 
   const submitUpdate = () => {
+    setUpdateLoading(true)
     if (editState && Object.keys(formData_nguoiThan).length != 0) {
       nguoiThanApi
         .update({ id: item.id, body: formData_nguoiThan })
@@ -131,11 +68,14 @@ export default function DetailFormNguoiThan({
           if (res.success) {
             toastMessage({ message: res.message, type: 'success' });
             openForm(false, nguoiThanModel.init);
+            reload();
           } else {
             toastMessage({ message: res.message, type: 'error' });
           }
         })
-        .finally(() => {});
+        .finally(() => {
+          setUpdateLoading(false)
+        });
     }
   };
 
@@ -211,7 +151,7 @@ export default function DetailFormNguoiThan({
                       onChange={handleChange_nguoiThan}
                       fullWidth
                       variant="outlined"
-                      disabled={!editState}
+                      disabled={!editState || updateLoading}
                       size="small"
                       sx={{ mb: 2 }}
                     />
@@ -227,7 +167,7 @@ export default function DetailFormNguoiThan({
                       variant="outlined"
                       size="small"
                       type="number"
-                      disabled={!editState}
+                      disabled={!editState || updateLoading}
                       aria-required
                       sx={{ mb: 2 }}
                     />
@@ -241,7 +181,7 @@ export default function DetailFormNguoiThan({
                       value={data.dia_chi_thuong_chu}
                       onChange={handleChange_nguoiThan}
                       fullWidth
-                      disabled={!editState}
+                      disabled={!editState || updateLoading}
                       variant="outlined"
                       size="small"
                       sx={{ mb: 2 }}
@@ -254,7 +194,7 @@ export default function DetailFormNguoiThan({
                       value={data.email}
                       onChange={handleChange_nguoiThan}
                       fullWidth
-                      disabled={!editState}
+                      disabled={!editState || updateLoading}
                       variant="outlined"
                       size="small"
                       sx={{ mb: 2 }}
@@ -267,7 +207,7 @@ export default function DetailFormNguoiThan({
                       value={data.so_dien_thoai}
                       onChange={handleChange_nguoiThan}
                       fullWidth
-                      disabled={!editState}
+                      disabled={!editState || updateLoading}
                       variant="outlined"
                       size="small"
                       sx={{ mb: 2 }}
@@ -298,8 +238,9 @@ export default function DetailFormNguoiThan({
                 submitUpdate();
               }}
               color="primary"
-              variant="outlined"
-              disabled={loading}
+              variant={loading ? 'outlined' : 'contained'}
+              startIcon={loading && <CircularProgress size={20} color="info" />}
+              disabled={!editState || updateLoading}
             >
               Xác nhận
             </Button>

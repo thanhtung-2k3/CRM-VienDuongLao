@@ -81,6 +81,9 @@ const HealthReportTable = () => {
   };
 
   return (
+    <>
+    <title>Báo cáo - Viện Dưỡng Lão</title>
+  
     <Box sx={{ p: { xs: 2, md: 4 }, bgcolor: '#fdfdfd', minHeight: '100vh' }}>
       <Stack
         direction={{ xs: 'column', md: 'row' }}
@@ -90,7 +93,7 @@ const HealthReportTable = () => {
         sx={{ mb: 4 }}
       >
         <Box width="100%">
-          <Typography variant="h5" sx={{ color: '#1a3353' }}>
+          <Typography variant="h5" sx={{ color: '#1a3353' }} fontFamily="DM Sans Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji,Segoe UI Emoji, Segoe UI Symbol">
             Báo cáo hình ảnh sức khỏe
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -217,6 +220,7 @@ const HealthReportTable = () => {
         </Box>
       </Box>
     </Box>
+      </>
   );
 };
 

@@ -2,9 +2,9 @@ import { http } from "../configs/http";
 import type { createBaoCao, responseBaoCao } from "../models/baocao.model";
 
 export const baoCaoApi = {
-  getAll: async (size: number = 10, page: number = 1, search:string = '') => {
+  getAll: async (size: number = 10, page: number = 1, search:string | number = '') => {
     const result = await http.request<responseBaoCao[]>({
-      url: `/api/reports`,
+      url: `/api/reports?size=${size}&page=${page}&search=${search}`,
       method: 'GET',
       
     });

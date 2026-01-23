@@ -11,20 +11,20 @@ import Drawer, { drawerClasses } from '@mui/material/Drawer';
 
 import { usePathname, useRouter } from '../../routes/hooks';
 
-import { Logo, WebLogo } from '../../components/logo';
+import { WebLogo } from '../../components/logo';
 import { Scrollbar } from '../../components/scrollbar';
 
 import { NavUpgrade } from '../components/nav-upgrade';
-import { WorkspacesPopover } from '../components/workspaces-popover';
 
 import type { NavItem } from '../nav-config-dashboard';
 import type { WorkspacesPopoverProps } from '../components/workspaces-popover';
 import { useDispatch, useSelector } from 'react-redux';
 import { type RootState } from '../../hook/redux/store';
-import { Avatar, Button, ButtonBase, Stack, Typography } from '@mui/material';
-import { Iconify } from '../../components/iconify';
+import { Avatar, Button,  Stack, Typography } from '@mui/material';
 import { _account } from '../nav-config-account';
 import { logout } from '../../hook/redux/reducers/auth';
+import Divider from '@mui/material/Divider';
+
 
 // ----------------------------------------------------------------------
 
@@ -67,7 +67,6 @@ export function NavDesktop({
         ...sx,
       }}
     >
-
       <NavContent data={data} slots={slots} workspaces={workspaces} />
     </Box>
   );
@@ -106,7 +105,6 @@ export function NavMobile({
         },
       }}
     >
-      
       <NavContent data={data} slots={slots} workspaces={workspaces} />
     </Drawer>
   );
@@ -136,51 +134,10 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
   };
   return (
     <>
-      {/* <Logo /> 
-       */}
-       <WebLogo size={200}/>
+      <WebLogo size={150} />
+      <Divider/>
       {slots?.topArea}
 
-      {/* {stateLogin.user.role == 'Admin' ? (
-        <WorkspacesPopover data={workspaces} sx={{ my: 2 }} />
-      ) : (
-        <ButtonBase
-          disableRipple
-          sx={{
-            pl: 2,
-            py: 3,
-            gap: 1.5,
-            pr: 1.5,
-            width: 1,
-            borderRadius: 1.5,
-            textAlign: 'left',
-            marginBottom: 3,
-            justifyContent: 'flex-start',
-            bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
-            ...sx,
-          }}
-        >
-          <Box
-            component="img"
-            alt={stateLogin.user.last_name}
-            src="https://i0.wp.com/sbcf.fr/wp-content/uploads/2018/03/sbcf-default-avatar.png?ssl=1"
-            sx={{ width: 30, height: 30, borderRadius: '50%' }}
-          />
-          <Box
-            sx={{
-              gap: 1,
-              flexGrow: 1,
-              display: 'flex',
-              alignItems: 'center',
-              typography: 'body2',
-              fontWeight: 'fontWeightSemiBold',
-            }}
-          >
-            {stateLogin.user.first_name + ' ' + stateLogin.user.last_name}
-          </Box>
-          <Iconify width={16} icon="carbon:chevron-sort" sx={{ color: 'text.disabled' }} />
-        </ButtonBase>
-      )} */}
       <Box
         sx={{
           // my: 3,
@@ -322,7 +279,6 @@ const UserProfileCard = () => {
               color: '#00897b80',
               fontWeight: 500,
               fontSize: '12px',
-
             }}
           >
             {stateLogin.user.email}

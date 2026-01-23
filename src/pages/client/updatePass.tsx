@@ -6,8 +6,9 @@ export default function UpdatePass() {
   const [taiKhoan,setTaiKhoan] = useState(taiKhoanModel.init)
   const [open] = useState(true)
   return (
-    <div>
+    <>
+    <title> Cập nhật - Viện Dưỡng Lão</title>
       <UpdatePassword item={taiKhoan} open={open} openForm={()=>{}}/>
-    </div>
+    </>
   )
 }

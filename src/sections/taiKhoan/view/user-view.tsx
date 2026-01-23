@@ -8,64 +8,59 @@ import TableContainer from '@mui/material/TableContainer';
 import { DashboardContent } from '../../../layouts/dashboard';
 import { Scrollbar } from '../../../components/scrollbar';
 
-import { TableNoData } from '../table-no-data';
 import { TaiKhoanTableRow } from '../user-table-row';
 import { UserTableHead } from '../user-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
 import { UserTableToolbar } from '../user-table-toolbar';
-import { emptyRows} from '../utils';
+import { emptyRows } from '../utils';
 import CreateTaiKhoanForm from '../create-user-form';
 import { useDebounce } from 'minimal-shared/hooks';
 import { Box, Pagination } from '@mui/material';
-import {  taiKhoanModel, type responseTaiKhoan } from '../../../models/taiKhoan.model';
-
+import { taiKhoanModel, type responseTaiKhoan } from '../../../models/taiKhoan.model';
+import { TableLoading, TableNoData } from '../../table-no-data';
+import { taiKhoanApi } from '../../../apis/taiKhoan.api';
 
 export function TaiKhoanView({
   data,
   reload,
   total,
+  loadTable,
 }: {
   data: responseTaiKhoan[];
   reload: () => void;
   total: number;
+  loadTable: boolean;
 }) {
   const [openCreate, setOpenCreate] = useState(false);
   const [newData, setNewData] = useState<responseTaiKhoan[]>([]);
   const table = useTable();
   const [filterName, setFilterName] = useState('');
-  const [openEdit, setOpenEdit] = useState({ open: false, item: taiKhoanModel.init, loading: false });
+  const [openEdit, setOpenEdit] = useState({
+    open: false,
+    item: taiKhoanModel.init,
+    loading: false,
+  });
   const [totalTaiKhoan, setTotalTaiKhoan] = useState(total);
   const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 10 });
   const searchDebounce = useDebounce(searchValue.search, 500);
 
   useEffect(() => {
-    // if (searchValue.search != '') {
-    //   cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
-    //     if (res.success) {
-    //       setNewData(res.data);
-    //       setTotalCuDan(res.total);
-    //       setSearchValue({ ...searchValue, page: 0 });
-    //     } else {
-    //       setNewData([]);
-    //     }
-    //   });
-    // } else {
-    //   setNewData(data);
-    //   setSearchValue({ search: '', page: 1, size: 10 });
-    //   setTotalCuDan(total);
-    // }
-  }, [searchDebounce]);
-
-  useEffect(() => {
-    // cuDanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
-    //   if (res.success) {
-    //     setNewData(res.data);
-    //     setTotalCuDan(res.total);
-    //   } else {
-    //     setNewData([]);
-    //   }
-    // });
-  }, [searchValue.page]);
+    if (searchValue.search != '') {
+      taiKhoanApi.search(searchValue.size, searchValue.page, searchValue.search).then((res) => {
+        if (res.success) {
+          setNewData(res.data);
+          setTotalTaiKhoan(res.total);
+          setSearchValue({ ...searchValue, page: 0 });
+        } else {
+          setNewData([]);
+        }
+      });
+    } else {
+      setNewData(data);
+      setSearchValue({ search: '', page: 1, size: 10 });
+      setTotalTaiKhoan(total);
+    }
+  }, [searchDebounce, searchValue.page, searchValue.size, total]);
 
   const handleOpenEdit = (open: boolean, item: any) => {
     setOpenEdit({ ...openEdit, open, item });
@@ -79,7 +74,11 @@ export function TaiKhoanView({
 
   return (
     <DashboardContent>
-      <CreateTaiKhoanForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload} />
+      <CreateTaiKhoanForm
+        open={openCreate}
+        handleClose={() => setOpenCreate(false)}
+        reload={reload}
+      />
       <Card>
         <UserTableToolbar
           numSelected={table.selected.length}
@@ -136,7 +135,11 @@ export function TaiKhoanView({
                   height={68}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, data.length)}
                 />
-                {notFound && <TableNoData searchQuery={filterName} />}
+                {loadTable ? (
+                  <TableLoading loading={loadTable} />
+                ) : (
+                  notFound && <TableNoData searchQuery={filterName} />
+                )}
               </TableBody>
             </Table>
           </TableContainer>

@@ -9,7 +9,6 @@ import {
   Grid,
   MenuItem,
   Select,
-  Switch,
   TextField,
   Typography,
 } from '@mui/material';
@@ -21,6 +20,7 @@ import { type createAllKyDongPhi, type createKyDongPhi } from '../../../../model
 import { toastMessage } from '../../toast/toast';
 import dayjs from 'dayjs';
 import { fGetAllMonth, fGetAllYear } from '../../../../utils/format-time';
+import { kyThanhToanCreateValidate } from '../../../../utils/validate_form/kyThanhToan.valiadate';
 
 type Props = {
   open: boolean;
@@ -56,6 +56,18 @@ export default function CreateFormKyThanhToan({ open, handleClose, reload = () =
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (togoForm) {
+      const checkErrors = kyThanhToanCreateValidate({
+        thang: 'T' + (selectDay.month + 1 < 10 ? `0${selectDay.month + 1}` : selectDay.month + 1),
+        nam: selectDay.year,
+        ma_cu_dan: currentCuDan[0].ma_cu_dan,
+      });
+      if(checkErrors.state){
+        const keys = Object.keys(checkErrors)
+        console.log(checkErrors[keys[1]])
+        // toastMessage({type:"error", message:checkErrors[keys[1]]})
+      }
+    }
 
     if (selectDay) {
       const result = togoForm

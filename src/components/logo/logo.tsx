@@ -22,7 +22,7 @@ export type LogoProps = LinkProps & {
 export const WebLogo = ({ size = 100 }: { size: number }) =>{ 
   const navigate = useRouter()
   return(
-  <Box display="flex" alignItems="center" justifyContent="center" >
+  <Box display="flex" alignItems="center" justifyContent="center" paddingBottom={3}>
     <img width={size} src="/assets/images/logo-web.png" onClick={()=>navigate.replace('/')}/>
   </Box>
 );}

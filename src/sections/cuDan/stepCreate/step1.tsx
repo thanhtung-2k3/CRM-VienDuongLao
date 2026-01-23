@@ -1,5 +1,5 @@
 import { FormControl, Grid, InputLabel, MenuItem, Select, TextField } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import type { createCuDan } from '../../../models/cudan.model';
 import { gioiTinh } from '../../../models/cudan.model';
 import { toTitleCase } from '../../../utils/form_data';
@@ -12,12 +12,14 @@ export default function Step1({
   formData_cuDan,
   handleChange_CuDan,
   setFormData_cuDan,
+  loading,
 }: {
   formData_cuDan: createCuDan;
   handleChange_CuDan: (e: React.ChangeEvent<HTMLInputElement>) => void;
   setFormData_cuDan: React.Dispatch<React.SetStateAction<createCuDan>>;
+  loading: boolean;
 }) {
-  const [isProcessingId, setIsProcessingId] = useState(false);
+  // const [loading, setIsProcessingId] = useState(false);
   return (
     <Grid container spacing={2} sx={{ mt: 1 }}>
       <Grid size={6}>
@@ -29,7 +31,7 @@ export default function Step1({
           onChange={handleChange_CuDan}
           fullWidth
           variant="outlined"
-          disabled={isProcessingId}
+          disabled={loading}
           size="small"
           sx={{ mb: 1 }}
         />
@@ -45,7 +47,7 @@ export default function Step1({
           variant="outlined"
           size="small"
           type="number"
-          disabled={isProcessingId}
+          disabled={loading}
           aria-required
           sx={{ mb: 1 }}
         />
@@ -54,6 +56,7 @@ export default function Step1({
       <Grid size={6}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <DatePicker
+            disabled={loading}
             slotProps={{
               textField: {
                 size: 'small',
@@ -90,7 +93,7 @@ export default function Step1({
             name="gioi_tinh"
             value={formData_cuDan.gioi_tinh}
             defaultValue="Nam"
-            disabled={isProcessingId}
+            disabled={loading}
             label="Giới tính"
             onChange={(e) =>
               setFormData_cuDan({
@@ -116,7 +119,7 @@ export default function Step1({
           value={formData_cuDan.dia_chi}
           onChange={handleChange_CuDan}
           fullWidth
-          disabled={isProcessingId}
+          disabled={loading}
           variant="outlined"
           size="small"
           sx={{ mb: 1 }}

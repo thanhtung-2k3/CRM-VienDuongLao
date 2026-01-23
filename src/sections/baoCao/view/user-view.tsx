@@ -8,26 +8,29 @@ import TableContainer from '@mui/material/TableContainer';
 import { DashboardContent } from '../../../layouts/dashboard';
 import { Scrollbar } from '../../../components/scrollbar';
 
-import { TableNoData } from '../table-no-data';
 import { BaoCaoTableRow } from '../user-table-row';
 import { UserTableHead } from '../user-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
 import { UserTableToolbar } from '../user-table-toolbar';
 import { emptyRows } from '../utils';
-import { useDebounce } from 'minimal-shared/hooks';
 import { Box, Pagination } from '@mui/material';
-import { taiKhoanModel} from '../../../models/taiKhoan.model';
-import { type responseBaoCao } from '../../../models/baocao.model';
+import { taiKhoanModel } from '../../../models/taiKhoan.model';
+import { baoCaonModel, type responseBaoCao } from '../../../models/baocao.model';
 import CreateBaoCaoForm from '../create-user-form';
+import { TableLoading, TableNoData } from '../../table-no-data';
+import { baoCaoApi } from '../../../apis/baoCao.api';
+import useDebounce from '../../../hook/custom/useDebounce';
 
 export function BaoCaoView({
   data,
   reload,
   total,
+  loadTable,
 }: {
   data: responseBaoCao[];
   reload: () => void;
   total: number;
+  loadTable: boolean;
 }) {
   const [openCreate, setOpenCreate] = useState(false);
   const [newData, setNewData] = useState<responseBaoCao[]>([]);
@@ -35,13 +38,12 @@ export function BaoCaoView({
   const [filterName, setFilterName] = useState('');
   const [openEdit, setOpenEdit] = useState({
     open: false,
-    item: taiKhoanModel.init,
+    item: baoCaonModel.init,
     loading: false,
   });
-  const [totalTaiKhoan, setTotalTaiKhoan] = useState(total);
+  const [totalBaoCao, setTotalBaoCao] = useState(total);
   const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 10 });
   const searchDebounce = useDebounce(searchValue.search, 500);
-
 
   const handleOpenEdit = (open: boolean, item: any) => {
     setOpenEdit({ ...openEdit, open, item });
@@ -49,13 +51,38 @@ export function BaoCaoView({
 
   const notFound = !newData.length;
 
+useEffect(() => {
+    if (searchValue.search.trim() !== '') {
+      baoCaoApi.getAll(searchValue.size, searchValue.page, searchValue.search).then((res) => {
+        if (res.success) {
+          setNewData(res.data);
+          setTotalBaoCao(res.total);
+          setSearchValue((prev) => ({ ...prev, page: 0 }));
+        } else {
+          setNewData([]);
+        }
+      });
+    } else {
+      setNewData(data);
+      if (searchValue.page !== 1) {
+        setSearchValue((prev) => ({ ...prev, search: '', page: 1, size: 10 }));
+      }
+      setTotalBaoCao(total);
+    }
+  }, [searchDebounce, searchValue.page, searchValue.size, total]);
+
+
   useEffect(() => {
     setNewData(data);
   }, [data]);
 
   return (
     <DashboardContent>
-      <CreateBaoCaoForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload}/>
+      <CreateBaoCaoForm
+        open={openCreate}
+        handleClose={() => setOpenCreate(false)}
+        reload={reload}
+      />
       <Card>
         <UserTableToolbar
           numSelected={table.selected.length}
@@ -112,7 +139,11 @@ export function BaoCaoView({
                   height={68}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, data.length)}
                 />
-                {notFound && <TableNoData searchQuery={filterName} />}
+                {loadTable ? (
+                  <TableLoading loading={loadTable} />
+                ) : (
+                  notFound && <TableNoData searchQuery={filterName} />
+                )}
               </TableBody>
             </Table>
           </TableContainer>
@@ -121,7 +152,7 @@ export function BaoCaoView({
         <Box display="flex" justifyContent="right">
           <Pagination
             style={{ padding: '5px' }}
-            count={Math.ceil(totalTaiKhoan / 10)}
+            count={Math.ceil(totalBaoCao / 10)}
             page={searchValue.page}
             onChange={(event: React.ChangeEvent<unknown>, value: number) => {
               setSearchValue({ ...searchValue, page: value });

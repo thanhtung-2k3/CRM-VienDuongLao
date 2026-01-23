@@ -39,6 +39,7 @@ import { Label, type LabelColor } from '../../components/label';
 import { KyThanhToanItem_Menu, KyThanhToanPopover } from '../../components/menu/KyThanhToan.menu';
 import useDebounce from '../../hook/custom/useDebounce';
 import { fGetAllMonth, fGetAllYear } from '../../utils/format-time';
+import { TableLoading } from '../../sections/table-no-data';
 
 interface StatCardProps {
   icon: React.ElementType;
@@ -52,16 +53,25 @@ interface StatCardProps {
 export default function HoaDonPage() {
   const [kyDongPhi, setKyDongPhi] = useState<responseKyDongPhi[]>([]);
   const [ThongKe, setThongKe] = useState<responseKyDongPhiThongKe>(kyDongPhiModel.statistics);
+  const [loadingTable, setLoadingTable] = useState(false);
   const [filterData, setFilterData] = useState({
     name: '',
     month: dayjs().month(),
     year: dayjs().year(),
   });
   const filterDataDebounce = useDebounce(filterData.name, 800);
-  const fecthData = (name: string = '', month: number | string = '', year: number | string = '') =>
-    KyDongPhiApi.getFilter(name, month, year).then((res) => {
-      setKyDongPhi(res.success ? res.data : []);
-    });
+  const fecthData = (
+    name: string = '',
+    month: number | string = '',
+    year: number | string = ''
+  ) => {
+    setLoadingTable(true);
+    KyDongPhiApi.getFilter(name, month, year)
+      .then((res) => {
+        setKyDongPhi(res.success ? res.data : []);
+      })
+      .finally(() => setLoadingTable(false));
+  };
 
   const fecthStatistics = (month: number | string = '', year: number | string = '') =>
     KyDongPhiApi.getStatistics(month, year).then((res) => {
@@ -253,7 +263,7 @@ export default function HoaDonPage() {
                   },
                 }}
               >
-                <TableCell>TÊN CƯ DÂN</TableCell>
+                <TableCell width={250}>TÊN CƯ DÂN</TableCell>
                 <TableCell>KỲ THANH TOÁN</TableCell>
                 <TableCell>SỐ TIỀN</TableCell>
                 <TableCell>TRẠNG THÁI</TableCell>
@@ -262,7 +272,8 @@ export default function HoaDonPage() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {kyDongPhi.map((kyDongPhiItem) => (
+              {loadingTable && <TableLoading loading={loadingTable}/>}
+              {!loadingTable && kyDongPhi.map((kyDongPhiItem) => (
                 <KyDongPhi
                   key={kyDongPhiItem.id}
                   kyDongPhi={kyDongPhiItem}
@@ -332,8 +343,6 @@ const StatCard = ({ icon: Icon, title, value, subTitle, color, sx }: StatCardPro
         {subTitle}
       </Typography>
     </Box>
-
-    {/* Phần dưới: Tiêu đề và Số liệu */}
     <Box>
       <Typography variant="body2" sx={{ color, opacity: 0.8, mb: 0.5, fontWeight: 500 }}>
         {title}
@@ -371,7 +380,6 @@ const KyDongPhi = ({
               display: 'flex',
               alignItems: 'center',
               gap: 1.5,
-              width: 150,
               overflow: 'inherit',
             }}
           >

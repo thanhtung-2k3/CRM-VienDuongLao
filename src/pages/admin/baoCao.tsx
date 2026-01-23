@@ -7,13 +7,18 @@ import { BaoCaoView } from '../../sections/baoCao/view';
 
 export default function ThongTin() {
   const [baoCao, setBaoCao] = useState<responseBaoCao[]>([]);
-
-  const fetchData = () =>
-    baoCaoApi.getAll().then((res) => {
-      if (res.success) {
-        setBaoCao(res.data);
-      }
-    });
+  const [loadTable, setloadTable] = useState(false);
+  const fetchData = () => {
+    setloadTable(true);
+    baoCaoApi
+      .getAll()
+      .then((res) => {
+        if (res.success) {
+          setBaoCao(res.data);
+        }
+      })
+      .finally(() => setloadTable(false));
+  };
 
   useEffect(() => {
     fetchData();
@@ -22,7 +27,7 @@ export default function ThongTin() {
   return (
     <>
       <title>{`Báo cáo - ${CONFIG.appName}`}</title>
-      <BaoCaoView data={baoCao} reload={fetchData} total={20} />
+      <BaoCaoView data={baoCao} reload={fetchData} total={20} loadTable={loadTable} />
     </>
   );
 }

@@ -27,6 +27,7 @@ export default function CreateForm({ open, handleClose, reload }: Prop) {
   const [formData_nguoiThan, setFormData_nguoiThan] = useState<createNguoiThan>(
     nguoiThanModel.create
   );
+  const [loading, setLoadding] = useState(false)
 
   const handleChange_NguoiThan = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;

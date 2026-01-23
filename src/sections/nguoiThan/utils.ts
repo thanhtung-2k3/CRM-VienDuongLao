@@ -1,7 +1,7 @@
 
 // ----------------------------------------------------------------------
 
-import { responseNguoiThan } from "../../models/nguoithan.model";
+import type { responseNguoiThan } from "../../models/nguoithan.model";
 
 export const visuallyHidden = {
   border: 0,

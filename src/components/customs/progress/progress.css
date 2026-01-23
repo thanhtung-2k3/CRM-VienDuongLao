@@ -2,7 +2,7 @@
     width: 100%;
     min-width: 100px;
     height: 100%;
-    min-height: 500px;
+    /* min-height: 500px; */
     display: grid;
     place-items: center;
 }

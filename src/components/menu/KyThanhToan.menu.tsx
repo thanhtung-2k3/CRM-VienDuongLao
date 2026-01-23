@@ -158,9 +158,6 @@ export function KyThanhToanItem_Menu({
           mr: 1,
           alignItems: 'center',
           justifyContent: 'center',
-          // '&:hover': {
-          //   bgcolor: '#000',
-          // },
         }}
       >
         {icon('ic_menu', '#637381', 22)}
@@ -189,10 +186,13 @@ export function KyThanhToanItem_Menu({
             },
           }}
         >
-          <MenuItem>
-            <Iconify icon="solar:pen-bold" />
-            Thanh toán
-          </MenuItem>
+          {kyDongPhi.trang_thai == 'Chưa thanh toán' && (
+            <MenuItem>
+              <Iconify icon="solar:pen-bold" />
+              Thanh toán
+            </MenuItem>
+          )}
+
           <MenuItem onClick={handleOpenDelete} sx={{ color: 'error.main' }}>
             <Iconify icon="solar:trash-bin-trash-bold" />
             Xóa

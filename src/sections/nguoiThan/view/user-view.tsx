@@ -9,11 +9,10 @@ import { DashboardContent } from '../../../layouts/dashboard';
 
 import { Scrollbar } from '../../../components/scrollbar';
 
-import { TableNoData } from '../table-no-data';
 import { UserTableHead } from '../user-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
 import { UserTableToolbar } from '../user-table-toolbar';
-import { emptyRows, applyFilter, getComparator } from '../utils';
+import { emptyRows } from '../utils';
 import CreateForm from '../stepCreate/createForm';
 import { NguoiThanTableRow } from '../user-table-row';
 import { nguoiThanModel, type responseNguoiThan } from '../../../models/nguoithan.model';
@@ -21,15 +20,18 @@ import DetailFormNguoiThan from '../../../components/customs/form/detailFormNguo
 import { useDebounce } from 'minimal-shared/hooks';
 import { nguoiThanApi } from '../../../apis/nguoiThan.api';
 import { Box, Pagination } from '@mui/material';
+import { TableLoading , TableNoData} from '../../table-no-data';
 
 export function NguoiThanView({
   data,
   reload,
   total,
+  loadTable
 }: {
   data: responseNguoiThan[];
   reload: () => void;
   total: number;
+  loadTable: boolean
 }) {
   const [openCreate, setOpenCreate] = useState(false);
   const table = useTable();
@@ -44,12 +46,6 @@ export function NguoiThanView({
   const [searchValue, setSearchValue] = useState({ search: '', page: 1, size: 10 });
   const searchDebounce = useDebounce(searchValue.search, 500);
 
-  const dataFiltered: responseNguoiThan[] = applyFilter({
-    inputData: data,
-    comparator: getComparator(table.order, table.orderBy),
-    filterName,
-  });
-
   const headLabel = useMemo(
     () => [
       { id: 'ho_va_ten', label: 'Họ tên' },
@@ -62,7 +58,6 @@ export function NguoiThanView({
     []
   );
 
-  const allIds = useMemo(() => data.map((d) => d.ma_nguoi_than), [data]);
 
   const paginated = useMemo(() => {
     const start = table.page * table.rowsPerPage;
@@ -96,7 +91,7 @@ export function NguoiThanView({
 
 
   return (
-    <DashboardContent>
+    <DashboardContent >
       <CreateForm open={openCreate} handleClose={() => setOpenCreate(false)} reload={reload} />
       <Card>
         <UserTableToolbar
@@ -113,7 +108,7 @@ export function NguoiThanView({
 
         <Scrollbar>
           <TableContainer sx={{ overflow: 'unset' }}>
-            <Table sx={{ minWidth: 800 }}>
+            <Table>
               <UserTableHead
                 order={table.order}
                 orderBy={table.orderBy}
@@ -141,7 +136,7 @@ export function NguoiThanView({
                   emptyRows={emptyRows(table.page, table.rowsPerPage, data.length)}
                 />
 
-                {notFound && <TableNoData searchQuery={filterName} />}
+                {loadTable ? <TableLoading loading={loadTable}/> :notFound && <TableNoData searchQuery={filterName} />}
               </TableBody>
             </Table>
           </TableContainer>

@@ -8,7 +8,6 @@ import TableContainer from '@mui/material/TableContainer';
 import { DashboardContent } from '../../../layouts/dashboard';
 import { Scrollbar } from '../../../components/scrollbar';
 
-import { TableNoData } from '../table-no-data';
 import { UserTableRow } from '../user-table-row';
 import { UserTableHead } from '../user-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
@@ -19,15 +18,18 @@ import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 import { useDebounce } from 'minimal-shared/hooks';
 import { cuDanApi } from '../../../apis/cuDan.api';
 import { Box, Pagination } from '@mui/material';
+import { TableLoading, TableNoData } from '../../table-no-data';
 
 export function CuDanView({
   data,
   reload, 
   total,
+  loadTable
 }: {
   data: responseCuDan[];
   reload: () => void;
   total: number;
+  loadTable?: boolean
 }) {
   const [openCreate, setOpenCreate] = useState(false);
   const [newData, setNewData] = useState<responseCuDan[]>([]);
@@ -72,6 +74,8 @@ export function CuDanView({
       { id: 'ten', label: 'Cư dân' },
       { id: 'cccd', label: 'CCCD/CMND' },
       { id: 'tinhTrang', label: 'Tình trạng ở' },
+      { id: 'ngayTao', label: 'Ngày tạo' },
+
       { id: '' },
     ],
     []
@@ -147,7 +151,8 @@ export function CuDanView({
                   height={68}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, data.length)}
                 />
-                {notFound && <TableNoData searchQuery={filterName} />}
+                {loadTable ? <TableLoading loading={loadTable}/> :notFound && <TableNoData searchQuery={filterName} />}
+                
               </TableBody>
             </Table>
           </TableContainer>

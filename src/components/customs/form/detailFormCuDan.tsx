@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
@@ -37,7 +38,13 @@ type Props = {
   reload?: () => void;
 };
 
-export default function DetailFormCuDan({ item, loading, open, openForm, reload = () => {} }: Props) {
+export default function DetailFormCuDan({
+  item,
+  loading,
+  open,
+  openForm,
+  reload = () => {},
+}: Props) {
   const defaultImage = 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png';
 
   const [formData_cuDan, setFormData_cuDan] = useState<updateCuDan>({});
@@ -45,6 +52,8 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [data, setData] = useState<responseCuDan>(item);
   const [editState, setEditState] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
+
   const [openDetailDialogNguoiThan, setOpenDetailDialogNguoiThan] = useState({
     state: false,
     itemName: '',
@@ -56,12 +65,11 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
     idItem: '',
   });
 
-   const handleClose = () => {
+  const handleClose = () => {
     setNguoiThan([]);
     setFormData_cuDan({});
     setEditState(false);
   };
-
 
   const handleChange_CuDan = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -76,6 +84,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
   };
 
   const submitUpdate = () => {
+    setUpdateLoading(true);
     if ((editState && Object.keys(formData_cuDan).length != 0) || nguoiThan.length != 0) {
       const danhSachNguoiThan = () => {
         let list = '';
@@ -126,12 +135,11 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
           }
         })
         .finally(() => {
-         handleClose();
+          handleClose();
+          setUpdateLoading(false);
         });
     }
   };
-
- 
 
   useEffect(() => {
     if (open) {
@@ -144,8 +152,6 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
       }
     }
   }, [open, item]);
-
-  
 
   return (
     <>
@@ -163,7 +169,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
           id="delete-dialog-title"
           sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
         >
-         Thông tin {data.ho_va_ten}
+          Thông tin {data.ho_va_ten}
           <Box display="flex">
             {!editState && (
               <Button
@@ -236,6 +242,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                       variant="outlined"
                       component="label"
                       fullWidth
+                      disabled={updateLoading}
                       onClick={() => fileInputRef.current?.click()}
                       sx={{
                         flexGrow: 1,
@@ -276,7 +283,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                         onChange={handleChange_CuDan}
                         fullWidth
                         variant="outlined"
-                        disabled={!editState}
+                        disabled={!editState || updateLoading}
                         size="small"
                         sx={{ mb: 2 }}
                       />
@@ -292,7 +299,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                         variant="outlined"
                         size="small"
                         type="number"
-                        disabled={!editState}
+                        disabled={!editState || updateLoading}
                         aria-required
                         sx={{ mb: 2 }}
                       />
@@ -301,7 +308,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                     <Grid size={6}>
                       <LocalizationProvider dateAdapter={AdapterDayjs}>
                         <DatePicker
-                          disabled={!editState}
+                          disabled={!editState || updateLoading}
                           slotProps={{
                             textField: {
                               size: 'small',
@@ -343,7 +350,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                           id="gioi_tinh-select"
                           name="gioi_tinh"
                           value={data.gioi_tinh}
-                          disabled={!editState}
+                          disabled={!editState || updateLoading}
                           label="Giới Tính"
                           onChange={(e) => {
                             setFormData_cuDan({ ...formData_cuDan, gioi_tinh: e.target.value });
@@ -362,7 +369,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                     <Grid size={6}>
                       <LocalizationProvider dateAdapter={AdapterDayjs}>
                         <DatePicker
-                          disabled={!editState}
+                          disabled={!editState || updateLoading}
                           slotProps={{
                             textField: {
                               size: 'small',
@@ -404,7 +411,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                           id="gioi_tinh-select"
                           name="gioi_tinh"
                           value={data.tinh_trang_o}
-                          disabled={!editState}
+                          disabled={!editState || updateLoading}
                           label="Tình trạng ở"
                           onChange={(e) => {
                             setFormData_cuDan({ ...formData_cuDan, tinh_trang_o: e.target.value });
@@ -428,7 +435,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                         value={data.dia_chi}
                         onChange={handleChange_CuDan}
                         fullWidth
-                        disabled={!editState}
+                        disabled={!editState || updateLoading}
                         variant="outlined"
                         size="small"
                         sx={{ mb: 2 }}
@@ -444,7 +451,7 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
                         onChange={handleChange_CuDan}
                         fullWidth
                         variant="outlined"
-                        disabled={!editState}
+                        disabled={!editState || updateLoading}
                         size="small"
                         multiline
                         rows={4}
@@ -476,14 +483,15 @@ export default function DetailFormCuDan({ item, loading, open, openForm, reload 
               onClick={() => {
                 submitUpdate();
               }}
+              disabled={updateLoading}
               color="primary"
-              variant="outlined"
-              disabled={loading}
+              variant={loading ? 'outlined' : 'contained'}
+              startIcon={loading && <CircularProgress size={20} color="info" />}
             >
               Xác nhận
             </Button>
           )}
-        </DialogActions>
+        </DialogActions> 
       </Dialog>
       <DialogTableNguoiThan
         open={openDetailDialogNguoiThan.state}
