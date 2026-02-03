@@ -17,6 +17,7 @@ import { taiKhoanApi } from '../../apis/taiKhoan.api';
 import DialogFindTableCuDan from '../../components/customs/form/dialogFindTableCuDan';
 import { type responseCuDan } from '../../models/cudan.model';
 
+
 type Props = {
   open: boolean;
   handleClose: () => void;
@@ -48,16 +49,16 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
-      ...prevData,
+      ...prevData, 
       [name]: value,
     }));
   }, []);
 
-  const handleCreate = useCallback(
-    (e: React.FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      setLoading(true);
 
+
+  const handleCreate = useCallback(
+    async (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
       if (cuDan.length == 0 && formData.role == 'User') {
         toastMessage({ type: 'error', message: 'Vui lòng chọn cư dân để tạo tài khoản' });
         setLoading(false);
@@ -65,7 +66,7 @@ export default function CreateTaiKhoanForm({ open, handleClose, reload = () => {
       }
 
       taiKhoanApi
-        .create({ ...formData, ma_cu_dan: cuDan.length > 0 ? cuDan[0].id : '' })
+        .create({ ...formData, ma_cu_dan: cuDan.length > 0 ? cuDan[0].id : ''})
         .then((res) => {
           if (res.success) {
             toastMessage({ type: 'success', message: res.message });

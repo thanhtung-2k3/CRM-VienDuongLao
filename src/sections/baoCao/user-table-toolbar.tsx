@@ -76,23 +76,17 @@ export function UserTableToolbar({
           </Box>
         </Box>
       )}
-      <Box display='flex' gap={2}>
+      <Box display="flex" gap={1}>
         <Button
           variant="contained"
-          color="inherit"
-          startIcon={<Iconify icon="mingcute:add-line" />}
-          // onClick={OpenForm}
-        >
-          Xuất báo cáo
-        </Button>
-
-        <Button
-          variant="contained"
-          color="inherit"
+          color="success"
           startIcon={<Iconify icon="mingcute:add-line" />}
           onClick={OpenForm}
         >
           Thêm báo cáo
+        </Button>
+        <Button variant="contained" color="success">
+          Xuất file
         </Button>
       </Box>
     </Toolbar>

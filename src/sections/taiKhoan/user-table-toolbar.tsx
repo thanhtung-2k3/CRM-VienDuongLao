@@ -13,15 +13,20 @@ import { Box, Button } from '@mui/material';
 type UserTableToolbarProps = {
   numSelected: number;
   filterName: string;
-  searchValue : string
-  OpenForm : ()=>void
+  searchValue: string;
+  OpenForm: () => void;
   onFilterName: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  handleSearch : (value: string) => void
+  handleSearch: (value: string) => void;
 };
 
-export function UserTableToolbar({ numSelected, filterName, onFilterName, OpenForm, handleSearch,searchValue }: UserTableToolbarProps) {
-
-
+export function UserTableToolbar({
+  numSelected,
+  filterName,
+  onFilterName,
+  OpenForm,
+  handleSearch,
+  searchValue,
+}: UserTableToolbarProps) {
   return (
     <Toolbar
       sx={{
@@ -45,7 +50,7 @@ export function UserTableToolbar({ numSelected, filterName, onFilterName, OpenFo
             fullWidth
             style={{ height: '40px' }}
             value={searchValue}
-            onChange={(e)=>handleSearch(e.target.value)}
+            onChange={(e) => handleSearch(e.target.value)}
             placeholder="Tìm tài khoản..."
             startAdornment={
               <InputAdornment position="start">
@@ -71,15 +76,23 @@ export function UserTableToolbar({ numSelected, filterName, onFilterName, OpenFo
           </Box>
         </Box>
       )}
-
-      <Button
-        variant="contained"
-        color="inherit"
-        startIcon={<Iconify icon="mingcute:add-line" />}
-        onClick={OpenForm}
-      >
-        Thêm tài khoản
-      </Button>
+      <Box display='flex' gap={1}>
+        <Button
+          variant="contained"
+          color="success"
+          startIcon={<Iconify icon="mingcute:add-line" />}
+          onClick={OpenForm}
+        >
+          Thêm tài khoản
+        </Button>
+        <Button
+          variant="contained"
+          color="success"
+          startIcon={<Iconify icon="mingcute:add-line" />}
+        >
+          Xuất file
+        </Button>
+      </Box>
     </Toolbar>
   );
 }

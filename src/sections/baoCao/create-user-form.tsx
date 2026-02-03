@@ -86,7 +86,7 @@ export default function CreateBaoCaoForm({
       formData.anh_bao_cao.map((value) => formDataCovert.append('anh_bao_cao[]', value));
     }
     baoCaoApi
-      .create({ body: formDataCovert, multi: 'file' })
+      .create({ body: formDataCovert, multi: 'json' })
       .then((res) => {
         if (res.success) {
           toastMessage({ message: res.message, type: 'success' });

@@ -51,7 +51,7 @@ const ChiPhiPage = () => {
     <>
       <title>Hóa đơn & chi phí - Viện Dưỡng Lão</title>
 
-      <Box sx={{ bgcolor: '#f8f9fa', minHeight: '', py: 4, fontFamily:"DM Sans Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji,Segoe UI Emoji, Segoe UI Symbol"  }}>
+      <Box sx={{ bgcolor: '#f8f9fa', minHeight: '', fontFamily:"DM Sans Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji,Segoe UI Emoji, Segoe UI Symbol"  }}>
         <Container maxWidth="lg">
           <Box
             sx={{

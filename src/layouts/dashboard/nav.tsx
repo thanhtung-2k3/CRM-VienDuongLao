@@ -229,7 +229,7 @@ export function NavContent({ data, slots, workspaces, sx }: NavContentProps) {
           fullWidth
           color="error"
           size="medium"
-          variant="text"
+          variant="outlined"
           onClick={handleLogout}
           sx={{ mt: 2 }}
         >

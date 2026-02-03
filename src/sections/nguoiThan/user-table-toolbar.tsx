@@ -28,9 +28,12 @@ export const UserTableToolbar = memo(function UserTableToolbar({
   handleSearch,
   searchValue,
 }: UserTableToolbarProps) {
-  const onChangeSearch = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    handleSearch(e.target.value);
-  }, [handleSearch]);
+  const onChangeSearch = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      handleSearch(e.target.value);
+    },
+    [handleSearch]
+  );
 
   const onOpenCreate = useCallback(() => setOpenCreate(), [setOpenCreate]);
   return (
@@ -52,7 +55,7 @@ export const UserTableToolbar = memo(function UserTableToolbar({
             {numSelected} selected
           </Typography>
         ) : (
-            <OutlinedInput
+          <OutlinedInput
             style={{ height: '40px' }}
             fullWidth
             value={searchValue}
@@ -81,15 +84,24 @@ export const UserTableToolbar = memo(function UserTableToolbar({
           </Tooltip>
         )}
       </Box>
+      <Box display='flex' gap={1}>
+        <Button
+          variant="contained"
+          color="success"
+          startIcon={<Iconify icon="mingcute:add-line" />}
+          onClick={onOpenCreate}
+        >
+          Thêm người thân
+        </Button>
 
-      <Button
-        variant="contained"
-        color="inherit"
-        startIcon={<Iconify icon="mingcute:add-line" />}
-        onClick={onOpenCreate}
-      >
-        Thêm người thân
-      </Button>
+        <Button
+          variant="contained"
+          color="success"
+          startIcon={<Iconify icon="mingcute:add-line" />}
+        >
+          Xuất file
+        </Button>
+      </Box>
     </Toolbar>
   );
 });

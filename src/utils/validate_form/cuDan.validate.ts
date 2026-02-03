@@ -13,7 +13,7 @@ export const cuDanCreateValidate = (
     errors.state = true;
   }
 
-  if(cuDan.cccd.length < 9 || cuDan.cccd.length >= 11 ){
+  if(cuDan.cccd.length < 9 || cuDan.cccd.length > 12 || cuDan.cccd.length == 10 || cuDan.cccd.length == 11 ){
     errors.cccd = 'CMND/CCCD không đúng định dạng';
     errors.state = true;
   }

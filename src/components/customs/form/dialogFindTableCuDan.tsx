@@ -13,7 +13,7 @@ import {
   TableRow,
   TextField,
 } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { cuDanModel, type responseCuDan } from '../../../models/cudan.model';
 import { useDebounce } from 'minimal-shared/hooks';
 import { cuDanApi } from '../../../apis/cuDan.api';
@@ -124,9 +124,7 @@ const ItemCuDan = ({
   item: responseCuDan[];
   setValue: (item: responseCuDan, type: 'add' | 'reduce') => void;
   onlyChoose: boolean;
-}) => {
-  console.log('');
-  return (
+}) =>(
     <TableRow
       hover
       tabIndex={0}
@@ -144,7 +142,7 @@ const ItemCuDan = ({
       <TableCell component="th" scope="row">
         <Checkbox
           checked={item.some((value) => value.id == cuDan.id)}
-          disabled={
+          disabled={ 
             onlyChoose
               ? item.some((value) => value.id != cuDan.id)
               : item.some((value) => value.id != cuDan.id) || cuDan.tai_khoan.length > 0
@@ -208,7 +206,6 @@ const ItemCuDan = ({
       )}
     </TableRow>
   );
-};
 
 const HeaderTable = ({ onlyChoose }: { onlyChoose: boolean }) => (
   <TableHead>

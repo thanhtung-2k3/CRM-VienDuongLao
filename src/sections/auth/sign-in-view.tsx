@@ -19,7 +19,7 @@ import { useRouter } from '../../routes/hooks';
 import type { RootState } from '../../hook/redux/store';
 import { Checkbox, FormControl, FormControlLabel, FormGroup } from '@mui/material';
 import { toast } from 'react-toastify';
-import { hashPass, secureHash } from '../../utils/hash-pass';
+import { hashPass} from '../../utils/hash-pass';
 
 export function SignInView() {
   const router = useRouter();
@@ -28,7 +28,7 @@ export function SignInView() {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState<loginAuth>(authModel.login);
 
-  const handleSignIn = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSignIn = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     authApi
       .login(formData)

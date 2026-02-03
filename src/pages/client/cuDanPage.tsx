@@ -43,7 +43,7 @@ const ResidentProfile = () => {
       <Box
         sx={{
           minHeight: stateLogin.user.ma_cu_dan.length <= 0 ? '40vh' : '100vh',
-          py: 4,
+
         }}
       >
         <Container maxWidth="lg">

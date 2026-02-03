@@ -147,7 +147,7 @@ export default function CreateUserForm({ open, handleClose, reload = () => {} }:
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <Box component="form" onSubmit={(e) => handleCreate(e)}>
         <DialogTitle>
-          <Typography variant="h5">Thêm thông tin cư dân</Typography>
+          <Typography sx={{fontSize:19, fontWeight:600}}>Thêm thông tin cư dân</Typography>
         </DialogTitle>
 
         <DialogContent dividers>

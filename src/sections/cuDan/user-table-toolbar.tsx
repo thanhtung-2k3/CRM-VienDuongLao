@@ -75,8 +75,8 @@ export const UserTableToolbar = memo(function UserTableToolbar({ numSelected, fi
           </Box>
         </Box>
       )}
-
-      <Button
+      <Box display="flex" gap={1}>
+   <Button
         variant="contained"
         color="success"
         startIcon={<Iconify icon="mingcute:add-line" />}
@@ -84,6 +84,16 @@ export const UserTableToolbar = memo(function UserTableToolbar({ numSelected, fi
       >
         Thêm cư dân
       </Button>
+
+       <Button
+        variant="contained"
+        color="success"
+        startIcon={<Iconify icon="mingcute:add-line" />}
+      >
+        Xuất file
+      </Button>
+      </Box>
+   
     </Toolbar>
   );
 });

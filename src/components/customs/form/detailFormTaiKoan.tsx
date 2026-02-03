@@ -12,6 +12,7 @@ import {
   MenuItem,
   Select,
   TextField,
+  Typography,
 } from '@mui/material';
 import { roles } from '../../../models/role.model';
 import {
@@ -98,7 +99,7 @@ export default function DetailFormTaiKhoan({
         id="delete-dialog-title"
         sx={{ display: 'flex', alignItems: 'center', gap: 1, justifyContent: 'space-between' }}
       >
-        <h4>Thông tin tài khoản</h4>
+        <Typography sx={{fontSize:19, fontWeight:600}}>Thông tin tài khoản</Typography>
         <Button
           onClick={() => {
             setEditState((pre) => !pre);
@@ -125,7 +126,6 @@ export default function DetailFormTaiKhoan({
         )}
       </DialogTitle>
       <DialogContent style={{ overflow: 'hidden' }}>
-        <DialogContentText id="delete-dialog-description">
           <Grid container spacing={2} sx={{ mt: 1 }}>
             <Grid container spacing={2} sx={{ mt: 1 }}>
               <Grid size={6}>
@@ -246,7 +246,6 @@ export default function DetailFormTaiKhoan({
               )}
             </Grid>
           </Grid>
-        </DialogContentText>
       </DialogContent>
       <DialogActions sx={{ padding: 2 }}>
         <Button onClick={handleClose} color="primary" variant="outlined">

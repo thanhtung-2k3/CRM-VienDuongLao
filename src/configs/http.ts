@@ -39,7 +39,7 @@ export const token = {
 const getHeader = (type: 'file' | 'json' = 'json', tokenCustom: string) => {
   const headers = new Headers();
   if (type == 'json') {
-    headers.append('Content-Type', type == 'json' ? 'application/json' : 'multipart/form-data');
+    headers.append('Content-Type', type == 'json' ? 'application/json' : 'multipart/formdata');
   }
 
   if (!tokenCustom) {

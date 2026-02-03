@@ -217,10 +217,9 @@ export default function DetailFormCuDan({
         </DialogTitle>
 
         <DialogContent>
-          <DialogContentText id="delete-dialog-description">
             <Grid container spacing={2} sx={{ mt: 1 }}>
               <Grid size={4}>
-                <div style={{ marginTop: '5%', textAlign: 'center' }}>
+                <Box style={{ marginTop: '5%', textAlign: 'center' }}>
                   <img
                     src={
                       formData_cuDan.anh_chan_dung && formData_cuDan.anh_chan_dung instanceof File
@@ -235,7 +234,7 @@ export default function DetailFormCuDan({
                       objectFit: 'cover',
                     }}
                   />
-                </div>
+                </Box>
                 {editState && (
                   <Grid size={12} marginTop={2}>
                     <Button
@@ -462,7 +461,6 @@ export default function DetailFormCuDan({
                 </Box>
               </Grid>
             </Grid>
-          </DialogContentText>
         </DialogContent>
 
         <DialogActions sx={{ padding: 2 }}>

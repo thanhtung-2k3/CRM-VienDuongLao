@@ -23,12 +23,19 @@ import { Label } from '../../label';
 type Props = {
   item: responseNguoiThan[];
   loading?: boolean;
+  onlyChoose?: boolean;
   open: boolean;
   openForm: (open: boolean, item: responseCuDan) => void;
   setValue: (item: responseNguoiThan, type: 'add' | 'reduce') => void;
 };
 
-export default function DialogFindTableNguoiThan({ open, openForm, setValue, item }: Props) {
+export default function DialogFindTableNguoiThan({
+  open,
+  openForm,
+  setValue,
+  item,
+  onlyChoose = false,
+}: Props) {
   const [searchValue, setSearchValue] = useState('');
   const searchDebounce = useDebounce(searchValue, 500);
   const [nguoiThan, setNguoiThan] = useState<responseNguoiThan[]>([]);
@@ -75,7 +82,7 @@ export default function DialogFindTableNguoiThan({ open, openForm, setValue, ite
           <HeaderTable />
           <TableBody>
             {nguoiThan.map((value, index) => (
-              <ItemNguoiThan nguoiThan={value} item={item} key={index} setValue={setValue} />
+              <ItemNguoiThan nguoiThan={value} item={item} key={index} setValue={setValue} onlyChoose={onlyChoose}/>
             ))}
           </TableBody>
         </Table>
@@ -99,17 +106,27 @@ const ItemNguoiThan = ({
   nguoiThan,
   setValue,
   item,
+  onlyChoose,
 }: {
   nguoiThan: responseNguoiThan;
   item: responseNguoiThan[];
   setValue: (item: responseNguoiThan, type: 'add' | 'reduce') => void;
+  onlyChoose: boolean;
 }) => {
   const handlePhone = String(nguoiThan.so_dien_thoai).split('-');
   return (
-    <TableRow hover tabIndex={0} style={{ cursor: 'pointer' }}>
+    <TableRow
+      hover
+      tabIndex={0}
+      style={{
+        cursor: 'pointer',
+        backgroundColor: item.some((value) => value.id != nguoiThan.id) ? '#e0e0e0' : 'white',
+      }}
+    >
       <TableCell component="th" scope="row">
         <Checkbox
           checked={item.some((value) => value.id == nguoiThan.id)}
+          disabled={item.some((value) => value.id != nguoiThan.id)}
           onChange={(e) => {
             if (e.target.checked) {
               setValue(nguoiThan, 'add');
