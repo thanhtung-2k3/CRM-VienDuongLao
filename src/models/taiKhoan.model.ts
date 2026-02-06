@@ -34,6 +34,7 @@ export type updateTaiKhoan = {
   last_name?: string;
   role?: 'User' | 'Admin';
   status?: 'Active' | 'Disable';
+  ma_cu_dan?: string;
 };
 
 export type createTaiKhoan = typeof create;

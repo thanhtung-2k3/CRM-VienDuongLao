@@ -212,7 +212,7 @@ export default function DetailFormTaiKhoan({
                     name="gioi_tinh"
                     value={data.role}
                     defaultValue="User"
-                    disabled={!editState}
+                    disabled
                     label="Giới Tính"
                     onChange={(e) => {
                       setFormData({ ...formData, role: e.target.value as 'User' | 'Admin' });
@@ -235,8 +235,7 @@ export default function DetailFormTaiKhoan({
                     disabled
                     label="Cư dân"
                     name="ma_cu_dan"
-                    value={data.ma_cu_dan[0]?.value || ''}
-                    onChange={handleChange}
+                    value={!cuDan[0]?.ma_cu_dan ? data.ma_cu_dan[0]?.value : cuDan[0]?.ma_cu_dan}
                     fullWidth
                     variant="outlined"
                     size="small"
@@ -272,7 +271,8 @@ export default function DetailFormTaiKhoan({
         setValue={useCallback(
           (itemCuDan: responseCuDan, type: 'add' | 'reduce') =>
             type == 'add'
-              ? setCuDan((prev) => [...prev, itemCuDan])
+              ? (setCuDan((prev) => [...prev, itemCuDan]),
+                setFormData(prev => ({ ...prev, ma_cu_dan: itemCuDan.ma_cu_dan })))
               : setCuDan((prev) => prev.filter((value) => value.id != itemCuDan.id)),
           []
         )}

@@ -81,12 +81,12 @@ export default function CreateBaoCaoForm({
   const handleCreate = () => {
     setLoading(true);
     const formDataCovert = convert_FormData({ ...formData, ma_cu_dan: cuDan[0].ma_cu_dan });
-    if (formData.anh_bao_cao && formData.anh_bao_cao?.length > 1) {
-      formDataCovert.delete('anh_bao_cao');
+    formDataCovert.delete('anh_bao_cao');
+    if (formData.anh_bao_cao && formData.anh_bao_cao?.length >= 1) {
       formData.anh_bao_cao.map((value) => formDataCovert.append('anh_bao_cao[]', value));
     }
     baoCaoApi
-      .create({ body: formDataCovert, multi: 'json' })
+      .create({ body: formDataCovert, multi: 'file' })
       .then((res) => {
         if (res.success) {
           toastMessage({ message: res.message, type: 'success' });

@@ -51,30 +51,35 @@ export function BaoCaoView({
 
   const notFound = !newData.length;
 
+  const getSearchData = () =>
+  {
+    baoCaoApi.getAll(searchValue.size, searchValue.page, searchValue.search).then((res) => {
+      if (res.success) {
+        setNewData(res.data);
+        setTotalBaoCao(res.total);
+      } else {
+        setNewData([]);
+      }
+    });
+  }
+
 useEffect(() => {
     if (searchValue.search.trim() !== '') {
-      baoCaoApi.getAll(searchValue.size, searchValue.page, searchValue.search).then((res) => {
-        if (res.success) {
-          setNewData(res.data);
-          setTotalBaoCao(res.total);
-          setSearchValue((prev) => ({ ...prev, page: 0 }));
-        } else {
-          setNewData([]);
-        }
-      });
+      getSearchData();
     } else {
-      setNewData(data);
+      //Recall API when new page is load
       if (searchValue.page !== 1) {
-        setSearchValue((prev) => ({ ...prev, search: '', page: 1, size: 10 }));
+        getSearchData();
       }
-      setTotalBaoCao(total);
+      else
+      {
+        setNewData(data);
+        setTotalBaoCao(total);
+      }
     }
   }, [searchDebounce, searchValue.page, searchValue.size, total]);
 
 
-  useEffect(() => {
-    setNewData(data);
-  }, [data]);
 
   return (
     <DashboardContent>
@@ -88,7 +93,7 @@ useEffect(() => {
           numSelected={table.selected.length}
           OpenForm={() => setOpenCreate(true)}
           searchValue={searchValue.search}
-          handleSearch={(value: string) => setSearchValue({ ...searchValue, search: value })}
+          handleSearch={(value: string) => setSearchValue({ ...searchValue, search: value, page: 1 })}
           filterName={filterName}
           onFilterName={(event: React.ChangeEvent<HTMLInputElement>) => {
             setFilterName(event.target.value);
@@ -129,8 +134,8 @@ useEffect(() => {
                     <BaoCaoTableRow
                       key={i}
                       row={row}
-                      selected={table.selected.includes(row.ma_cu_dan[0].id.toString())}
-                      onSelectRow={() => table.onSelectRow(row.ma_cu_dan[0].id.toString())}
+                      selected={table.selected.includes(row.id.toString())}
+                      onSelectRow={() => table.onSelectRow(row.id.toString())}
                       editForm={handleOpenEdit}
                       reload={reload}
                     />

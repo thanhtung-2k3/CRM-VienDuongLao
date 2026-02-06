@@ -156,8 +156,8 @@ export default function CreateForm({ open, handleClose, reload }: Prop) {
               <TextField
                 required
                 label="Địa Chỉ"
-                name="dia_chi"
-                value={formData_nguoiThan.dia_chi}
+                name="dia_chi_thuong_tru"
+                value={formData_nguoiThan.dia_chi_thuong_tru}
                 onChange={handleChange_NguoiThan}
                 fullWidth
                 variant="outlined"

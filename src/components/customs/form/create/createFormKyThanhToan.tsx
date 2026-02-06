@@ -75,12 +75,12 @@ export default function CreateFormKyThanhToan({ open, handleClose, reload = () =
             thang:
               'T' + (selectDay.month + 1 < 10 ? `0${selectDay.month + 1}` : selectDay.month + 1),
             nam: selectDay.year,
-            ma_cu_dan: currentCuDan[0].ma_cu_dan,
+            ma_cu_dan: currentCuDan[0].id,
           } as createKyDongPhi)
         : KyDongPhiApi.createAll({
-            thang:
-              'T' + (selectDay.month + 1 < 10 ? `0${selectDay.month + 1}` : selectDay.month + 1),
-            nam: selectDay.year,
+            month:
+              (selectDay.month + 1 < 10) ? selectDay.month + 1 : selectDay.month + 1,
+            year: selectDay.year,
           } as createAllKyDongPhi);
 
       result.then((res) => {

@@ -26,8 +26,8 @@ const init = {
 };
 
 const createAll ={
-  thang: dayjs().month() as number | string , 
-  nam : dayjs().year() as number | string ,
+  month: dayjs().month() as number | string , 
+  year : dayjs().year() as number | string ,
 }
 
 const create = {

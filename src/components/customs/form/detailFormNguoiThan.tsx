@@ -177,8 +177,8 @@ export default function DetailFormNguoiThan({
                     <TextField
                       required
                       label="Địa chỉ"
-                      name="dia_chi_thuong_chu"
-                      value={data.dia_chi_thuong_chu}
+                      name="dia_chi_thuong_tru"
+                      value={data.dia_chi_thuong_tru}
                       onChange={handleChange_nguoiThan}
                       fullWidth
                       disabled={!editState || updateLoading}

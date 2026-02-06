@@ -20,7 +20,7 @@ export type responseNguoiThan = {
   moi_quan_he: 'Con' | 'Cháu' | 'Vợ chồng' | 'Anh chị em' | 'Khác';
   cccd: string;
   dia_chi: string;
-  dia_chi_thuong_chu: string;
+  dia_chi_thuong_tru: string;
   email: string;
   ghi_chu: string;
   ma_cu_dan: maCuDan[];
@@ -37,7 +37,7 @@ export const init = {
   email: '',
   ghi_chu: '',
   ma_cu_dan: [] as maCuDan[],
-  dia_chi_thuong_chu: ''
+  dia_chi_thuong_tru: ''
 };
 
 const create = {
@@ -48,7 +48,7 @@ const create = {
   dia_chi: '',
   email: '',
   ghi_chu: '',
-  dia_chi_thuong_chu: '',
+  dia_chi_thuong_tru: '',
   ma_cu_dan: '',
 };
 
